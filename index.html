@@ -41,7 +41,7 @@ button:disabled{opacity:.42}
 </head>
 <body>
 <div class="app">
-<header><div><h1>Ski-Prüfung</h1><div class="sub">Sprachgesteuerte Beurteilung · V0.3</div></div><div id="status" class="status">Bereit</div></header>
+<header><div><h1>Ski-Prüfung</h1><div class="sub">Sprachgesteuerte Beurteilung · V0.4</div></div><div id="status" class="status">Bereit</div></header>
 <section class="top"><div><label>AKTUELLER PRÜFLING</label><div class="number" id="candidate">01</div></div><div style="text-align:right"><label>ERFASST</label><div class="number" id="count">0/8</div></div></section>
 <main class="groups" id="groups">
 <section class="group"><h2>1 · Aufgabenstellung</h2>
@@ -60,14 +60,14 @@ button:disabled{opacity:.42}
 </section>
 </main>
 <section class="grades"><div class="gradebox"><label>Prüfer A</label><strong id="noteA">—</strong></div><div class="gradebox"><label>Prüfer B</label><strong id="noteB">—</strong></div><div class="gradebox"><label>Gesamtnote</label><strong id="total">—</strong></div></section><section class="bottom">
-<div class="heard" id="heard">Sprachaufnahme noch nicht gestartet.</div>
+<div style="display:flex;gap:5px;align-items:center"><div style="flex:1;min-width:0" class="heard" id="heard">Sprachaufnahme noch nicht gestartet.</div><button id="diagnose" class="secondary" style="min-height:36px;padding:5px;font-size:11px">Protokoll</button></div>
 <div class="actions"><button id="start">▶ Prüfung starten</button><button id="stop" class="danger" disabled>■ Prüfung beenden</button></div>
 <div class="legend">E1 vollständig · E2 weitgehend · E3 überwiegend · E4 teilweise · E5 ansatzweise · E6 nicht erfüllt<br>Sprich frei: „Tempo E2, etwas zu schnell“ · „Kantbewegungen nicht relevant“ · „Tempo Korrektur E3“</div>
 </section>
 </div>
 <dialog id="endDialog"><h2>Prüfung beenden?</h2><p id="endMessage"></p><div class="actions"><button id="cancelEnd" class="secondary">Weiterprüfen</button><button id="confirmEnd" class="danger">Prüfung beenden</button></div></dialog><div id="toast" class="toast"></div>
-<script>
-const criteria={tempo:["fahrtempo","tempo"],korridor:["fahrkorridor","korridor"],aufgabe:["besondere aufgabenstellung","besondere aufgabe"],kurvenverlauf:["gesamter kurvenverlauf","kurvenverlauf"],kurvenwechsel:["kurvenwechsel"],kurvensteuerung:["kurvensteuerung"],kantbewegungen:["kantbewegungen","kantbewegung"],drehbewegungen:["drehbewegungen","drehbewegung"]};
+<dialog id="logDialog"><h2>Sprachprotokoll</h2><p>Erkannter Text, Verarbeitung und Änderungen. Lokal gespeichert; kann Prüfungsdaten enthalten.</p><pre id="logPreview" style="white-space:pre-wrap;max-height:35vh;overflow:auto;font-size:11px"></pre><button id="exportLog">JSON exportieren</button> <button id="clearLog" class="danger">Löschen</button> <button id="closeLog" class="secondary">Schließen</button></dialog><script>
+const criteria={tempo:["fahrtempo","tempo"],korridor:["fahrkorridor","korridor","corridor","koridor","korridore"],aufgabe:["besondere aufgabenstellung","besondere aufgabe","aufgabe"],kurvenverlauf:["gesamter kurvenverlauf","kurvenverlauf","kurven verlauf","verlauf"],kurvenwechsel:["kurvenwechsel","kurven wechsel","wechsel"],kurvensteuerung:["kurvensteuerung","kurven steuerung","steuerung"],kantbewegungen:["kantbewegungen","kantbewegung","kantenbewegungen","kantenbewegung","kant bewegungen","kant bewegung","kanten bewegungen","kanten bewegung","kanten"],drehbewegungen:["drehbewegungen","drehbewegung","dreh bewegungen","dreh bewegung","drehen"]};
 let data={},notes={A:null,B:null},candidate=1,active=false,recognition=null,finalTranscript="",confirmed=false,session=Date.now();
 const $=id=>document.getElementById(id);
 const total=()=>notes.A!==null&&notes.B!==null?(notes.A+notes.B)/2:null;
@@ -76,23 +76,28 @@ function toast(t){$("toast").textContent=t;$("toast").style.display="block";setT
 const words={eins:1,ein:1,eine:1,zwei:2,drei:3,vier:4,fünf:5,fuenf:5,sechs:6};
 const num="[1-6]|eins|ein|eine|zwei|drei|vier|fünf|fuenf|sechs";
 const value=x=>words[x]||Number(x);
-const norm=s=>s.toLowerCase().replace(/[.,;:!?]/g," ").replace(/\s+/g," ").trim();
+const norm=s=>s.toLowerCase().normalize("NFC").replace(/[.,;:!?]/g," ").replace(/\b(note\s*[ab])(?=[1-6]|eins|ein|zwei|drei|vier|fünf|sechs)/g,"$1 ").replace(/\bnote([ab])\b/g,"note $1").replace(/\s+/g," ").trim();
 const aliases=Object.entries(criteria).flatMap(([k,arr])=>arr.map(a=>[a,k]));
-aliases.push(["letzter prüfling","prev"],["vorheriger prüfling","prev"],["koridor","korridor"],["korridore","korridor"],["note a","A"],["note b","B"],["prüfer a note","A"],["prüfer b note","B"],["bewertung bestätigen","confirm"],["nächster prüfling","next"]);
+aliases.push(["letzter prüfling","prev"],["vorheriger prüfling","prev"],["note a","A"],["note b","B"],["prüfer a note","A"],["prüfer b note","B"],["bewertung bestätigen","confirm"],["nächster prüfling","next"]);
 aliases.sort((a,b)=>b[0].length-a[0].length);
-const pattern=new RegExp("\\b(?:"+aliases.map(a=>a[0]).join("|")+")\\b","g");
+const pattern=new RegExp("\\b(?:"+aliases.map(a=>["aufgabe","verlauf","wechsel","steuerung","kanten","drehen"].includes(a[0])?a[0]+"(?=\\s*(?:korrektur\\s+)?(?:e\\s*(?:"+num+")|nicht relevant|entfällt|$))":a[0]).join("|")+")\\b","g");
 const records=new Map();
 function finishCandidate(){const record={candidate,data:JSON.parse(JSON.stringify(data)),notes:{...notes},total:total(),confirmed,at:new Date().toISOString()};try{localStorage.setItem("ski-assessment-"+session+"-"+candidate,JSON.stringify(record));records.set(candidate,record);return true;}catch(e){toast("Speichern fehlgeschlagen");return false;}}
 function move(delta){if(candidate+delta<1){toast("Bereits erster Prüfling");return;}if(!finishCandidate())return;candidate+=delta;const r=records.get(candidate);data=r?JSON.parse(JSON.stringify(r.data)):{};notes=r?{...r.notes}:{A:null,B:null};confirmed=r? r.confirmed:false;toast("Prüfling "+candidate);}
 let pending=null;
-function processPhrase(raw){const s=norm(raw);const hits=[...s.matchAll(pattern)];const blocked=[];const commands=[];
+const logKey="ski-speech-log-v04";
+let speechLog=[];try{speechLog=JSON.parse(localStorage.getItem(logKey)||"[]");if(!Array.isArray(speechLog))speechLog=[];}catch(e){}
+function logSpeech(entry){speechLog.push(entry);try{localStorage.setItem(logKey,JSON.stringify(speechLog));}catch(e){toast("Sprachprotokoll konnte nicht gespeichert werden");}}
+function snapshot(){return {candidate,data:JSON.parse(JSON.stringify(data)),notes:{...notes},confirmed};}
+
+function processPhrase(raw){const before=snapshot();const s=norm(raw);const hits=[...s.matchAll(pattern)];const blocked=[];const commands=[];
 if(pending&&!hits.length){commands.push({...pending,part:pending.needsE?"e "+s:s});pending=null;}
 else if(hits.length){pending=null;for(let i=0;i<hits.length;i++){const h=hits[i],k=aliases.find(a=>a[0]===h[0])[1];let part=s.slice(h.index+h[0].length,hits[i+1]?.index??s.length).trim();const prefix=s.slice(i?hits[i-1].index+hits[i-1][0].length:0,h.index);const correction=/\bkorrektur\s*$/.test(prefix)||/^korrektur\b/.test(part);if(i+1<hits.length)part=part.replace(/\bkorrektur\s*$/,"").trim();part=part.replace(/^korrektur\s*/,"");commands.push({k,part,correction});}}
 for(const {k,part,correction} of commands){if(k==="confirm"){confirmed=true;if(finishCandidate())toast("Bewertung bestätigt");else confirmed=false;continue;}if(k==="next"||k==="prev"){move(k==="next"?1:-1);continue;}
 if(k==="A"||k==="B"){const m=part.match(new RegExp("^(?:note\\s+)?("+num+")\\b"));if(!m){if(!part)pending={k,correction};continue;}const v=value(m[1]);if(notes[k]!==null&&!correction){if(notes[k]!==v)blocked.push("Note "+k);continue;}notes[k]=v;confirmed=false;continue;}
 const na=/^(?:nicht relevant|entfällt)\b/.test(part);const m=part.match(new RegExp("^(?:erfüllungsgrad\\s+)?e\\s*("+num+")\\b"));if(!na&&!m){if(!part||part==="e")pending={k,correction,needsE:part==="e"};continue;}
 const v=na?{na:true,comment:"Nicht relevant"}:{grade:"E"+value(m[1]),comment:part.slice(m[0].length).replace(/^\s*kommentar\s*/,"").trim()};if(data[k]&&!correction){if(JSON.stringify(data[k])!==JSON.stringify(v))blocked.push(k);continue;}data[k]=v;confirmed=false;}
-render();$("heard").textContent="Erkannt: "+raw;if(blocked.length)toast("Bereits bewertet – Korrektur erforderlich: "+blocked.join(", "));}
+const after=snapshot();logSpeech({time:new Date().toISOString(),session,raw,normalized:s,commands,blocked,before,after});render();$("heard").textContent="Erkannt: "+raw;if(blocked.length)toast("Bereits bewertet – Korrektur erforderlich: "+blocked.join(", "));}
 function startRecognition(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){$("status").textContent="Sprache nicht verfügbar";$("status").className="status err";toast("Dieser Browser unterstützt keine integrierte Spracherkennung. Bitte in einem unterstützten Browser testen.");return false;}
@@ -107,6 +112,10 @@ $("start").onclick=()=>{if(active)return;active=true;pending=null;$("start").dis
 $("stop").onclick=()=>{$("endMessage").textContent=confirmed?"Alle erfassten Bewertungen bleiben gespeichert.":"Die aktuelle Bewertung ist noch nicht bestätigt. Beim Beenden wird sie als unbestätigt gespeichert.";$("endDialog").showModal();};
 $("cancelEnd").onclick=()=>$("endDialog").close();
 $("confirmEnd").onclick=()=>{if(!finishCandidate())return;$("endDialog").close();active=false;if(recognition){recognition.onend=null;recognition.stop();}$("status").textContent="Beendet";$("status").className="status";$("start").disabled=false;$("stop").disabled=true;$("heard").textContent="Prüfung beendet. Lokal gespeichert.";};
+$("diagnose").onclick=()=>{$("logPreview").textContent=speechLog.slice(-20).map(x=>x.raw+" → "+(x.blocked.length?"Korrektur nötig: "+x.blocked.join(", "):JSON.stringify(x.commands))).join("\n\n")||"Noch keine Spracheingaben.";$("logDialog").showModal();};
+$("closeLog").onclick=()=>$("logDialog").close();
+$("clearLog").onclick=()=>{if(confirm("Sprachprotokoll wirklich löschen?")){speechLog=[];localStorage.removeItem(logKey);$("logPreview").textContent="Gelöscht.";}};
+$("exportLog").onclick=()=>{const blob=new Blob([JSON.stringify(speechLog,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="ski-sprachprotokoll-"+Date.now()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);};
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
 render();
 </script>
