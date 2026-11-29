@@ -35,17 +35,19 @@ button:disabled{opacity:.42}
 .legend{text-align:center;color:var(--muted);font-size:9px;line-height:1.25}
 .toast{position:fixed;left:50%;bottom:82px;transform:translateX(-50%);background:#f3f7f8;color:#102b3f;padding:9px 13px;border-radius:9px;font-weight:700;font-size:12px;max-width:90%;display:none;box-shadow:0 4px 20px #0008}
 @media(max-height:700px){.app{gap:5px;padding-top:max(5px,env(safe-area-inset-top));padding-bottom:max(5px,env(safe-area-inset-bottom))}h1{font-size:16px}.top{padding:5px 9px}.number{font-size:21px}.group{padding:4px 8px}.criterion{min-height:26px}.cname{font-size:11px}.code{font-size:12px;padding:3px 5px}.actions button{min-height:36px;padding:8px}.heard{min-height:27px}}
+
+.app{gap:6px}.groups{display:grid;grid-template-rows:3fr 3fr 2fr;gap:5px}.group{display:flex;justify-content:space-between}.criterion{flex:1;min-height:0}.cname{font-size:clamp(13px,2.05dvh,19px)}.comment{font-size:clamp(11px,1.55dvh,15px)}.code{font-size:clamp(16px,2.5dvh,23px);min-width:45px}.group h2{font-size:clamp(10px,1.55dvh,14px)}.grades{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.gradebox{background:var(--panel2);border-radius:8px;text-align:center;padding:5px}.gradebox:last-child{background:#245c50}.gradebox label{display:block;font-size:12px}.gradebox strong{font-size:26px}.legend{display:none}.heard{font-size:12px;min-height:25px}.comment{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.actions button{font-size:14px}dialog{background:var(--panel);color:var(--white);border:1px solid var(--line);border-radius:14px;max-width:90%;padding:20px}dialog::backdrop{background:#000a}dialog h2{margin-top:0} @media(max-height:650px){.gradebox strong{font-size:20px}.gradebox{padding:2px}.comment{font-size:10px;-webkit-line-clamp:1}.cname{font-size:13px}.code{font-size:16px;padding:2px}.heard{min-height:20px;padding:3px}.group h2{font-size:10px}.app{gap:4px}}
 </style>
 </head>
 <body>
 <div class="app">
-<header><div><h1>Ski-Prüfung</h1><div class="sub">Sprachgesteuerte Beurteilung · Prototyp</div></div><div id="status" class="status">Bereit</div></header>
+<header><div><h1>Ski-Prüfung</h1><div class="sub">Sprachgesteuerte Beurteilung · V0.2</div></div><div id="status" class="status">Bereit</div></header>
 <section class="top"><div><label>AKTUELLER PRÜFLING</label><div class="number" id="candidate">01</div></div><div style="text-align:right"><label>ERFASST</label><div class="number" id="count">0/8</div></div></section>
 <main class="groups" id="groups">
 <section class="group"><h2>1 · Aufgabenstellung</h2>
 <div class="criterion" data-key="tempo"><div><div class="cname">Tempo</div><div class="comment" id="comment-tempo">Noch offen</div></div><div class="code" id="code-tempo">—</div></div>
 <div class="criterion" data-key="korridor"><div><div class="cname">Korridor</div><div class="comment" id="comment-korridor">Noch offen</div></div><div class="code" id="code-korridor">—</div></div>
-<div class="criterion" data-key="aufgabe"><div><div class="cname">Besondere Aufgabenstellung</div><div class="comment" id="comment-aufgabe">Noch offen</div></div><div class="code" id="code-aufgabe">—</div></div>
+<div class="criterion" data-key="aufgabe"><div><div class="cname">Besondere Aufgabe</div><div class="comment" id="comment-aufgabe">Noch offen</div></div><div class="code" id="code-aufgabe">—</div></div>
 </section>
 <section class="group"><h2>2 · Regulative Bewegungen</h2>
 <div class="criterion" data-key="kurvenverlauf"><div><div class="cname">Kurvenverlauf</div><div class="comment" id="comment-kurvenverlauf">Noch offen</div></div><div class="code" id="code-kurvenverlauf">—</div></div>
@@ -57,59 +59,31 @@ button:disabled{opacity:.42}
 <div class="criterion" data-key="drehbewegungen"><div><div class="cname">Drehbewegungen</div><div class="comment" id="comment-drehbewegungen">Noch offen</div></div><div class="code" id="code-drehbewegungen">—</div></div>
 </section>
 </main>
-<section class="bottom">
+<section class="grades"><div class="gradebox"><label>Prüfer A</label><strong id="noteA">—</strong></div><div class="gradebox"><label>Prüfer B</label><strong id="noteB">—</strong></div><div class="gradebox"><label>Gesamtnote</label><strong id="total">—</strong></div></section><section class="bottom">
 <div class="heard" id="heard">Sprachaufnahme noch nicht gestartet.</div>
 <div class="actions"><button id="start">▶ Prüfung starten</button><button id="stop" class="danger" disabled>■ Prüfung beenden</button></div>
 <div class="legend">E1 vollständig · E2 weitgehend · E3 überwiegend · E4 teilweise · E5 ansatzweise · E6 nicht erfüllt<br>Sprich frei: „Tempo E2, etwas zu schnell“ · „Kantbewegungen nicht relevant“ · „Tempo Korrektur E3“</div>
 </section>
 </div>
-<div id="toast" class="toast"></div>
+<dialog id="endDialog"><h2>Prüfung beenden?</h2><p id="endMessage"></p><div class="actions"><button id="cancelEnd" class="secondary">Weiterprüfen</button><button id="confirmEnd" class="danger">Prüfung beenden</button></div></dialog><div id="toast" class="toast"></div>
 <script>
-const criteria={
- tempo:["tempo","fahrtempo"],korridor:["korridor","fahrkorridor"],
- aufgabe:["besondere aufgabenstellung","aufgabenstellung"],
- kurvenverlauf:["kurvenverlauf","gesamter kurvenverlauf"],
- kurvenwechsel:["kurvenwechsel"],kurvensteuerung:["kurvensteuerung"],
- kantbewegungen:["kantbewegungen","kantbewegung"],drehbewegungen:["drehbewegungen","drehbewegung"]
-};
-const labels={tempo:"Tempo",korridor:"Korridor",aufgabe:"Besondere Aufgabenstellung",kurvenverlauf:"Kurvenverlauf",kurvenwechsel:"Kurvenwechsel",kurvensteuerung:"Kurvensteuerung",kantbewegungen:"Kantbewegungen",drehbewegungen:"Drehbewegungen"};
-let data={},candidate=1,active=false,recognition=null,finalTranscript="",lastKey=null;
+const criteria={tempo:["fahrtempo","tempo"],korridor:["fahrkorridor","korridor"],aufgabe:["besondere aufgabenstellung","besondere aufgabe"],kurvenverlauf:["gesamter kurvenverlauf","kurvenverlauf"],kurvenwechsel:["kurvenwechsel"],kurvensteuerung:["kurvensteuerung"],kantbewegungen:["kantbewegungen","kantbewegung"],drehbewegungen:["drehbewegungen","drehbewegung"]};
+let data={},notes={A:null,B:null},candidate=1,active=false,recognition=null,finalTranscript="",confirmed=false,session=Date.now();
 const $=id=>document.getElementById(id);
-function render(){let n=0;Object.keys(labels).forEach(k=>{let v=data[k];if(v){n++;let c=$("code-"+k);c.textContent=v.na?"N/R":v.grade;c.className="code "+(v.na?"na":"set");$("comment-"+k).textContent=v.comment|| (v.na?"Nicht relevant":"Bewertung erfasst");}});$("count").textContent=n+"/8";$("candidate").textContent=String(candidate).padStart(2,"0");}
+const total=()=>notes.A!==null&&notes.B!==null?(notes.A+notes.B)/2:null;
+function render(){let n=0;for(const k of Object.keys(criteria)){const v=data[k],c=$("code-"+k);if(v)n++;c.textContent=v?(v.na?"N/R":v.grade):"—";c.className="code"+(v?(v.na?" na":" set"):"");$("comment-"+k).textContent=v?(v.comment||(v.na?"Nicht relevant":"")):"";}$("count").textContent=n+"/8";$("candidate").textContent=String(candidate).padStart(2,"0");$("noteA").textContent=notes.A??"—";$("noteB").textContent=notes.B??"—";$("total").textContent=total()===null?"—":total().toLocaleString("de-DE",{minimumFractionDigits:1});}
 function toast(t){$("toast").textContent=t;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2400)}
-function norm(s){return s.toLowerCase().replace(/[.,;:!?]/g," ").replace(/\s+/g," ").trim()}
-function processPhrase(raw){
- let s=norm(raw); if(!s)return;
- if(/\b(nächster prüfling|naechster pruefling|nächste(r)? prüfling)\b/.test(s)){finishCandidate();candidate++;data={};render();toast("Nächster Prüfling "+candidate);return;}
- if(/\b(bewertung bestätigen|bestätigen|bestaetigen)\b/.test(s)){toast("Bewertung zur Kontrolle bereit");return;}
- if(/\b(ende|bewertung beenden)\b/.test(s)){toast("Bewertung erfasst – bitte visuell prüfen");return;}
- let found=[];
- for(const [key,aliases] of Object.entries(criteria)){
-   let pos=-1,aliasFound="";
-   aliases.forEach(a=>{let p=s.indexOf(a);if(p>=0&&(pos<0||p<pos)){pos=p;aliasFound=a;}});
-   if(pos>=0)found.push({key,pos,alias:aliasFound});
- }
- found.sort((a,b)=>a.pos-b.pos);
- if(!found.length){$("heard").textContent="Gehört: "+raw;return;}
- found.forEach((f,i)=>{
-   let start=f.pos+f.alias.length,end=i+1<found.length?found[i+1].pos:s.length;
-   let part=s.slice(start,end).trim();
-   let na=/nicht relevant|nicht notwendig|entfällt|entfaellt/.test(part);
-   let gm=part.match(/\b(?:e\s*([1-6])|([1-6])\s*(?:erfüllungsgrad|erfuellungsgrad))\b/i);
-   let correction=/korrektur|nein|stattdessen|ich meine/.test(part);
-   let grade=gm?"E"+(gm[1]||gm[2]):null;
-   let comment=part;
-   if(gm)comment=comment.replace(gm[0],"");
-   comment=comment.replace(/\b(korrektur|nein|stattdessen|ich meine|kommentar)\b/g,"").trim();
-   if(na){data[f.key]={na:true,comment:"Nicht relevant"};lastKey=f.key;return;}
-   if(grade){
-     if(data[f.key]&&!correction && data[f.key].grade!==grade){/* newest explicit spoken value wins */}
-     data[f.key]={grade,comment:comment.replace(/^[, ]+/,"").trim()};lastKey=f.key;
-   } else if(data[f.key] && comment){data[f.key].comment=comment;lastKey=f.key;}
- });
- render();$("heard").textContent="Erkannt: "+raw;
-}
-function finishCandidate(){localStorage.setItem("ski-assessment-"+candidate,JSON.stringify({candidate,data,at:new Date().toISOString()}));}
+const words={eins:1,ein:1,eine:1,zwei:2,drei:3,vier:4,fünf:5,fuenf:5,sechs:6};
+const num="[1-6]|eins|ein|eine|zwei|drei|vier|fünf|fuenf|sechs";
+const value=x=>words[x]||Number(x);
+const norm=s=>s.toLowerCase().replace(/[.,;:!?]/g," ").replace(/\s+/g," ").trim();
+const aliases=Object.entries(criteria).flatMap(([k,arr])=>arr.map(a=>[a,k]));
+aliases.push(["note a","A"],["note b","B"],["prüfer a note","A"],["prüfer b note","B"],["bewertung bestätigen","confirm"],["nächster prüfling","next"]);
+aliases.sort((a,b)=>b[0].length-a[0].length);
+const pattern=new RegExp("\\b(?:"+aliases.map(a=>a[0]).join("|")+")\\b","g");
+function finishCandidate(){if(!Object.keys(data).length&&notes.A===null&&notes.B===null)return true;try{localStorage.setItem("ski-assessment-"+session+"-"+candidate,JSON.stringify({candidate,data,notes,total:total(),confirmed,at:new Date().toISOString()}));return true;}catch(e){toast("Speichern fehlgeschlagen");return false;}}
+function processPhrase(raw){const s=norm(raw);const hits=[...s.matchAll(pattern)];for(let i=0;i<hits.length;i++){const h=hits[i],k=aliases.find(a=>a[0]===h[0])[1];let part=s.slice(h.index+h[0].length,hits[i+1]?.index??s.length).trim();if(k==="confirm"){confirmed=true;finishCandidate();toast("Bewertung bestätigt");continue;}if(k==="next"){if(finishCandidate()){candidate++;data={};notes={A:null,B:null};confirmed=false;toast("Nächster Prüfling "+candidate);}continue;}if(k==="A"||k==="B"){const m=part.match(new RegExp("^(?:korrektur )?("+num+")$"));if(m){notes[k]=value(m[1]);confirmed=false;}continue;}if(/nicht relevant|entfällt/.test(part)){data[k]={na:true,comment:"Nicht relevant"};confirmed=false;continue;}const matches=[...part.matchAll(new RegExp("\\be\\s*("+num+")\\b","g"))];if(matches.length){const m=matches.at(-1);data[k]={grade:"E"+value(m[1]),comment:part.slice(m.index+m[0].length).replace(/^\s*(kommentar|korrektur)\s*/,"").trim()};confirmed=false;}else if(data[k]&&part){data[k].comment=part;confirmed=false;}}
+render();$("heard").textContent="Erkannt: "+raw;}
 function startRecognition(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){$("status").textContent="Sprache nicht verfügbar";$("status").className="status err";toast("Dieser Browser unterstützt keine integrierte Spracherkennung. Bitte in einem unterstützten Browser testen.");return false;}
@@ -121,7 +95,9 @@ function startRecognition(){
  try{recognition.start();return true}catch(e){toast("Mikrofon konnte nicht gestartet werden.");return false;}
 }
 $("start").onclick=()=>{if(active)return;active=true;$("start").disabled=true;$("stop").disabled=false;if(!startRecognition()){active=false;$("start").disabled=false;$("stop").disabled=true;}};
-$("stop").onclick=()=>{active=false;if(recognition){recognition.onend=null;recognition.stop();}finishCandidate();$("status").textContent="Beendet";$("status").className="status";$("start").disabled=false;$("stop").disabled=true;$("heard").textContent="Prüfung beendet. Bewertung wurde lokal gespeichert.";toast("Prüfung beendet und lokal gespeichert.");};
+$("stop").onclick=()=>{$("endMessage").textContent=confirmed?"Alle erfassten Bewertungen bleiben gespeichert.":"Die aktuelle Bewertung ist noch nicht bestätigt. Beim Beenden wird sie als unbestätigt gespeichert.";$("endDialog").showModal();};
+$("cancelEnd").onclick=()=>$("endDialog").close();
+$("confirmEnd").onclick=()=>{if(!finishCandidate())return;$("endDialog").close();active=false;if(recognition){recognition.onend=null;recognition.stop();}$("status").textContent="Beendet";$("status").className="status";$("start").disabled=false;$("stop").disabled=true;$("heard").textContent="Prüfung beendet. Lokal gespeichert.";};
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
 render();
 </script>
