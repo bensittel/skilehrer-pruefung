@@ -37,11 +37,11 @@ button:disabled{opacity:.42}
 @media(max-height:700px){.app{gap:5px;padding-top:max(5px,env(safe-area-inset-top));padding-bottom:max(5px,env(safe-area-inset-bottom))}h1{font-size:16px}.top{padding:5px 9px}.number{font-size:21px}.group{padding:4px 8px}.criterion{min-height:26px}.cname{font-size:11px}.code{font-size:12px;padding:3px 5px}.actions button{min-height:36px;padding:8px}.heard{min-height:27px}}
 
 .app{gap:6px}.groups{display:grid;grid-template-rows:3fr 3fr 2fr;gap:5px}.group{display:flex;justify-content:space-between}.criterion{flex:1;min-height:0}.cname{font-size:clamp(13px,2.05dvh,19px)}.comment{font-size:clamp(11px,1.55dvh,15px)}.code{font-size:clamp(16px,2.5dvh,23px);min-width:45px}.group h2{font-size:clamp(10px,1.55dvh,14px)}.grades{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.gradebox{background:var(--panel2);border-radius:8px;text-align:center;padding:5px}.gradebox:last-child{background:#245c50}.gradebox label{display:block;font-size:12px}.gradebox strong{font-size:26px}.legend{display:none}.heard{font-size:12px;min-height:25px}.comment{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.actions button{font-size:14px}dialog{background:var(--panel);color:var(--white);border:1px solid var(--line);border-radius:14px;max-width:90%;padding:20px}dialog::backdrop{background:#000a}dialog h2{margin-top:0} @media(max-height:650px){.gradebox strong{font-size:20px}.gradebox{padding:2px}.comment{font-size:10px;-webkit-line-clamp:1}.cname{font-size:13px}.code{font-size:16px;padding:2px}.heard{min-height:20px;padding:3px}.group h2{font-size:10px}.app{gap:4px}}
-</style>
+.code.e1{background:#16803c;color:white}.code.e2{background:#65a30d;color:#101b09}.code.e3{background:#c2a500;color:#161300}.code.e4{background:#e99b19;color:#211500}.code.e5{background:#ea7624;color:#211000}.code.e6{background:#dc3838;color:white}.code.na{background:#888;color:#111}.heard{white-space:normal;overflow:auto;max-height:48px;min-height:36px}.criterion>div:first-child{min-width:0}</style>
 </head>
 <body>
 <div class="app">
-<header><div><h1>Ski-Prüfung</h1><div class="sub">Sprachgesteuerte Beurteilung · V0.2</div></div><div id="status" class="status">Bereit</div></header>
+<header><div><h1>Ski-Prüfung</h1><div class="sub">Sprachgesteuerte Beurteilung · V0.3</div></div><div id="status" class="status">Bereit</div></header>
 <section class="top"><div><label>AKTUELLER PRÜFLING</label><div class="number" id="candidate">01</div></div><div style="text-align:right"><label>ERFASST</label><div class="number" id="count">0/8</div></div></section>
 <main class="groups" id="groups">
 <section class="group"><h2>1 · Aufgabenstellung</h2>
@@ -71,30 +71,39 @@ const criteria={tempo:["fahrtempo","tempo"],korridor:["fahrkorridor","korridor"]
 let data={},notes={A:null,B:null},candidate=1,active=false,recognition=null,finalTranscript="",confirmed=false,session=Date.now();
 const $=id=>document.getElementById(id);
 const total=()=>notes.A!==null&&notes.B!==null?(notes.A+notes.B)/2:null;
-function render(){let n=0;for(const k of Object.keys(criteria)){const v=data[k],c=$("code-"+k);if(v)n++;c.textContent=v?(v.na?"N/R":v.grade):"—";c.className="code"+(v?(v.na?" na":" set"):"");$("comment-"+k).textContent=v?(v.comment||(v.na?"Nicht relevant":"")):"";}$("count").textContent=n+"/8";$("candidate").textContent=String(candidate).padStart(2,"0");$("noteA").textContent=notes.A??"—";$("noteB").textContent=notes.B??"—";$("total").textContent=total()===null?"—":total().toLocaleString("de-DE",{minimumFractionDigits:1});}
+function render(){let n=0;for(const k of Object.keys(criteria)){const v=data[k],c=$("code-"+k);if(v)n++;c.textContent=v?(v.na?"N/R":v.grade):"—";c.className="code"+(v?(v.na?" na":" "+v.grade.toLowerCase()):"");$("comment-"+k).textContent=v?(v.comment||(v.na?"Nicht relevant":"")):"";}$("count").textContent=n+"/8";$("candidate").textContent=String(candidate).padStart(2,"0");$("noteA").textContent=notes.A??"—";$("noteB").textContent=notes.B??"—";$("total").textContent=total()===null?"—":total().toLocaleString("de-DE",{minimumFractionDigits:1});}
 function toast(t){$("toast").textContent=t;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2400)}
 const words={eins:1,ein:1,eine:1,zwei:2,drei:3,vier:4,fünf:5,fuenf:5,sechs:6};
 const num="[1-6]|eins|ein|eine|zwei|drei|vier|fünf|fuenf|sechs";
 const value=x=>words[x]||Number(x);
 const norm=s=>s.toLowerCase().replace(/[.,;:!?]/g," ").replace(/\s+/g," ").trim();
 const aliases=Object.entries(criteria).flatMap(([k,arr])=>arr.map(a=>[a,k]));
-aliases.push(["note a","A"],["note b","B"],["prüfer a note","A"],["prüfer b note","B"],["bewertung bestätigen","confirm"],["nächster prüfling","next"]);
+aliases.push(["letzter prüfling","prev"],["vorheriger prüfling","prev"],["koridor","korridor"],["korridore","korridor"],["note a","A"],["note b","B"],["prüfer a note","A"],["prüfer b note","B"],["bewertung bestätigen","confirm"],["nächster prüfling","next"]);
 aliases.sort((a,b)=>b[0].length-a[0].length);
 const pattern=new RegExp("\\b(?:"+aliases.map(a=>a[0]).join("|")+")\\b","g");
-function finishCandidate(){if(!Object.keys(data).length&&notes.A===null&&notes.B===null)return true;try{localStorage.setItem("ski-assessment-"+session+"-"+candidate,JSON.stringify({candidate,data,notes,total:total(),confirmed,at:new Date().toISOString()}));return true;}catch(e){toast("Speichern fehlgeschlagen");return false;}}
-function processPhrase(raw){const s=norm(raw);const hits=[...s.matchAll(pattern)];for(let i=0;i<hits.length;i++){const h=hits[i],k=aliases.find(a=>a[0]===h[0])[1];let part=s.slice(h.index+h[0].length,hits[i+1]?.index??s.length).trim();if(k==="confirm"){confirmed=true;finishCandidate();toast("Bewertung bestätigt");continue;}if(k==="next"){if(finishCandidate()){candidate++;data={};notes={A:null,B:null};confirmed=false;toast("Nächster Prüfling "+candidate);}continue;}if(k==="A"||k==="B"){const m=part.match(new RegExp("^(?:korrektur )?("+num+")$"));if(m){notes[k]=value(m[1]);confirmed=false;}continue;}if(/nicht relevant|entfällt/.test(part)){data[k]={na:true,comment:"Nicht relevant"};confirmed=false;continue;}const matches=[...part.matchAll(new RegExp("\\be\\s*("+num+")\\b","g"))];if(matches.length){const m=matches.at(-1);data[k]={grade:"E"+value(m[1]),comment:part.slice(m.index+m[0].length).replace(/^\s*(kommentar|korrektur)\s*/,"").trim()};confirmed=false;}else if(data[k]&&part){data[k].comment=part;confirmed=false;}}
-render();$("heard").textContent="Erkannt: "+raw;}
+const records=new Map();
+function finishCandidate(){const record={candidate,data:JSON.parse(JSON.stringify(data)),notes:{...notes},total:total(),confirmed,at:new Date().toISOString()};try{localStorage.setItem("ski-assessment-"+session+"-"+candidate,JSON.stringify(record));records.set(candidate,record);return true;}catch(e){toast("Speichern fehlgeschlagen");return false;}}
+function move(delta){if(candidate+delta<1){toast("Bereits erster Prüfling");return;}if(!finishCandidate())return;candidate+=delta;const r=records.get(candidate);data=r?JSON.parse(JSON.stringify(r.data)):{};notes=r?{...r.notes}:{A:null,B:null};confirmed=r? r.confirmed:false;toast("Prüfling "+candidate);}
+let pending=null;
+function processPhrase(raw){const s=norm(raw);const hits=[...s.matchAll(pattern)];const blocked=[];const commands=[];
+if(pending&&!hits.length){commands.push({...pending,part:pending.needsE?"e "+s:s});pending=null;}
+else if(hits.length){pending=null;for(let i=0;i<hits.length;i++){const h=hits[i],k=aliases.find(a=>a[0]===h[0])[1];let part=s.slice(h.index+h[0].length,hits[i+1]?.index??s.length).trim();const prefix=s.slice(i?hits[i-1].index+hits[i-1][0].length:0,h.index);const correction=/\bkorrektur\s*$/.test(prefix)||/^korrektur\b/.test(part);if(i+1<hits.length)part=part.replace(/\bkorrektur\s*$/,"").trim();part=part.replace(/^korrektur\s*/,"");commands.push({k,part,correction});}}
+for(const {k,part,correction} of commands){if(k==="confirm"){confirmed=true;if(finishCandidate())toast("Bewertung bestätigt");else confirmed=false;continue;}if(k==="next"||k==="prev"){move(k==="next"?1:-1);continue;}
+if(k==="A"||k==="B"){const m=part.match(new RegExp("^(?:note\\s+)?("+num+")\\b"));if(!m){if(!part)pending={k,correction};continue;}const v=value(m[1]);if(notes[k]!==null&&!correction){if(notes[k]!==v)blocked.push("Note "+k);continue;}notes[k]=v;confirmed=false;continue;}
+const na=/^(?:nicht relevant|entfällt)\b/.test(part);const m=part.match(new RegExp("^(?:erfüllungsgrad\\s+)?e\\s*("+num+")\\b"));if(!na&&!m){if(!part||part==="e")pending={k,correction,needsE:part==="e"};continue;}
+const v=na?{na:true,comment:"Nicht relevant"}:{grade:"E"+value(m[1]),comment:part.slice(m[0].length).replace(/^\s*kommentar\s*/,"").trim()};if(data[k]&&!correction){if(JSON.stringify(data[k])!==JSON.stringify(v))blocked.push(k);continue;}data[k]=v;confirmed=false;}
+render();$("heard").textContent="Erkannt: "+raw;if(blocked.length)toast("Bereits bewertet – Korrektur erforderlich: "+blocked.join(", "));}
 function startRecognition(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){$("status").textContent="Sprache nicht verfügbar";$("status").className="status err";toast("Dieser Browser unterstützt keine integrierte Spracherkennung. Bitte in einem unterstützten Browser testen.");return false;}
  recognition=new SR();recognition.lang="de-DE";recognition.continuous=true;recognition.interimResults=true;
  recognition.onstart=()=>{$("status").textContent="Hört zu";$("status").className="status live";$("heard").textContent="Ich höre zu …";};
  recognition.onresult=e=>{let interim="";for(let i=e.resultIndex;i<e.results.length;i++){let t=e.results[i][0].transcript;if(e.results[i].isFinal){finalTranscript+=t+" ";processPhrase(t);}else interim+=t;}if(interim)$("heard").textContent="Live: "+interim;};
- recognition.onerror=e=>{if(e.error!=="no-speech"){$("status").textContent="Mikrofon: "+e.error;$("status").className="status err";}};
+ recognition.onerror=e=>{if(["not-allowed","service-not-allowed"].includes(e.error)){active=false;$("start").disabled=false;$("stop").disabled=true;}if(e.error!=="no-speech"){$("status").textContent="Mikrofon: "+e.error;$("status").className="status err";}};
  recognition.onend=()=>{if(active){try{recognition.start()}catch(e){}}};
  try{recognition.start();return true}catch(e){toast("Mikrofon konnte nicht gestartet werden.");return false;}
 }
-$("start").onclick=()=>{if(active)return;active=true;$("start").disabled=true;$("stop").disabled=false;if(!startRecognition()){active=false;$("start").disabled=false;$("stop").disabled=true;}};
+$("start").onclick=()=>{if(active)return;active=true;pending=null;$("start").disabled=true;$("stop").disabled=false;if(!startRecognition()){active=false;$("start").disabled=false;$("stop").disabled=true;}};
 $("stop").onclick=()=>{$("endMessage").textContent=confirmed?"Alle erfassten Bewertungen bleiben gespeichert.":"Die aktuelle Bewertung ist noch nicht bestätigt. Beim Beenden wird sie als unbestätigt gespeichert.";$("endDialog").showModal();};
 $("cancelEnd").onclick=()=>$("endDialog").close();
 $("confirmEnd").onclick=()=>{if(!finishCandidate())return;$("endDialog").close();active=false;if(recognition){recognition.onend=null;recognition.stop();}$("status").textContent="Beendet";$("status").className="status";$("start").disabled=false;$("stop").disabled=true;$("heard").textContent="Prüfung beendet. Lokal gespeichert.";};
