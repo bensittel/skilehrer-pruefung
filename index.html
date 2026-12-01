@@ -1,4 +1,4 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#102b3f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><title>Ski-Prüfung V0.8.2</title>
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#102b3f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><title>Ski-Prüfung V0.8.4</title>
 <style>
 :root{color-scheme:dark;--bg:#102b3f;--panel:#203b4f;--bar:#294657;--fg:#fff;--muted:#bad0dd;--line:#496477;--accent:#78df98;--e1:#16803c;--e2:#65a30d;--e3:#c2a500;--e4:#e99b19;--e5:#ea7624;--e6:#dc3838}
 :root.light{color-scheme:light;--bg:#fff;--panel:#f2f2f2;--bar:#000;--fg:#000;--muted:#333;--line:#777;--accent:#006b21;--e1:#fff;--e2:#82c600;--e3:#ffe000;--e4:#ffb000;--e5:#ff7900;--e6:#e00000}
@@ -37,182 +37,922 @@
 @media(max-width:370px){.participant{gap:5px}.participant strong{font-size:29px}.participant.long strong{font-size:20px}.participant.xlong strong{font-size:16px}.tablehead .participant .u{min-width:23px;width:23px;padding:1px}}
 @media(max-height:720px){.endrow button{min-height:36px}.setup .setupdesc{height:44px}.setup .titleline{margin-top:12px}.schematic{gap:6px;padding:7px}.listfooter button{min-height:30px}}
 @media(max-height:590px){.setup .setupgrid input:not([type=checkbox]),.setup .setupgrid .seg,.setup .checkopt{height:26px;min-height:26px}.setup .setupdesc{height:36px}.setup .titleline{margin-top:8px}.schematic{gap:4px;padding:5px}.schematiclabel{gap:1px}.schematicgrades{padding-top:4px}.setup .setupstart{min-height:28px}.participant strong{font-size:28px}.tablehead{min-height:30px}}
-.management #examrows{overflow:auto;min-height:0;flex:1;display:flex;flex-direction:column;gap:6px;touch-action:pan-y}.examcard{display:block;width:100%;text-align:left;background:var(--panel);padding:9px 10px;flex:none;font-weight:400;line-height:1.28;overflow-wrap:anywhere}.examcard .row{justify-content:space-between;gap:6px;align-items:flex-start}.examcard .examtype{font-weight:800;font-size:15px;margin:3px 0}.examcard .task{white-space:pre-wrap;font-size:13px;margin:2px 0 5px}.examcard .meta{font-size:11px;color:var(--muted)}.export-fresh{color:var(--accent)}.export-old{color:#ffe000}.export-none{color:#ff6262}.light .export-old{color:#815300}.light .export-none{color:#b91c1c}.examcard .exstatus{font-size:11px;font-weight:700}.manage-action{display:block;width:100%;margin:5px 0;min-height:40px}.head #home{font-size:12px;min-height:30px}.archive-info{color:var(--muted);font-size:11px;text-align:center}.archive .code:disabled,.archive .comment:disabled,.archive .general:disabled,.archive .u:disabled{opacity:1}#newExam{min-height:40px;flex:none}/* V0.8.2 */
+.management #examrows{overflow:auto;min-height:0;flex:1;display:flex;flex-direction:column;gap:6px;touch-action:pan-y}.examcard{display:block;width:100%;text-align:left;background:var(--panel);padding:9px 10px;flex:none;font-weight:400;line-height:1.28;overflow-wrap:anywhere}.examcard .row{justify-content:space-between;gap:6px;align-items:flex-start}.examcard .examtype{font-weight:800;font-size:15px;margin:3px 0}.examcard .task{white-space:pre-wrap;font-size:13px;margin:2px 0 5px}.examcard .meta{font-size:11px;color:var(--muted)}.export-fresh{color:var(--accent)}.export-old{color:#ffe000}.export-none{color:#ff6262}.light .export-old{color:#815300}.light .export-none{color:#b91c1c}.examcard .exstatus{font-size:11px;font-weight:700}.manage-action{display:block;width:100%;margin:5px 0;min-height:40px}.head #home{font-size:12px;min-height:30px}.archive-info{color:var(--muted);font-size:11px;text-align:center}.archive .code:disabled,.archive .comment:disabled,.archive .general:disabled,.archive .u:disabled{opacity:1}#newExam{min-height:40px;flex:none}/* V0.8.4 */
 .head{position:relative}.version{position:absolute;left:50%;transform:translateX(-50%);font-size:11px;color:var(--muted);pointer-events:none}.setup .titleline{margin-top:auto}.setup .setupstart{margin-top:0}.setup .setupgrid,.setup .setupdesc,.setup .preview,.setup .setupnote{flex-shrink:0}.setup{overflow:auto}.setup input:disabled:not([type=checkbox]),.setup textarea:disabled{opacity:1;color:var(--fg);-webkit-text-fill-color:var(--fg)}#modalBody{white-space:pre-wrap;overflow-wrap:anywhere}.setup .seg button:disabled.selected{opacity:.8}.setup-actions{display:flex;gap:6px;flex:none}.setup-actions button{flex:1}.detailhint{font-size:11px;color:var(--muted)}.saveerror{background:#9e2929;color:#fff;padding:6px;border-radius:4px;font-size:12px;flex:none}.participant .numberbutton{border:0;background:none;color:inherit;padding:0;min-height:32px;min-width:0}.state.absent{color:var(--muted);font-size:13px}.examcard{padding:7px 8px}.examcard .task{margin:1px 0 3px}.examcard .examtype{margin:1px 0}.absent-note{color:var(--muted);font-weight:bold;font-size:12px}.setup .setupdesc:read-only{overflow:auto}
-</style></head><body><main class="app"><header class="head"><h1 id="title">Prüfungsdetails</h1><span class="version" id="version" hidden>V0.8.2</span><div class="rightbuttons"><button id="home" hidden>‹ Prüfungen</button><span class="status" id="status" hidden>Bereit</span><button id="editDetails" hidden aria-label="Prüfungsdetails bearbeiten">✎</button><button id="theme" aria-label="Design wechseln">☀</button></div></header><div id="saveerror" class="saveerror" role="alert" hidden>Speichern fehlgeschlagen. Daten sind nur im Arbeitsspeicher. Bitte Excel exportieren und Speichern erneut versuchen. <button id="retrySave">Erneut speichern</button></div>
-<section id="management" class="screen management" hidden><button id="newExam" class="primary">+ Neue Prüfung</button><div id="examrows"></div></section><section id="setup" class="screen setup" hidden><div class="setupgrid"><div class="left"><input id="date" type="date" aria-label="Prüfungsdatum"><input id="ort" placeholder="Ort" aria-label="Ort"><input id="a" placeholder="Prüfer A" aria-label="Prüfer A"><input id="b" placeholder="Prüfer B" aria-label="Prüfer B"><div class="range" aria-label="Startnummern"><input id="first" type="number" min="1" max="9999" value="1" aria-label="Erste Startnummer">→<input id="last" type="number" min="1" max="9999" value="50" aria-label="Letzte Startnummer"></div></div><div class="right"><div class="seg" data-opt="level"><button data-val="1">Level 1</button><button data-val="2">Level 2</button></div><div class="seg" data-opt="discipline"><button data-val="technik">Technik</button><button data-val="frei" aria-label="Freie Abfahrt">FA</button></div><label class="checkopt" id="splitopt"><input type="checkbox" id="splitcheck">Abschnittwechsel</label><label class="checkopt"><input type="checkbox" id="specialcheck">Besondere Aufgabe</label></div></div><textarea class="setupdesc" id="description" placeholder="Aufgabenstellung beschreiben …" aria-label="Aufgabenstellung"></textarea><div id="detailhint" class="detailhint" hidden></div><div class="titleline"><span>Vorschau Notenblatt</span><span id="previewcount" class="muted"></span></div><div id="preview" class="preview"></div><div class="setupnote" id="rangeinfo"></div><div class="setup-actions"><button id="cancelDetails" hidden>Abbrechen</button><button id="start" class="primary setupstart">Prüfung starten</button></div></section>
-<section id="eval" class="screen" hidden><div id="sheet" class="screen"></div><div id="warning" class="warn" hidden></div><div id="heard" class="heard">Sprachsteuerung bereit</div><div class="nav"><button id="prev">‹ Letzter</button><button id="confirm" class="primary">Bestätigen</button><button id="next">Nächster ›</button></div><div class="endrow"><button id="list">Notenliste</button><button id="mic" aria-label="Mikrofon einschalten" aria-pressed="false"></button></div></section>
+
+#sheet.scale4{--e2:#c2a500;--e3:#e99b19;--e4:#dc3838}.light #sheet.scale4{--e2:#ffe000;--e3:#ffb000;--e4:#e00000}#sheet.scale4 .e4{color:#fff}.light #sheet.scale4 .e1{background:#16803c;color:#fff}
+/* V0.8.4: keep the original two-column sheet geometry. */
+.code.default{background:var(--panel);color:var(--muted);border-color:var(--line)}
+.cell.dictation{outline:1px solid #80c9f5;outline-offset:1px;border-radius:4px}
+.light .cell.dictation{outline-color:#0068a0}
+#mic{position:relative}#mic .speech-alert{position:absolute;right:9px;top:50%;transform:translateY(-50%);color:#ffe000;font-size:17px;font-weight:bold}.light #mic .speech-alert{color:#805500}
+#editBanner{font-size:11px;color:var(--accent);font-weight:bold;text-align:center}#editActions{display:flex;gap:4px}#editActions button{flex:1;min-height:32px}
+#sheet .code:disabled,#sheet .comment:disabled,#sheet .general:disabled,#sheet .grade:disabled,#sheet .numberbutton:disabled,#sheet .u:disabled{opacity:1;cursor:default}
+</style></head><body><main class="app"><header class="head"><h1 id="title">Prüfungsdetails</h1><span class="version" id="version" hidden>V0.8.4</span><div class="rightbuttons"><button id="home" hidden>‹ Prüfungen</button><span class="status" id="status" hidden>Bereit</span><button id="editDetails" hidden aria-label="Prüfungsdetails bearbeiten">✎</button><button id="editResult" hidden aria-label="Bestätigte Bewertung bearbeiten">✎</button><button id="theme" aria-label="Design wechseln">☀</button></div></header><div id="saveerror" class="saveerror" role="alert" hidden>Speichern fehlgeschlagen. Daten sind nur im Arbeitsspeicher. Bitte Excel exportieren und Speichern erneut versuchen. <button id="retrySave">Erneut speichern</button></div>
+<section id="management" class="screen management" hidden><button id="newExam" class="primary">+ Neue Prüfung</button><div id="examrows"></div></section><section id="setup" class="screen setup" hidden><div class="setupgrid"><div class="left"><input id="date" type="date" aria-label="Prüfungsdatum"><input id="ort" placeholder="Ort" aria-label="Ort"><input id="a" placeholder="Prüfer A" aria-label="Prüfer A"><input id="b" placeholder="Prüfer B" aria-label="Prüfer B"><div class="range" aria-label="Startnummern"><input id="first" type="number" min="1" max="9999" placeholder="von" aria-label="Erste Startnummer">→<input id="last" type="number" min="1" max="9999" placeholder="bis" aria-label="Letzte Startnummer"></div></div><div class="right"><div class="seg" data-opt="level"><button data-val="1">Level 1</button><button data-val="2">Level 2</button></div><div class="seg" data-opt="discipline"><button data-val="technik">Technik</button><button data-val="frei" aria-label="Freie Abfahrt">FA</button></div><label class="checkopt" id="splitopt"><input type="checkbox" id="splitcheck">Abschnittwechsel</label><label class="checkopt"><input type="checkbox" id="specialcheck">Besondere Aufgabe</label></div></div><textarea class="setupdesc" id="description" placeholder="Aufgabenstellung beschreiben …" aria-label="Aufgabenstellung"></textarea><div id="detailhint" class="detailhint" hidden></div><div class="titleline"><span>Vorschau Notenblatt</span><span id="previewcount" class="muted"></span></div><div id="preview" class="preview"></div><div class="setupnote" id="rangeinfo"></div><div class="setup-actions"><button id="cancelDetails" hidden>Abbrechen</button><button id="start" class="primary setupstart">Prüfung starten</button></div></section>
+<section id="eval" class="screen" hidden><div id="editBanner" hidden>Editiermodus · Änderungen erst nach Speichern wirksam</div><div id="sheet" class="screen"></div><div id="warning" class="warn" hidden></div><div id="heard" class="heard">Sprachsteuerung bereit</div><div id="editActions" hidden><button id="cancelResult">Abbrechen</button><button id="saveResult" class="primary">Speichern</button></div><div class="nav" id="evalNav"><button id="prev">‹ Letzter</button><button id="confirm" class="primary">Bestätigen</button><button id="next">Nächster ›</button></div><div class="endrow"><button id="list">Notenliste</button><button id="mic" aria-label="Mikrofon einschalten" aria-pressed="false"></button></div></section>
 <section id="listview" class="screen" hidden><div id="listcount" class="muted"></div><div class="listtools" id="filters"><button data-filter="all">Alle</button><button data-filter="done">Bestätigt</button><button data-filter="open">Offene</button><button data-filter="u">Unsichere</button></div><div class="scroll"><table class="listtable"><thead><tr><th>Starter</th><th class="markcell">U</th><th>A</th><th>B</th><th>Gesamt</th><th style="width:42px;padding:4px 1px" aria-label="Status">Status</th></tr></thead><tbody id="listrows"></tbody></table></div><div class="listfooter"><button id="back">‹ Notenblatt</button><button id="export">Excel-Export</button><button id="log">Protokoll</button><button id="end" class="danger">Prüfung beenden</button></div></section></main><div id="toast" class="toast" hidden></div><dialog id="modal"><h2 id="modalTitle"></h2><div id="modalBody" style="margin-top:8px"></div><div class="dialogbuttons"><button id="cancelModal">Abbrechen</button><button id="okModal" class="primary">OK</button></div></dialog>
 <script>
 'use strict';
-const $=id=>document.getElementById(id), KEY='ski-pruefung-v07-session', PREF='ski-pruefung-v07-pref', LOG='ski-pruefung-v07-log', ARCHIVE='ski-pruefung-v08-exams';
-const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function read(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
-let exams=read(ARCHIVE,null); if(!Array.isArray(exams)){const legacy=read(KEY,null);exams=legacy?[{...legacy,legacy:true}]:[];try{localStorage.setItem(ARCHIVE,JSON.stringify(exams))}catch{}}
-let prefs=read(PREF,{}), config={level:'2',discipline:'technik',split:false,special:false}, session=null, screen='setup', filter='all', activeSection=1, pending=null, criterionContext=null, modalAction=null, speechLog=read(LOG,[]), toastTimer, issueHint=null, detailsExam=null, editingDetails=false, storageFailed=false;
-const labels={tempo:'Tempo',korridor:'Korridor',aufgabe:'Aufgabe',kanten:'Kanten',drehen:'Drehen',wechsel:'Wechsel',steuerung:'Steuerung'};
-const groups=c=>[['Aufgabenstellung',['tempo','korridor',...(c.special?['aufgabe']:[])]],['Hauptbewegungen',['kanten','drehen']],['Regulative Bewegungen',['wechsel','steuerung']]];
-const sections=c=>c.discipline==='technik'&&c.split?2:1, keys=c=>groups(c).flatMap(g=>g[1]);
-const empty=()=>({cells:{},notes:{A:null,B:null},general:'',uncertain:false,confirmed:false,issues:[]});
-const rec=()=>session.records[session.current]??(session.records[session.current]=empty());
-const total=r=>r.notes.A!=null&&r.notes.B!=null?(r.notes.A+r.notes.B)/2:null;
-const fmt=n=>n==null?'–':String(n).replace('.',','); const gradeColor=n=>n==null?'empty':n>=5?'bad':n===4.5?'mid':'good';
-const numberLabel=n=>String(n).padStart(2,'0');
-function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,2500)}
-function persistExams(next){try{localStorage.setItem(ARCHIVE,JSON.stringify(next));exams=next;storageFailed=false;$('saveerror').hidden=true;return true}catch{storageFailed=true;$('saveerror').hidden=false;toast('Speichern fehlgeschlagen – bitte sofort exportieren');return false}}
-$('retrySave').onclick=()=>{if(persistExams(exams))toast('Daten gespeichert')};
-window.addEventListener('beforeunload',e=>{if(storageFailed){e.preventDefault();e.returnValue=''}});
-function save(){if(!session)return false;if(hasAssessment(session))session.assessmentStarted=true;const i=exams.findIndex(p=>p.id===session.id),next=exams.slice();if(i<0)next.push(session);else next[i]=session;return persistExams(next)}
-function seqFor(p){let {first,last}=p.config,d=Math.sign(last-first)||1;return Array.from({length:Math.abs(last-first)+1},(_,i)=>first+i*d)}
-function countConfirmed(p){return seqFor(p).filter(n=>!p.records[n]?.absent&&p.records[n]?.confirmed&&p.records[n]?.notes?.A!=null&&p.records[n]?.notes?.B!=null).length}
-const absentCount=p=>seqFor(p).filter(n=>p.records[n]?.absent).length;
-function renderManagement(){let ordered=exams.slice().sort((a,b)=>String(b.config.date).localeCompare(String(a.config.date))||Number(b.id)-Number(a.id));$('examrows').innerHTML=ordered.length?ordered.map(p=>{let c=p.config,n=seqFor(p).length,d=countConfirmed(p),x=p.lastExport,fresh=x&&x.signature===exportSignature(p),cls=!x?'export-none':fresh?'export-fresh':'export-old',dt=x?new Date(x.time).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';return `<button class="examcard" data-exam="${esc(p.id)}"><div class="row meta"><span>${esc(c.date.split('-').reverse().join('.'))} · ${esc(c.ort||'–')}</span><span class="${p.ended?'export-fresh':'export-old'}">${p.ended?'✓ Abgeschlossen':'● Offen'} · ${d}/${n}${absentCount(p)?` · ${absentCount(p)} NA`:``}</span></div><div class="row examtype"><span>Level ${esc(c.level)} · ${c.discipline==='frei'?'Freie Abfahrt':'Technik'}</span><span>›</span></div><div class="task">${esc(c.description||'Keine Aufgabenbeschreibung')}</div><div class="row exstatus ${cls}"><span>▤ ${!x?'Nicht exportiert':`${fresh?'Excel erstellt · aktuell':'Export veraltet'} · ${x.confirmed}/${x.rows} bestätigt · ${x.rows} Starter`}</span><span>${esc(dt)}</span></div></button>`}).join(''):'<p class="muted" style="padding:12px;text-align:center">Noch keine gespeicherten Prüfungen.</p>'}
-function openExam(p,view='eval',mic=false){session=p;activeSection=1;filter='all';pending=null;issueHint=null;$('heard').textContent='Sprachsteuerung bereit';show(view);if(mic&&!p.ended)startMic()}
-function examMenu(p){stopMic();const name=`Level ${p.config.level} · ${p.config.discipline==='frei'?'Freie Abfahrt':'Technik'}`;ask(name,`<p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(p.config.description||'')}</p><button class="manage-action" data-manage="open">${p.ended?'Notenliste öffnen':'Prüfung fortsetzen'}</button>${p.ended?'<button class="manage-action" data-manage="reopen">Prüfung wieder öffnen</button>':''}<button class="manage-action" data-manage="details">Prüfungsdetails</button><button class="manage-action" data-manage="export">Excel exportieren</button><button class="manage-action danger" data-manage="delete">Prüfung löschen</button>`,()=>{},'Schließen','manage',true);$('modalBody').querySelectorAll('[data-manage]').forEach(b=>b.onclick=()=>{let action=b.dataset.manage;closeModal();if(action==='open')openExam(p,p.ended?'list':'eval',!p.ended);if(action==='details')openDetails(p);if(action==='export'){exportExcel(p);renderManagement()}if(action==='reopen')ask('Prüfung wieder öffnen?','Die archivierte Prüfung kann danach wieder bearbeitet werden.',()=>{p.ended=false;session=p;if(!save()){p.ended=true;return}openExam(p,'eval',false)},'Wieder öffnen');if(action==='delete')ask('Prüfung endgültig löschen?',`Alle lokal gespeicherten Noten und Kommentare dieser Prüfung werden gelöscht.${!p.lastExport?' Es wurde noch kein Export erstellt.':p.lastExport.signature!==exportSignature(p)?' Der letzte Export ist veraltet.':' Eine aktuelle Excel-Datei wurde erstellt.'} Die App kann nicht prüfen, ob die Datei tatsächlich gespeichert wurde. Bitte vorher die Sicherung kontrollieren.` ,()=>{if(persistExams(exams.filter(x=>x.id!==p.id))){if(session?.id===p.id)session=null;renderManagement()}},'Löschen')})}
-$('examrows').onclick=e=>{let b=e.target.closest('[data-exam]');if(b){let p=exams.find(x=>String(x.id)===b.dataset.exam);if(p)examMenu(p)}};
-$('newExam').onclick=()=>{if(storageFailed&&!persistExams(exams))return;detailsExam=null;editingDetails=false;session=null;config={level:'2',discipline:'technik',split:false,special:false};$('date').value=dateNow();$('ort').value=prefs.ort||'';$('a').value=prefs.a||'';$('b').value=prefs.b||'';$('first').value=1;$('last').value=50;$('description').value='';show('setup')};
-$('home').onclick=()=>{if(screen==='setup'&&editingDetails){cancelDetails();return}if(session&&!save())return;stopMic();detailsExam=null;editingDetails=false;show('management')};
-function setTheme(light){document.documentElement.classList.toggle('light',light);$('theme').textContent=light?'☾':'☀';prefs.light=light;try{localStorage.setItem(PREF,JSON.stringify(prefs))}catch{}}setTheme(!!prefs.light);$('theme').onclick=()=>setTheme(!prefs.light);
-function dateNow(){let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
-$('date').value=dateNow();$('ort').value=prefs.ort||'';$('a').value=prefs.a||'';$('b').value=prefs.b||'';
-function range(){let a=Number($('first').value),b=Number($('last').value);return Number.isInteger(a)&&Number.isInteger(b)&&a>=1&&b>=1&&a<=9999&&b<=9999&&Math.abs(a-b)<1000?{a,b}:null}
-function show(s){screen=s;for(const [id,n] of [['management','management'],['setup','setup'],['eval','eval'],['listview','list']])$(id).hidden=n!==s;$('title').textContent=s==='management'?'Prüfungen':s==='setup'?'Prüfungsdetails':s==='list'?'Notenliste':'Notenblatt';$('version').hidden=s!=='management';$('home').hidden=!['setup','list'].includes(s);$('editDetails').hidden=!(s==='setup'&&detailsExam&&!editingDetails);document.querySelector('.head').classList.toggle('live',s==='eval');$('status').hidden=true;criterionContext=null;pending=null;if(s==='management'||s==='setup')stopMic();render()}
-function renderSheet(c,r,n,preview=false){let count=sections(c),cols=Array.from({length:count},(_,i)=>i+1);let out=`<div class="tablehead" style="--sections:${count}"><div class="participant ${String(n).length>=4?'xlong':String(n).length===3?'long':''}"><button class="numberbutton" data-action="attendance" aria-label="Teilnehmerstatus ändern"><strong>${esc(numberLabel(n))}</strong></button>${preview?'':`<button class="u ${r.uncertain?'':'off'}" data-action="u" aria-label="Unsicher-Markierung">U</button>`}</div>${cols.map(s=>`<button data-section="${s}" class="${s===(preview?1:activeSection)?'selected':''}">Abschnitt ${s}</button>`).join('')}</div><div class="table" style="--sections:${count}">`;
-for(const [group,ks] of groups(c)){out+=`<div class="grouphead">${group.toUpperCase()}</div>`;for(const k of ks){out+=`<div class="criterion"><span class="cname">${labels[k]}</span>`;for(const s of cols){const v=r.cells[`${s}:${k}`]||{},g=v.grade||'–';out+=`<div class="cell"><button class="code ${g==='N/R'?'na':g.toLowerCase()}" data-cell="${s}:${k}" aria-label="${labels[k]} Abschnitt ${s} bewerten">${g}</button><button class="comment" data-cell="${s}:${k}" title="${esc(v.comment)}" aria-label="Kommentar ${labels[k]} Abschnitt ${s}">${esc(v.comment||'')}</button></div>`}out+='</div>'}}
-out+=`</div><button class="general" data-action="general"><b>Kommentar</b><span>${esc(r.general||'–')}</span></button><div class="gradebar">${[['Note A',r.notes.A,'A'],['Note B',r.notes.B,'B'],['Gesamt',total(r),'']].map(([l,v,k])=>`<button class="grade ${gradeColor(v)}" ${k?`data-note="${k}"`:'disabled'}><small>${l}</small><strong>${fmt(v)}</strong></button>`).join('')}</div>`;return out;}
-function renderPreview(c,n){const count=sections(c),cols=Array.from({length:count},(_,i)=>i+1),style=`--sections:${count}`;return `<div class="schematic" style="${style}"><div class="schematicrow schematichead"><span></span>${cols.map(s=>`<span class="schematicsection">Abschnitt ${s}</span>`).join('')}</div>${groups(c).map(([group,ks])=>`<div class="schematicrow"><div class="schematiclabel"><strong>${group}</strong><span>${ks.map(k=>labels[k]).join(' · ')}</span></div>${cols.map(s=>`<div class="schematicmarks" aria-label="Abschnitt ${s}: ${ks.length} Kriterien">${ks.map(()=>'<span class="schematicmark" aria-hidden="true"></span>').join('')}</div>`).join('')}</div>`).join('')}<div class="schematicgrades">Note A · Note B · Gesamtnote</div></div>`}
-function hasAssessment(p){return !!p.assessmentStarted||Object.values(p.records||{}).some(r=>dirty(r)||r.confirmed||r.absent)}
-function validDetailsRange(rr){if(!rr)return false;if(!detailsExam)return true;let c=detailsExam.config,oldLo=Math.min(c.first,c.last),oldHi=Math.max(c.first,c.last);return Math.min(rr.a,rr.b)<=oldLo&&Math.max(rr.a,rr.b)>=oldHi&&(c.first===c.last||Math.sign(rr.b-rr.a)===Math.sign(c.last-c.first))}
-function loadDetails(){let c=detailsExam.config;config={...c};for(let id of ['date','ort','a','b','first','last','description'])$(id).value=c[id]??''}
-function openDetails(p){stopMic();detailsExam=p;editingDetails=false;loadDetails();show('setup')}
-function cancelDetails(){editingDetails=false;loadDetails();show('setup')}
-$('cancelDetails').onclick=cancelDetails;$('editDetails').onclick=()=>{editingDetails=true;show('setup')};
-function setupRender(){let ro=!!detailsExam&&!editingDetails,locked=!!detailsExam&&hasAssessment(detailsExam);for(let id of ['date','ort','a','b','first','last','description']){$(id).disabled=ro}document.querySelectorAll('[data-opt]').forEach(el=>{let k=el.dataset.opt;el.querySelectorAll('button').forEach(b=>{b.classList.toggle('selected',String(config[k])===b.dataset.val);b.disabled=ro||locked||(k==='discipline'&&config.level==='1'&&b.dataset.val==='frei')})});$('splitopt').hidden=config.discipline!=='technik';$('splitcheck').checked=config.split;$('specialcheck').checked=config.special;$('splitcheck').disabled=$('specialcheck').disabled=ro||locked;let rr=range(),valid=validDetailsRange(rr);$('previewcount').textContent=keys(config).length*sections(config)+' Kriterien';$('preview').innerHTML=renderPreview(config,rr?.a??'–');$('rangeinfo').textContent=valid?`${Math.abs(rr.b-rr.a)+1} Teilnehmer · ${rr.a} → ${rr.b}`:detailsExam?'Startnummernbereich nur in bestehender Richtung erweitern (max. 1000).':'Ungültige Startnummern (max. 1000 Teilnehmer)';$('start').disabled=!ro&&!valid;$('start').textContent=detailsExam?(editingDetails?'Speichern':'Bearbeiten'):'Prüfung starten';$('cancelDetails').hidden=!editingDetails;$('detailhint').hidden=!detailsExam;$('detailhint').textContent=ro?'Schreibgeschützt · zum Ändern Stift antippen':locked?'Editiermodus · Prüfungsart gesperrt · Startnummern nur erweiterbar':'Editiermodus · Startnummern nur erweiterbar';}
-function saveDetails(){let rr=range(),p=detailsExam;if(!p||!editingDetails||!validDetailsRange(rr)||!$('date').value||!$('a').value.trim()||!$('b').value.trim()){toast('Eingaben prüfen');return}let old=p.config,locked=hasAssessment(p),c={...old,date:$('date').value,ort:$('ort').value.trim(),a:$('a').value.trim(),b:$('b').value.trim(),description:$('description').value.trim(),first:rr.a,last:rr.b};if(!locked)Object.assign(c,{level:config.level,discipline:config.discipline,split:config.discipline==='technik'&&config.split,special:config.special});let expanded=c.first!==old.first||c.last!==old.last;if(JSON.stringify(c)===JSON.stringify(old)){cancelDetails();return}let updated={...p,config:c,ended:expanded?false:p.ended};if(!persistExams(exams.map(x=>x.id===p.id?updated:x)))return;if(session?.id===p.id)session=updated;detailsExam=updated;editingDetails=false;loadDetails();show('setup');toast('Prüfungsdetails gespeichert')}
-
-function render(){if(screen==='management'){renderManagement();return}if(screen==='setup'){setupRender();return}if(!session)return;let r=rec();if(screen==='eval'){$('sheet').innerHTML=renderSheet(session.config,r.absent?empty():r,session.current);$('confirm').textContent=r.absent?'NA':r.confirmed?'✓ Bestätigt':'Bestätigen';$('confirm').disabled=r.absent||r.confirmed||session.ended;$('sheet').classList.toggle('archive',!!session.ended);if(r.absent||session.ended)$('sheet').querySelectorAll(session.ended?'button:not([data-section])':'button:not([data-section]):not([data-action=attendance])').forEach(b=>b.disabled=true);$('mic').disabled=!!session.ended;let missing=Object.values(r.cells).filter(v=>v.comment&&!v.grade).length, automatic=Object.values(r.cells).filter(v=>v.comment&&v.auto).length, unrecognized=issueHint?.session===session.id&&issueHint?.participant===session.current||r.issues?.length;$('warning').hidden=!r.absent&&!unrecognized&&!missing&&!automatic;$('warning').className='warn';$('warning').textContent=[r.absent?'Nicht angetreten – Startnummer antippen zum Ändern':null,unrecognized?'Ungeklärte Spracheingabe(n) im Protokoll':null,missing?`${missing} Kommentar(e) ohne E-Grad`:null,automatic?`${automatic} Kommentar(e) mit automatischem E1`:null].filter(Boolean).join(' · ')}else renderList()}
-document.querySelectorAll('[data-opt]').forEach(el=>el.onclick=e=>{let v=e.target.dataset.val;if(v===undefined)return;let k=el.dataset.opt;config[k]=v==='true'?true:v==='false'?false:v;if(config.level==='1')config.discipline='technik';setupRender()});for(const id of ['first','last'])$(id).oninput=setupRender;$('splitcheck').onchange=e=>{config.split=e.target.checked;setupRender()};$('specialcheck').onchange=e=>{config.special=e.target.checked;setupRender()};
-function begin(){let rr=range();if(!rr||!$('date').value||!$('a').value.trim()||!$('b').value.trim()){toast('Datum, beide Prüfernamen und Startnummern erforderlich');return}let c={...config,split:config.discipline==='technik'&&config.split,date:$('date').value,ort:$('ort').value.trim(),a:$('a').value.trim(),b:$('b').value.trim(),description:$('description').value.trim(),first:rr.a,last:rr.b};let id=Date.now();while(exams.some(p=>p.id===id))id++;session={id,config:c,current:c.first,records:{},ended:false};if(!save()){session=null;return}prefs={...prefs,ort:c.ort,a:c.a,b:c.b};try{localStorage.setItem(PREF,JSON.stringify(prefs))}catch{}openExam(session,'eval',true)}
-$('start').onclick=()=>{if(!detailsExam)begin();else if(editingDetails)saveDetails();else{editingDetails=true;show('setup')}};
-function sequence(){let {first,last}=session.config,d=Math.sign(last-first)||1;return Array.from({length:Math.abs(last-first)+1},(_,i)=>first+i*d)}
-function dirty(r){return Object.keys(r.cells).length||r.general||r.notes.A!=null||r.notes.B!=null}
-function jump(n){if(!sequence().includes(n)){toast('Startnummer außerhalb der Prüfung');return false}session.current=n;activeSection=1;pending=null;save();show('eval');return true}
-function move(d){let seq=sequence(),i=seq.indexOf(session.current)+d;if(i<0||i>=seq.length){toast('Ende der Startreihenfolge');return}jump(seq[i])}
-function commit(){if(session.ended||rec().absent)return false;criterionContext=null;pending=null;let r=rec();if(r.confirmed)return true;if(r.notes.A==null||r.notes.B==null){toast('Beide Noten erforderlich');return false}let before=JSON.parse(JSON.stringify(r));for(let s=1;s<=sections(session.config);s++)for(const k of keys(session.config)){let id=`${s}:${k}`;if(!r.cells[id]?.grade)r.cells[id]={grade:'E1',comment:r.cells[id]?.comment||'',auto:true}}r.confirmed=true;if(!save()){session.records[session.current]=before;render();return false}render();toast('Bewertung bestätigt');return true}
-function unlock(r){if(r.confirmed)r.confirmed=false}
-function issue(raw){if(screen==='eval'&&!session.ended){let r=rec();(r.issues??=[]).push({time:new Date().toISOString(),raw});save()}issueHint={session:session.id,participant:session.current};speechLog.push({time:new Date().toISOString(),participant:session.current,session:session.id,raw,result:'Ungeklärte Eingabe – nicht zugeordnet'});try{localStorage.setItem(LOG,JSON.stringify(speechLog))}catch{}render()}
-function change(r,correction){if(r.absent){toast("Teilnehmer nicht angetreten – Status zuerst ändern");return false}if(session.ended){toast('Archivierte Prüfung – zuerst wieder öffnen');return false}if(r.confirmed&&!correction){toast('Korrektur erforderlich');return false}unlock(r);return true}
-function setCell(s,k,g,comment,correction=false,replace=false){let r=rec();if(!keys(session.config).includes(k)||s<1||s>sections(session.config)){issue(`Abschnitt ${s}: ${k} ${g||''} ${comment||''}`);return}if(!change(r,correction))return;let id=`${s}:${k}`,old=r.cells[id]||{};r.cells[id]={grade:g||old.grade||null,comment:replace?comment:([old.comment,comment].filter(Boolean).join('; '))};if(!r.cells[id].grade&&!r.cells[id].comment)delete r.cells[id];save();render()}
-function setNote(k,n,correction=false){let r=rec();if(!change(r,correction))return;r.notes[k]=n;save();render()}
-function setGeneral(text,correction=false,replace=false){let r=rec();if(!change(r,correction))return;r.general=replace?text:[r.general,text].filter(Boolean).join('; ');save();render()}
-function mark(n,on){if(session.ended){toast('Archivierte Prüfung – zuerst wieder öffnen');return}let r=session.records[n]??(session.records[n]=empty());if(r.absent)return;if(!on&&r.uncertain){ask(`Teilnehmer ${n}: U entfernen?`,'Die Bewertung wird nicht mehr zur Überprüfung vorgemerkt.',()=>{r.uncertain=false;save();render()},'U entfernen','removeU');return}if(on){r.uncertain=true;save();render()}}
-function ask(title,body,fn,ok='OK',type='other',html=false){if($('modal').open)return;criterionContext=null;pending=null;modalAction={fn,type};$('modalTitle').textContent=title;if(html)$('modalBody').innerHTML=body;else $('modalBody').textContent=body;$('okModal').textContent=ok;$('modal').showModal()}
-function closeModal(){modalAction=null;$('modal').close()}
-$('cancelModal').onclick=closeModal;$('modal').addEventListener('cancel',()=>{modalAction=null});$('okModal').onclick=()=>{let f=modalAction?.fn;modalAction=null;if(f)f();if($('modal').open)$('modal').close()};
-function editCell(id){if(session.ended||rec().absent)return;let [s,k]=id.split(':'),r=rec(),v=r.cells[id]||{};ask(`${labels[k]} · Abschnitt ${s}`,`${r.confirmed?'<p>Bestätigte Bewertung wird korrigiert.</p>':''}<label>Erfüllungsgrad</label><select id="editGrade">${['','E1','E2','E3','E4','E5','E6','N/R'].map(g=>`<option value="${g}" ${g===(v.grade||'')?'selected':''}>${g||'Offen'}</option>`).join('')}</select><label>Kommentar</label><textarea id="editComment" rows="4">${esc(v.comment||'')}</textarea>`,()=>{let g=$('editGrade').value,c=$('editComment').value.trim();unlock(r);if(g||c)r.cells[id]={grade:g||null,comment:c};else delete r.cells[id];save();render()},r.confirmed?'Korrektur speichern':'Speichern','other',true)}
-function editNote(k){if(session.ended||rec().absent)return;let r=rec();ask(`Note ${k}`,`${r.confirmed?'<p>Bestätigte Bewertung wird korrigiert.</p>':''}<select id="editNote">${['',1,2,3,4,5,6].map(n=>`<option value="${n}" ${n===r.notes[k]?'selected':''}>${n||'Offen'}</option>`).join('')}</select>`,()=>setNote(k,$('editNote').value?Number($('editNote').value):null,true),r.confirmed?'Korrektur speichern':'Speichern','other',true)}
-function editGeneral(){if(session.ended||rec().absent)return;let r=rec();ask('Kommentar',`${r.confirmed?'<p>Bestätigte Bewertung wird korrigiert.</p>':''}<textarea id="editGeneral" rows="5">${esc(r.general)}</textarea>`,()=>setGeneral($('editGeneral').value.trim(),true,true),r.confirmed?'Korrektur speichern':'Speichern','other',true)}
-function attendance(){if(session.ended)return;let r=rec(),n=session.current;ask(`Teilnehmer ${n}`,r.absent?'Teilnehmer wieder als angetreten führen? Frühere Bewertungen werden wieder sichtbar.':'Als nicht angetreten markieren? Bereits erfasste Bewertungen bleiben intern erhalten, werden aber bis zur Rücknahme nicht exportiert.',()=>{let before=!!r.absent;r.absent=!before;if(!save()){r.absent=before;return}render()},r.absent?'Angetreten':'Nicht angetreten')}
-$('sheet').onclick=e=>{let t=e.target.closest('button');if(!t)return;if(t.dataset.section){activeSection=Number(t.dataset.section);pending=null;criterionContext=null;render()}else if(t.dataset.cell)editCell(t.dataset.cell);else if(t.dataset.note)editNote(t.dataset.note);else if(t.dataset.action==='general')editGeneral();else if(t.dataset.action==='attendance')attendance();else if(t.dataset.action==='u')mark(session.current,!rec().uncertain)};
-$('warning').onclick=()=>{let issues=rec().issues||[];if(issues.length)ask(`Sprachhinweise · Teilnehmer ${session.current}`,issues.map(x=>typeof x==='string'?x:x.raw).join('\n'),()=>{},'Schließen');else $('log').click()};
-$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('confirm').onclick=commit;$('list').onclick=()=>show('list');$('back').onclick=()=>show('eval');
-function renderList(){$('end').disabled=!!session.ended;$('end').textContent=session.ended?'Abgeschlossen':'Prüfung beenden';let seq=sequence(),rows=seq.map(n=>[n,session.records[n]||empty()]);$('listcount').textContent=`${countConfirmed(session)} / ${seq.length} bestätigt · ${rows.filter(x=>!x[1].absent&&x[1].uncertain).length} unsicher${absentCount(session)?` · ${absentCount(session)} NA`:''}`;$('filters').querySelectorAll('button').forEach(b=>b.classList.toggle('selected',b.dataset.filter===filter));$('listrows').innerHTML=rows.filter(([n,r])=>filter==='all'||filter==='done'&&r.confirmed&&!r.absent||filter==='open'&&!r.confirmed&&!r.absent||filter==='u'&&!r.absent&&r.uncertain).map(([n,r])=>`<tr data-n="${n}" class="${n===session.current?'current':''}"><td><b>${numberLabel(n)}</b></td><td><button class="u ${!r.absent&&r.uncertain?'':'off'}" data-u="${n}" aria-label="U Teilnehmer ${n}" ${r.absent||session.ended?'disabled':''}>${!r.absent&&r.uncertain?'U':'·'}</button></td>${(r.absent?[null,null,null]:[r.notes.A,r.notes.B,total(r)]).map(v=>`<td><span class="notecell ${gradeColor(v)}">${fmt(v)}</span></td>`).join('')}<td><span class="state ${r.absent?'absent':r.confirmed?'ok':dirty(r)?'open':'blank'}" aria-label="${r.absent?'Nicht angetreten':r.confirmed?'Bestätigt':dirty(r)?'Nicht bestätigt':'Nicht bewertet'}">${r.absent?'NA':r.confirmed?'✓':dirty(r)?'✕':'–'}</span></td></tr>`).join('')}
-$('filters').onclick=e=>{let f=e.target.dataset.filter;if(f){filter=f;renderList()}};
-let gesture=null;$('listrows').addEventListener('pointerdown',e=>{gesture={x:e.clientX,y:e.clientY,id:e.pointerId,moved:false}});$('listrows').addEventListener('pointermove',e=>{if(gesture&&Math.hypot(e.clientX-gesture.x,e.clientY-gesture.y)>8)gesture.moved=true});$('listrows').addEventListener('pointercancel',()=>{if(gesture)gesture.moved=true});$('listrows').addEventListener('click',e=>{if(gesture?.moved){gesture=null;return}gesture=null;let u=e.target.closest('[data-u]');if(u){let n=Number(u.dataset.u);mark(n,!session.records[n]?.uncertain);return}let tr=e.target.closest('tr[data-n]');if(tr)jump(Number(tr.dataset.n))});
-function download(name,content,type){let url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)}
+const $ = id => document.getElementById(id), KEY = 'ski-pruefung-v07-session', PREF = 'ski-pruefung-v07-pref', LOG = 'ski-pruefung-v07-log', ARCHIVE = 'ski-pruefung-v08-exams';
+const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function read(k, d) { try {
+    return JSON.parse(localStorage.getItem(k)) ?? d;
+}
+catch {
+    return d;
+} }
+let exams = read(ARCHIVE, null);
+if (!Array.isArray(exams)) {
+    const legacy = read(KEY, null);
+    exams = legacy ? [{ ...legacy, legacy: true }] : [];
+    try {
+        localStorage.setItem(ARCHIVE, JSON.stringify(exams));
+    }
+    catch { }
+}
+let prefs = read(PREF, {}), config = { level: '', discipline: '', split: false, special: false, gradeScale: 4 }, session = null, screen = 'setup', filter = 'all', activeSection = 1, pending = null, criterionContext = null, modalAction = null, speechLog = read(LOG, []), toastTimer, detailsExam = null, editingDetails = false, storageFailed = false, resultDraft = null, dictationTarget = null;
+const scaleOf = p => p?.config?.gradeScale === 4 ? 4 : 6;
+const gradeNames4 = { E1: 'Erfüllt', E2: 'Weitgehend erfüllt', E3: 'Teilweise erfüllt', E4: 'Nicht erfüllt', 'N/R': 'Nicht relevant' };
+const gradeNames6 = { E1: 'Vollständig erfüllt', E2: 'Weitgehend erfüllt', E3: 'Überwiegend erfüllt', E4: 'Teilweise erfüllt', E5: 'Ansatzweise erfüllt', E6: 'Nicht erfüllt', 'N/R': 'Nicht relevant' };
+const validGrade = (p, g) => !g || g === 'N/R' || Array.from({ length: scaleOf(p) }, (_, i) => 'E' + (i + 1)).includes(g);
+const labels = { tempo: 'Tempo', korridor: 'Korridor', aufgabe: 'Aufgabe', kanten: 'Kanten', drehen: 'Drehen', wechsel: 'Wechsel', steuerung: 'Steuerung' };
+const groups = c => [['Aufgabenstellung', ['tempo', 'korridor', ...(c.special ? ['aufgabe'] : [])]], ['Hauptbewegungen', ['kanten', 'drehen']], ['Regulative Bewegungen', ['wechsel', 'steuerung']]];
+const sections = c => c.discipline === 'technik' && c.split ? 2 : 1, keys = c => groups(c).flatMap(g => g[1]);
+const empty = () => ({ cells: {}, notes: { A: null, B: null }, general: '', uncertain: false, confirmed: false, issues: [] });
+// Drafts are deliberately detached from persisted records.
+const storedRecord = () => session.records[session.current] ?? (session.records[session.current] = empty());
+const rec = () => resultDraft?.record ?? storedRecord();
+const clone = x => JSON.parse(JSON.stringify(x));
+const resetContext = () => { criterionContext = null; pending = null; dictationTarget = null; };
+const defaultGrade = (c, v) => v.grade || (scaleOf({ config: c }) === 4 ? 'E1' : '–');
+const canEdit = r => !!session && !session.ended && (!r.confirmed || !!resultDraft);
+function appendLog(entry) { speechLog.push(entry); try {
+    localStorage.setItem(LOG, JSON.stringify(speechLog));
+}
+catch { } }
+const total = r => r.notes.A != null && r.notes.B != null ? (r.notes.A + r.notes.B) / 2 : null;
+const fmt = n => n == null ? '–' : String(n).replace('.', ',');
+const gradeColor = n => n == null ? 'empty' : n >= 5 ? 'bad' : n === 4.5 ? 'mid' : 'good';
+const numberLabel = n => String(n).padStart(2, '0');
+function toast(t) { $('toast').textContent = t; $('toast').hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').hidden = true, 2500); }
+function persistExams(next) { try {
+    localStorage.setItem(ARCHIVE, JSON.stringify(next));
+    exams = next;
+    storageFailed = false;
+    $('saveerror').hidden = true;
+    return true;
+}
+catch {
+    storageFailed = true;
+    $('saveerror').hidden = false;
+    toast('Speichern fehlgeschlagen – bitte sofort exportieren');
+    return false;
+} }
+$('retrySave').onclick = () => { if (persistExams(exams))
+    toast('Daten gespeichert'); };
+window.addEventListener('beforeunload', e => { if (storageFailed) {
+    e.preventDefault();
+    e.returnValue = '';
+} });
+function save() { if (!session)
+    return false; if (resultDraft)
+    return true; if (hasAssessment(session))
+    session.assessmentStarted = true; const i = exams.findIndex(p => p.id === session.id), next = exams.slice(); if (i < 0)
+    next.push(session);
+else
+    next[i] = session; return persistExams(next); }
+function seqFor(p) { let { first, last } = p.config, d = Math.sign(last - first) || 1; return Array.from({ length: Math.abs(last - first) + 1 }, (_, i) => first + i * d); }
+function countConfirmed(p) { return seqFor(p).filter(n => !p.records[n]?.absent && p.records[n]?.confirmed && p.records[n]?.notes?.A != null && p.records[n]?.notes?.B != null).length; }
+const absentCount = p => seqFor(p).filter(n => p.records[n]?.absent).length;
+function renderManagement() { let ordered = exams.slice().sort((a, b) => String(b.config.date).localeCompare(String(a.config.date)) || Number(b.id) - Number(a.id)); $('examrows').innerHTML = ordered.length ? ordered.map(p => { let c = p.config, n = seqFor(p).length, d = countConfirmed(p), x = p.lastExport, fresh = x && x.signature === exportSignature(p), cls = !x ? 'export-none' : fresh ? 'export-fresh' : 'export-old', dt = x ? new Date(x.time).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : ''; return `<button class="examcard" data-exam="${esc(p.id)}"><div class="row meta"><span>${esc(c.date.split('-').reverse().join('.'))} · ${esc(c.ort || '–')}</span><span class="${p.ended ? 'export-fresh' : 'export-old'}">${p.ended ? '✓ Abgeschlossen' : '● Offen'} · ${d}/${n}${absentCount(p) ? ` · ${absentCount(p)} NA` : ``}</span></div><div class="row examtype"><span>Level ${esc(c.level)} · ${c.discipline === 'frei' ? 'Freie Abfahrt' : 'Technik'} <small class="muted">· E1–E${scaleOf(p)}</small></span><span>›</span></div><div class="task">${esc(c.description || 'Keine Aufgabenbeschreibung')}</div><div class="row exstatus ${cls}"><span>▤ ${!x ? 'Nicht exportiert' : `${fresh ? 'Excel erstellt · aktuell' : 'Export veraltet'} · ${x.confirmed}/${x.rows} bestätigt · ${x.rows} Starter`}</span><span>${esc(dt)}</span></div></button>`; }).join('') : '<p class="muted" style="padding:12px;text-align:center">Noch keine gespeicherten Prüfungen.</p>'; }
+function openExam(p, view = 'eval', mic = false) { session = p; activeSection = 1; filter = 'all'; pending = null; $('heard').textContent = 'Sprachsteuerung bereit'; show(view); if (mic && !p.ended)
+    startMic(); }
+function examMenu(p) { stopMic(); const name = `Level ${p.config.level} · ${p.config.discipline === 'frei' ? 'Freie Abfahrt' : 'Technik'}`; ask(name, `<p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(p.config.description || '')}</p><button class="manage-action" data-manage="open">${p.ended ? 'Notenliste öffnen' : 'Prüfung fortsetzen'}</button>${p.ended ? '<button class="manage-action" data-manage="reopen">Prüfung wieder öffnen</button>' : ''}<button class="manage-action" data-manage="details">Prüfungsdetails</button><button class="manage-action" data-manage="export">Excel exportieren</button><button class="manage-action danger" data-manage="delete">Prüfung löschen</button>`, () => { }, 'Schließen', 'manage', true); $('modalBody').querySelectorAll('[data-manage]').forEach(b => b.onclick = () => { let action = b.dataset.manage; closeModal(); if (action === 'open')
+    openExam(p, p.ended ? 'list' : 'eval', !p.ended); if (action === 'details')
+    openDetails(p); if (action === 'export') {
+    exportExcel(p);
+    renderManagement();
+} if (action === 'reopen')
+    ask('Prüfung wieder öffnen?', 'Die archivierte Prüfung kann danach wieder bearbeitet werden.', () => { p.ended = false; session = p; if (!save()) {
+        p.ended = true;
+        return;
+    } openExam(p, 'eval', false); }, 'Wieder öffnen'); if (action === 'delete')
+    ask('Prüfung endgültig löschen?', `Alle lokal gespeicherten Noten und Kommentare dieser Prüfung werden gelöscht.${!p.lastExport ? ' Es wurde noch kein Export erstellt.' : p.lastExport.signature !== exportSignature(p) ? ' Der letzte Export ist veraltet.' : ' Eine aktuelle Excel-Datei wurde erstellt.'} Die App kann nicht prüfen, ob die Datei tatsächlich gespeichert wurde. Bitte vorher die Sicherung kontrollieren.`, () => { if (persistExams(exams.filter(x => x.id !== p.id))) {
+        if (session?.id === p.id)
+            session = null;
+        renderManagement();
+    } }, 'Löschen'); }); }
+$('examrows').onclick = e => { let b = e.target.closest('[data-exam]'); if (b) {
+    let p = exams.find(x => String(x.id) === b.dataset.exam);
+    if (p)
+        examMenu(p);
+} };
+$('newExam').onclick = () => { if (storageFailed && !persistExams(exams))
+    return; detailsExam = null; editingDetails = false; session = null; config = { level: '', discipline: '', split: false, special: false, gradeScale: 4 }; $('date').value = dateNow(); $('ort').value = ''; $('a').value = ''; $('b').value = ''; $('first').value = ''; $('last').value = ''; $('description').value = ''; show('setup'); };
+$('home').onclick = () => { if (screen === 'setup' && editingDetails) {
+    cancelDetails();
+    return;
+} if (session && !save())
+    return; stopMic(); detailsExam = null; editingDetails = false; show('management'); };
+function setTheme(light) { document.documentElement.classList.toggle('light', light); $('theme').textContent = light ? '☾' : '☀'; prefs.light = light; try {
+    localStorage.setItem(PREF, JSON.stringify(prefs));
+}
+catch { } }
+setTheme(!!prefs.light);
+$('theme').onclick = () => setTheme(!prefs.light);
+function dateNow() { let d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+$('date').value = dateNow();
+function configReady(c) { return ['1', '2'].includes(c.level) && ['technik', 'frei'].includes(c.discipline) && !(c.level === '1' && c.discipline === 'frei'); }
+function formReady() { return !!($('date').value && $('a').value.trim() && $('b').value.trim() && configReady(config)); }
+function range() { let a = Number($('first').value), b = Number($('last').value); return Number.isInteger(a) && Number.isInteger(b) && a >= 1 && b >= 1 && a <= 9999 && b <= 9999 && Math.abs(a - b) < 1000 ? { a, b } : null; }
+function show(s) { if (resultDraft && s !== 'eval')
+    return; screen = s; for (const [id, n] of [['management', 'management'], ['setup', 'setup'], ['eval', 'eval'], ['listview', 'list']])
+    $(id).hidden = n !== s; $('title').textContent = s === 'management' ? 'Prüfungen' : s === 'setup' ? 'Prüfungsdetails' : s === 'list' ? 'Notenliste' : 'Notenblatt'; $('version').hidden = s !== 'management'; $('home').hidden = !['setup', 'list'].includes(s); $('editDetails').hidden = !(s === 'setup' && detailsExam && !editingDetails); document.querySelector('.head').classList.toggle('live', s === 'eval'); $('status').hidden = true; resetContext(); $('editResult').hidden = true; if (s === 'management' || s === 'setup')
+    stopMic(); render(); }
+function renderSheet(c, r, n, preview = false) {
+    let count = sections(c), cols = Array.from({ length: count }, (_, i) => i + 1);
+    let out = `<div class="tablehead" style="--sections:${count}"><div class="participant ${String(n).length >= 4 ? 'xlong' : String(n).length === 3 ? 'long' : ''}"><button class="numberbutton" data-action="attendance" aria-label="Teilnehmerstatus ändern"><strong>${esc(numberLabel(n))}</strong></button>${preview ? '' : `<button class="u ${r.uncertain ? '' : 'off'}" data-action="u" aria-label="Unsicher-Markierung">U</button>`}</div>${cols.map(s => `<button data-section="${s}" class="${s === (preview ? 1 : activeSection) ? 'selected' : ''}">Abschnitt ${s}</button>`).join('')}</div><div class="table" style="--sections:${count}">`;
+    for (const [group, ks] of groups(c)) {
+        out += `<div class="grouphead">${group.toUpperCase()}</div>`;
+        for (const k of ks) {
+            out += `<div class="criterion"><span class="cname">${labels[k]}</span>`;
+            for (const s of cols) {
+                const id = `${s}:${k}`, v = r.cells[id] || {}, g = defaultGrade(c, v), neutral = !v.grade && !r.confirmed, active = !preview && dictationTarget?.id === id;
+                out += `<div class="cell ${active ? 'dictation' : ''}"><button class="code ${neutral ? 'default' : g === 'N/R' ? 'na' : g.toLowerCase()}" data-cell="${s}:${k}" aria-label="${labels[k]} Abschnitt ${s} bewerten" title="${esc((scaleOf({ config: c }) === 4 ? gradeNames4 : gradeNames6)[g] || 'Offen')}">${g}</button><button class="comment" data-cell="${s}:${k}" title="${esc(v.comment)}" aria-label="Kommentar ${labels[k]} Abschnitt ${s}">${esc(v.comment || '')}</button></div>`;
+            }
+            out += '</div>';
+        }
+    }
+    out += `</div><button class="general" data-action="general"><b>Kommentar</b><span>${esc(r.general || '–')}</span></button><div class="gradebar">${[['Note A', r.notes.A, 'A'], ['Note B', r.notes.B, 'B'], ['Gesamt', total(r), '']].map(([l, v, k]) => `<button class="grade ${gradeColor(v)}" ${k ? `data-note="${k}"` : 'disabled'}><small>${l}</small><strong>${fmt(v)}</strong></button>`).join('')}</div>`;
+    return out;
+}
+function renderPreview(c, n) { const count = sections(c), cols = Array.from({ length: count }, (_, i) => i + 1), style = `--sections:${count}`; return `<div class="schematic" style="${style}"><div class="schematicrow schematichead"><span></span>${cols.map(s => `<span class="schematicsection">Abschnitt ${s}</span>`).join('')}</div>${groups(c).map(([group, ks]) => `<div class="schematicrow"><div class="schematiclabel"><strong>${group}</strong><span>${ks.map(k => labels[k]).join(' · ')}</span></div>${cols.map(s => `<div class="schematicmarks" aria-label="Abschnitt ${s}: ${ks.length} Kriterien">${ks.map(() => '<span class="schematicmark" aria-hidden="true"></span>').join('')}</div>`).join('')}</div>`).join('')}<div class="schematicgrades">Note A · Note B · Gesamtnote</div></div>`; }
+function hasAssessment(p) { return !!p.assessmentStarted || Object.values(p.records || {}).some(r => dirty(r) || r.confirmed || r.absent); }
+function validDetailsRange(rr) { if (!rr)
+    return false; if (!detailsExam)
+    return true; let c = detailsExam.config, oldLo = Math.min(c.first, c.last), oldHi = Math.max(c.first, c.last); return Math.min(rr.a, rr.b) <= oldLo && Math.max(rr.a, rr.b) >= oldHi && (c.first === c.last || Math.sign(rr.b - rr.a) === Math.sign(c.last - c.first)); }
+function loadDetails() { let c = detailsExam.config; config = { ...c }; for (let id of ['date', 'ort', 'a', 'b', 'first', 'last', 'description'])
+    $(id).value = c[id] ?? ''; }
+function openDetails(p) { stopMic(); detailsExam = p; editingDetails = false; loadDetails(); show('setup'); }
+function cancelDetails() { editingDetails = false; loadDetails(); show('setup'); }
+$('cancelDetails').onclick = cancelDetails;
+$('editDetails').onclick = () => { editingDetails = true; show('setup'); };
+function setupRender() { let ro = !!detailsExam && !editingDetails, locked = !!detailsExam && hasAssessment(detailsExam); for (let id of ['date', 'ort', 'a', 'b', 'first', 'last', 'description']) {
+    $(id).disabled = ro;
+} document.querySelectorAll('[data-opt]').forEach(el => { let k = el.dataset.opt; el.querySelectorAll('button').forEach(b => { b.classList.toggle('selected', String(config[k]) === b.dataset.val); b.disabled = ro || locked || (k === 'discipline' && config.level === '1' && b.dataset.val === 'frei'); }); }); $('splitopt').hidden = config.discipline !== 'technik'; $('splitcheck').checked = config.split; $('specialcheck').checked = config.special; $('splitcheck').disabled = $('specialcheck').disabled = ro || locked; let rr = range(), valid = validDetailsRange(rr); $('previewcount').textContent = configReady(config) ? `${keys(config).length * sections(config)} Kriterien · E1–E${scaleOf({ config })}` : ''; $('preview').innerHTML = configReady(config) ? renderPreview(config, rr?.a ?? '–') : '<p class="muted" style="text-align:center;padding:12px">Level und Disziplin auswählen.</p>'; $('rangeinfo').textContent = valid ? `${Math.abs(rr.b - rr.a) + 1} Teilnehmer · ${rr.a} → ${rr.b}` : detailsExam ? 'Startnummernbereich nur in bestehender Richtung erweitern (max. 1000).' : (!$('first').value || !$('last').value ? 'Startnummernbereich eingeben' : 'Ungültige Startnummern (max. 1000 Teilnehmer)'); $('start').disabled = !ro && (!valid || !formReady()); $('start').textContent = detailsExam ? (editingDetails ? 'Speichern' : 'Bearbeiten') : 'Prüfung starten'; $('cancelDetails').hidden = !editingDetails; $('detailhint').hidden = !detailsExam; $('detailhint').textContent = ro ? 'Schreibgeschützt · zum Ändern Stift antippen' : locked ? 'Editiermodus · Prüfungsart gesperrt · Startnummern nur erweiterbar' : 'Editiermodus · Startnummern nur erweiterbar'; }
+function saveDetails() { let rr = range(), p = detailsExam; if (!p || !editingDetails || !validDetailsRange(rr) || !formReady()) {
+    toast('Eingaben prüfen');
+    return;
+} let old = p.config, locked = hasAssessment(p), c = { ...old, date: $('date').value, ort: $('ort').value.trim(), a: $('a').value.trim(), b: $('b').value.trim(), description: $('description').value.trim(), first: rr.a, last: rr.b }; if (!locked)
+    Object.assign(c, { level: config.level, discipline: config.discipline, split: config.discipline === 'technik' && config.split, special: config.special }); let expanded = c.first !== old.first || c.last !== old.last; if (JSON.stringify(c) === JSON.stringify(old)) {
+    cancelDetails();
+    return;
+} let updated = { ...p, config: c, ended: expanded ? false : p.ended }; if (!persistExams(exams.map(x => x.id === p.id ? updated : x)))
+    return; if (session?.id === p.id)
+    session = updated; detailsExam = updated; editingDetails = false; loadDetails(); show('setup'); toast('Prüfungsdetails gespeichert'); }
+function render() {
+    if (screen === 'management') {
+        renderManagement();
+        return;
+    }
+    if (screen === 'setup') {
+        setupRender();
+        return;
+    }
+    if (!session)
+        return;
+    if (screen !== 'eval') {
+        renderList();
+        return;
+    }
+    const r = rec(), editing = !!resultDraft, locked = !canEdit(r);
+    $('sheet').classList.toggle('scale4', scaleOf(session) === 4);
+    $('sheet').innerHTML = renderSheet(session.config, r.absent ? empty() : r, session.current);
+    $('confirm').textContent = r.absent ? 'NA' : r.confirmed ? '✓ Bestätigt' : 'Bestätigen';
+    $('confirm').disabled = r.absent || r.confirmed || session.ended;
+    $('sheet').classList.toggle('archive', locked);
+    if (locked || r.absent)
+        $('sheet').querySelectorAll(locked ? 'button:not([data-section])' : 'button:not([data-section]):not([data-action=attendance])').forEach(b => b.disabled = true);
+    $('editResult').hidden = editing || !r.confirmed || session.ended;
+    $('editBanner').hidden = !editing;
+    $('editActions').hidden = !editing;
+    $('evalNav').hidden = editing;
+    $('list').disabled = editing;
+    $('mic').disabled = !!session.ended;
+    $('warning').hidden = !r.absent;
+    $('warning').textContent = r.absent ? 'Nicht angetreten' : '';
+    updateMicWarning();
+}
+document.querySelectorAll('[data-opt]').forEach(el => el.onclick = e => { let v = e.target.dataset.val; if (v === undefined)
+    return; let k = el.dataset.opt; config[k] = v === 'true' ? true : v === 'false' ? false : v; if (config.level === '1' && config.discipline === 'frei')
+    config.discipline = ''; if (config.discipline !== 'technik')
+    config.split = false; setupRender(); });
+for (const id of ['date', 'ort', 'a', 'b', 'first', 'last', 'description'])
+    $(id).oninput = setupRender;
+$('splitcheck').onchange = e => { config.split = e.target.checked; setupRender(); };
+$('specialcheck').onchange = e => { config.special = e.target.checked; setupRender(); };
+function begin() { let rr = range(); if (!rr || !formReady()) {
+    toast('Datum, beide Prüfernamen, Startnummern, Level und Disziplin erforderlich');
+    return;
+} let c = { ...config, split: config.discipline === 'technik' && config.split, date: $('date').value, ort: $('ort').value.trim(), a: $('a').value.trim(), b: $('b').value.trim(), description: $('description').value.trim(), first: rr.a, last: rr.b }; let id = Date.now(); while (exams.some(p => p.id === id))
+    id++; session = { id, config: c, current: c.first, records: {}, ended: false }; if (!save()) {
+    session = null;
+    return;
+} openExam(session, 'eval', true); }
+$('start').onclick = () => { if (!detailsExam)
+    begin();
+else if (editingDetails)
+    saveDetails();
+else {
+    editingDetails = true;
+    show('setup');
+} };
+function sequence() { return seqFor(session); }
+function dirty(r) { return Object.keys(r.cells).length || r.general || r.notes.A != null || r.notes.B != null; }
+function jump(n) { if (resultDraft)
+    return false; if (!sequence().includes(n)) {
+    toast('Startnummer außerhalb der Prüfung');
+    return false;
+} session.current = n; activeSection = 1; pending = null; save(); show('eval'); return true; }
+function move(d) { let seq = sequence(), i = seq.indexOf(session.current) + d; if (i < 0 || i >= seq.length) {
+    toast('Ende der Startreihenfolge');
+    return;
+} jump(seq[i]); }
+function commit() { if (resultDraft)
+    return finishResultEdit(); if (session.ended || rec().absent)
+    return false; resetContext(); let r = rec(); if (r.confirmed)
+    return true; if (r.notes.A == null || r.notes.B == null) {
+    toast('Beide Noten erforderlich');
+    return false;
+} let before = JSON.parse(JSON.stringify(r)); for (let s = 1; s <= sections(session.config); s++)
+    for (const k of keys(session.config)) {
+        let id = `${s}:${k}`;
+        if (!r.cells[id]?.grade)
+            r.cells[id] = { grade: 'E1', comment: r.cells[id]?.comment || '', auto: true };
+    } r.confirmed = true; if (!save()) {
+    session.records[session.current] = before;
+    render();
+    return false;
+} render(); toast('Bewertung bestätigt'); return true; }
+// Assessment mutations share one write gate for touch, speech and draft edits.
+function change(r) {
+    if (!canEdit(r)) {
+        toast('Bestätigt – zum Ändern Stift antippen');
+        return false;
+    }
+    if (r.absent) {
+        toast('Teilnehmer nicht angetreten – Status zuerst ändern');
+        return false;
+    }
+    return true;
+}
+function issue(raw) {
+    if (screen === 'eval' && session && !session.ended && canEdit(rec())) {
+        const r = rec();
+        (r.issues ??= []).push({ time: new Date().toISOString(), raw });
+        save();
+    }
+    updateMicWarning();
+}
+function setCell(s, k, g, comment, correction = false, replace = false) {
+    if (!validGrade(session, g) || !keys(session.config).includes(k) || s < 1 || s > sections(session.config)) {
+        issue(`Ungültige Bewertung: ${s} ${k} ${g || ''}`);
+        return false;
+    }
+    const r = rec();
+    if (!change(r))
+        return false;
+    const id = `${s}:${k}`, old = r.cells[id] || {};
+    r.cells[id] = { grade: g || old.grade || null, comment: replace ? comment : [old.comment, comment].filter(Boolean).join('; ') };
+    if (!r.cells[id].grade && !r.cells[id].comment)
+        delete r.cells[id];
+    save();
+    render();
+    return true;
+}
+function setNote(k, n) { const r = rec(); if (!change(r) || !['A', 'B'].includes(k) || !Number.isInteger(n) || n < 1 || n > 6)
+    return false; r.notes[k] = n; save(); render(); return true; }
+function setGeneral(text, correction = false, replace = false) { const r = rec(); if (!change(r))
+    return false; r.general = replace ? text : [r.general, text].filter(Boolean).join('; '); save(); render(); return true; }
+function mark(n, on) {
+    const r = n === session.current ? rec() : session.records[n] ?? (session.records[n] = empty());
+    if (!change(r))
+        return;
+    if (!on && r.uncertain) {
+        ask(`Teilnehmer ${n}: U entfernen?`, 'Die Bewertung wird nicht mehr zur Überprüfung vorgemerkt.', () => { if (change(r)) {
+            r.uncertain = false;
+            save();
+            render();
+        } }, 'U entfernen', 'removeU');
+        return;
+    }
+    if (on) {
+        r.uncertain = true;
+        save();
+        render();
+    }
+}
+function startResultEdit() {
+    const r = storedRecord();
+    if (session.ended || !r.confirmed || resultDraft)
+        return;
+    stopMic();
+    resetContext();
+    resultDraft = { record: clone(r), before: clone(r), participant: session.current, exam: session.id };
+    render();
+}
+function cancelResultEdit() { if (!resultDraft)
+    return; stopMic(); resultDraft = null; resetContext(); render(); }
+function finishResultEdit() {
+    if (!resultDraft)
+        return false;
+    const d = resultDraft, r = d.record;
+    if (!r.absent && (r.notes.A == null || r.notes.B == null)) {
+        toast('Beide Noten erforderlich');
+        return false;
+    }
+    if (!r.absent)
+        for (let s = 1; s <= sections(session.config); s++)
+            for (const k of keys(session.config)) {
+                const id = `${s}:${k}`;
+                if (!r.cells[id]?.grade)
+                    r.cells[id] = { grade: 'E1', comment: r.cells[id]?.comment || '', auto: true };
+            }
+    const updated = clone(r);
+    updated.confirmed = true;
+    const p = { ...session, records: { ...session.records, [d.participant]: updated } };
+    if (!persistExams(exams.map(x => x.id === p.id ? p : x)))
+        return false;
+    if (JSON.stringify(d.before) !== JSON.stringify(updated))
+        appendLog({ time: new Date().toISOString(), session: p.id, participant: d.participant, raw: 'Bewertung im Editiermodus gespeichert', result: 'Korrektur', before: d.before, after: updated });
+    session = p;
+    resultDraft = null;
+    resetContext();
+    stopMic();
+    render();
+    toast('Bewertung gespeichert');
+    return true;
+}
+$('editResult').onclick = startResultEdit;
+$('cancelResult').onclick = cancelResultEdit;
+$('saveResult').onclick = finishResultEdit;
+function ask(title, body, fn, ok = 'OK', type = 'other', html = false) { if ($('modal').open)
+    return; resetContext(); modalAction = { fn, type }; $('modalTitle').textContent = title; if (html)
+    $('modalBody').innerHTML = body;
+else
+    $('modalBody').textContent = body; $('okModal').textContent = ok; $('modal').showModal(); }
+function closeModal() { modalAction = null; $('modal').close(); }
+$('cancelModal').onclick = closeModal;
+$('modal').addEventListener('cancel', () => { modalAction = null; });
+$('okModal').onclick = () => { let f = modalAction?.fn; modalAction = null; if (f)
+    f(); if ($('modal').open)
+    $('modal').close(); };
+// A tap cycles the grade; the adjacent comment remains an independent manual editor.
+function cycleCell(id) { const r = rec(); if (!change(r))
+    return; const [sec, k] = id.split(':'), s = Number(sec), v = r.cells[id] || {}, base = v.grade || (scaleOf(session) === 4 ? 'E1' : 'E0'), n = Number(base.slice(1)) || 0; activeSection = s; pending = null; criterionContext = { key: k, section: s, participant: session.current }; dictationTarget = { id, key: k, section: s, participant: session.current }; setCell(s, k, 'E' + (n % scaleOf(session) + 1), ''); }
+function editCell(id) { const r = rec(); if (!change(r))
+    return; const [sec, k] = id.split(':'), v = r.cells[id] || {}; ask(`${labels[k]} · Abschnitt ${sec}`, `<label>Kommentar</label><textarea id="editComment" rows="4">${esc(v.comment || '')}</textarea><label>Erfüllungsgrad (optional)</label><select id="editGrade">${[...Array.from({ length: scaleOf(session) }, (_, i) => 'E' + (i + 1)), 'N/R'].map(g => `<option value="${g}" ${g === (v.grade || 'E1') ? 'selected' : ''}>${g}</option>`).join('')}</select>`, () => { const g = $('editGrade').value, c = $('editComment').value.trim(); setCell(Number(sec), k, g, c, false, true); }, 'Speichern', 'other', true); }
+function cycleNote(k) { const r = rec(); if (!change(r))
+    return; resetContext(); setNote(k, (r.notes[k] || 0) % 6 + 1); }
+function editGeneral() { const r = rec(); if (!change(r))
+    return; ask('Kommentar', `<textarea id="editGeneral" rows="5">${esc(r.general)}</textarea>`, () => setGeneral($('editGeneral').value.trim(), false, true), 'Speichern', 'other', true); }
+function attendance() { const r = rec(); if (!canEdit(r))
+    return; const n = session.current; ask(`Teilnehmer ${n}`, r.absent ? 'Teilnehmer wieder als angetreten führen? Frühere Bewertungen werden wieder sichtbar.' : 'Als nicht angetreten markieren? Bereits erfasste Bewertungen bleiben intern erhalten, werden aber bis zur Rücknahme nicht exportiert.', () => { const before = !!r.absent; r.absent = !before; if (!save()) {
+    r.absent = before;
+    return;
+} render(); }, r.absent ? 'Angetreten' : 'Nicht angetreten'); }
+$('sheet').onclick = e => { const t = e.target.closest('button'); if (!t || t.disabled)
+    return; if (t.dataset.section) {
+    activeSection = Number(t.dataset.section);
+    resetContext();
+    render();
+}
+else if (t.dataset.cell) {
+    if (t.classList.contains('code'))
+        cycleCell(t.dataset.cell);
+    else
+        editCell(t.dataset.cell);
+}
+else if (t.dataset.note)
+    cycleNote(t.dataset.note);
+else if (t.dataset.action === 'general')
+    editGeneral();
+else if (t.dataset.action === 'attendance')
+    attendance();
+else if (t.dataset.action === 'u')
+    mark(session.current, !rec().uncertain); };
+$('prev').onclick = () => move(-1);
+$('next').onclick = () => move(1);
+$('confirm').onclick = commit;
+$('list').onclick = () => show('list');
+$('back').onclick = () => show('eval');
+function renderList() { $('end').disabled = !!session.ended; $('end').textContent = session.ended ? 'Abgeschlossen' : 'Prüfung beenden'; let seq = sequence(), rows = seq.map(n => [n, session.records[n] || empty()]); $('listcount').textContent = `${countConfirmed(session)} / ${seq.length} bestätigt · ${rows.filter(x => !x[1].absent && x[1].uncertain).length} unsicher${absentCount(session) ? ` · ${absentCount(session)} NA` : ''}`; $('filters').querySelectorAll('button').forEach(b => b.classList.toggle('selected', b.dataset.filter === filter)); $('listrows').innerHTML = rows.filter(([n, r]) => filter === 'all' || filter === 'done' && r.confirmed && !r.absent || filter === 'open' && !r.confirmed && !r.absent || filter === 'u' && !r.absent && r.uncertain).map(([n, r]) => `<tr data-n="${n}" class="${n === session.current ? 'current' : ''}"><td><b>${numberLabel(n)}</b></td><td><button class="u ${!r.absent && r.uncertain ? '' : 'off'}" data-u="${n}" aria-label="U Teilnehmer ${n}" ${r.absent || session.ended || r.confirmed ? 'disabled' : ''}>${!r.absent && r.uncertain ? 'U' : '·'}</button></td>${(r.absent ? [null, null, null] : [r.notes.A, r.notes.B, total(r)]).map(v => `<td><span class="notecell ${gradeColor(v)}">${fmt(v)}</span></td>`).join('')}<td><span class="state ${r.absent ? 'absent' : r.confirmed ? 'ok' : dirty(r) ? 'open' : 'blank'}" aria-label="${r.absent ? 'Nicht angetreten' : r.confirmed ? 'Bestätigt' : dirty(r) ? 'Nicht bestätigt' : 'Nicht bewertet'}">${r.absent ? 'NA' : r.confirmed ? '✓' : dirty(r) ? '✕' : '–'}</span></td></tr>`).join(''); }
+$('filters').onclick = e => { let f = e.target.dataset.filter; if (f) {
+    filter = f;
+    renderList();
+} };
+let gesture = null;
+$('listrows').addEventListener('pointerdown', e => { gesture = { x: e.clientX, y: e.clientY, id: e.pointerId, moved: false }; });
+$('listrows').addEventListener('pointermove', e => { if (gesture && Math.hypot(e.clientX - gesture.x, e.clientY - gesture.y) > 8)
+    gesture.moved = true; });
+$('listrows').addEventListener('pointercancel', () => { if (gesture)
+    gesture.moved = true; });
+$('listrows').addEventListener('click', e => { if (gesture?.moved) {
+    gesture = null;
+    return;
+} gesture = null; let u = e.target.closest('[data-u]'); if (u) {
+    let n = Number(u.dataset.u);
+    mark(n, !session.records[n]?.uncertain);
+    return;
+} let tr = e.target.closest('tr[data-n]'); if (tr)
+    jump(Number(tr.dataset.n)); });
+function download(name, content, type) { let url = URL.createObjectURL(new Blob([content], { type })), a = document.createElement('a'); a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 30000); }
 // Self-contained OOXML writer: no external dependencies or network.
-const EXPORT_KEYS=['tempo','korridor','aufgabe','kanten','drehen','wechsel','steuerung'];
-const EXPORT_HEADERS=['Startnummer','Note A','Note B','Gesamtnote','Bestätigt','Unsicher',...Array.from({length:2},(_,i)=>EXPORT_KEYS.flatMap(k=>[`A${i+1}_${labels[k]}`,`A${i+1}_${labels[k]}_Kommentar`])).flat(),'Kommentar','Teilnehmerstatus'];
-function exportData(p){let c=p.config;let meta=[['Datum',c.date],['Ort',c.ort||''],['Prüfer A',c.a],['Prüfer B',c.b],['Level',Number(c.level)],['Disziplin',c.discipline==='frei'?'Freie Abfahrt':'Technik'],['Abschnittwechsel',sections(c)===2?'Ja':'Nein'],['Besondere Aufgabe',c.special?'Ja':'Nein'],['Startnummer von',c.first],['Startnummer bis',c.last],['Aufgabenstellung',c.description||'']];let rows=seqFor(p).map(n=>{let stored=p.records[n]||empty(),r=stored.absent?empty():stored,a=[n,r.notes.A,r.notes.B,total(r),r.confirmed?'Ja':'Nein',r.uncertain?'Ja':'Nein'];for(let sec=1;sec<=2;sec++)for(let k of EXPORT_KEYS){let v=sec<=sections(c)&&keys(c).includes(k)?r.cells[`${sec}:${k}`]||{}:{};a.push(v.grade||'',v.comment||'')}a.push(r.general||'',stored.absent?'Nicht angetreten':r.confirmed?'Bestätigt':dirty(r)?'Offen':'Nicht bewertet');return a});return {meta,rows}}
-function exportSignature(p){let str=JSON.stringify(exportData(p)),a=2166136261,b=5381;for(let i=0;i<str.length;i++){let c=str.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b,33)^c}return `${str.length}:${a>>>0}:${b>>>0}`}
-const xmlEsc=x=>String(x??'').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const xlCol=i=>{let r='';for(i++;i;i=Math.floor((i-1)/26))r=String.fromCharCode(65+(i-1)%26)+r;return r};
-function zipStore(files){const enc=new TextEncoder(),table=Array.from({length:256},(_,i)=>{let c=i;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;return c>>>0});const crc=d=>{let c=0xffffffff;for(let x of d)c=table[(c^x)&255]^(c>>>8);return (c^0xffffffff)>>>0};let pieces=[],central=[],offset=0,clen=0;for(let [name,str] of Object.entries(files)){let n=enc.encode(name),data=enc.encode(str),sum=crc(data),h=new Uint8Array(30+n.length),v=new DataView(h.buffer);v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(12,33,true);v.setUint32(14,sum,true);v.setUint32(18,data.length,true);v.setUint32(22,data.length,true);v.setUint16(26,n.length,true);h.set(n,30);let ch=new Uint8Array(46+n.length),w=new DataView(ch.buffer);w.setUint32(0,0x02014b50,true);w.setUint16(4,20,true);w.setUint16(6,20,true);w.setUint16(14,33,true);w.setUint32(16,sum,true);w.setUint32(20,data.length,true);w.setUint32(24,data.length,true);w.setUint16(28,n.length,true);w.setUint32(42,offset,true);ch.set(n,46);pieces.push(h,data);central.push(ch);offset+=h.length+data.length;clen+=ch.length}let end=new Uint8Array(22),v=new DataView(end.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,central.length,true);v.setUint16(10,central.length,true);v.setUint32(12,clen,true);v.setUint32(16,offset,true);let out=new Uint8Array(offset+clen+22),i=0;for(let p of [...pieces,...central,end]){out.set(p,i);i+=p.length}return out}
-function makeWorkbook(p){let {meta,rows}=exportData(p);const ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships',decl='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';const fillColors=['102B3F','16803C','65A30D','C2A500','E99B19','EA7624','DC3838','AAAAAA','FFE000','E7EFF4'];const fills='<fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'+fillColors.map(c=>`<fill><patternFill patternType="solid"><fgColor rgb="FF${c}"/><bgColor indexed="64"/></patternFill></fill>`).join('');const font=(c,b=false)=>`<font>${b?'<b/>':''}<sz val="11"/><color rgb="FF${c}"/><name val="Calibri"/><family val="2"/></font>`;const xf=(f=0,fill=0,wrap=false)=>`<xf numFmtId="0" fontId="${f}" fillId="${fill}" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center"${wrap?' wrapText="1"':' horizontal="center"'}/></xf>`;const styles=decl+`<styleSheet xmlns="${ns}"><fonts count="3">${font('172B3B')}${font('FFFFFF',true)}${font('111111',true)}</fonts><fills count="${fillColors.length+2}">${fills}</fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="13">${xf(0,0,true)}${xf(1,2,true)}${xf(1,3)}${xf(2,4)}${xf(2,5)}${xf(2,6)}${xf(2,7)}${xf(1,8)}${xf(2,9)}${xf(2,10)}${xf(2,11,true)}${xf(2,0)}${xf(0,0)}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
-const cell=(v,c,r,st=0)=>{let ref=xlCol(c)+r;return v==null||v===''?`<c r="${ref}" s="${st}"/>`:typeof v==='number'?`<c r="${ref}" s="${st}"><v>${v}</v></c>`:`<c r="${ref}" s="${st}" t="inlineStr"><is><t xml:space="preserve">${xmlEsc(String(v).slice(0,32767))}</t></is></c>`};const headerRow=14;let body=`<row r="1" ht="25" customHeight="1">${cell('Prüfungsdaten',0,1,1)}</row>`;meta.forEach(([k,v],i)=>{let r=i+2;body+=`<row r="${r}"${i===10?' ht="45" customHeight="1"':''}>${cell(k,0,r,10)}${cell(v,1,r,0)}</row>`});body+=`<row r="${headerRow}" ht="36" customHeight="1">${EXPORT_HEADERS.map((h,i)=>cell(h,i,headerRow,1)).join('')}</row>`;const gradeStyles={E1:2,E2:3,E3:4,E4:5,E5:6,E6:7,'N/R':8};rows.forEach((a,i)=>{let r=headerRow+1+i;body+=`<row r="${r}">${a.map((v,j)=>cell(v,j,r,j>=1&&j<=3&&v!=null?(v>=5?7:v===4.5?5:2):j===4?(v==='Ja'?2:7):j===5?(v==='Ja'?9:12):j>=6&&j<34&&j%2===0?(gradeStyles[v]||12):j===0?11:0)).join('')}</row>`});let cols=EXPORT_HEADERS.map((_,i)=>`<col min="${i+1}" max="${i+1}" width="${i===0?22:i<=5?13:i===34?48:i===35?22:i%2===0?16:32}" customWidth="1"/>`).join('');let sheet=decl+`<worksheet xmlns="${ns}"><dimension ref="A1:AJ${headerRow+rows.length}"/><sheetViews><sheetView workbookViewId="0"><pane xSplit="6" ySplit="${headerRow}" topLeftCell="G${headerRow+1}" activePane="bottomRight" state="frozen"/><selection pane="topRight" activeCell="G1" sqref="G1"/><selection pane="bottomLeft" activeCell="A${headerRow+1}" sqref="A${headerRow+1}"/><selection pane="bottomRight" activeCell="G${headerRow+1}" sqref="G${headerRow+1}"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols>${cols}</cols><sheetData>${body}</sheetData><autoFilter ref="A${headerRow}:AJ${headerRow+rows.length}"/><mergeCells count="12"><mergeCell ref="A1:F1"/>${meta.map((_,i)=>`<mergeCell ref="B${i+2}:F${i+2}"/>`).join('')}</mergeCells></worksheet>`;
-return zipStore({'[Content_Types].xml':decl+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>','_rels/.rels':decl+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${rel}/officeDocument" Target="xl/workbook.xml"/></Relationships>`,'xl/workbook.xml':decl+`<workbook xmlns="${ns}" xmlns:r="${rel}"><bookViews><workbookView/></bookViews><sheets><sheet name="Prüfung" sheetId="1" r:id="rId1"/></sheets></workbook>`,'xl/_rels/workbook.xml.rels':decl+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${rel}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${rel}/styles" Target="styles.xml"/></Relationships>`,'xl/styles.xml':styles,'xl/worksheets/sheet1.xml':sheet})}
-function exportExcel(p=session){if(!p)return;try{let c=p.config,slug=x=>String(x||'').normalize('NFC').replace(/[^\p{L}\d_-]+/gu,'-').replace(/^-+|-+$/g,'').slice(0,45),name=[c.date,slug(c.ort),`Level${c.level}`,c.discipline==='frei'?'Freie-Abfahrt':'Technik',slug(c.a),`P${p.id}`,new Date().toISOString().replace(/[:.]/g,'-')].filter(Boolean).join('_')+'.xlsx';let data=makeWorkbook(p);download(name,data,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');p.lastExport={time:new Date().toISOString(),rows:seqFor(p).length,confirmed:countConfirmed(p),signature:exportSignature(p)};if(persistExams(exams.map(x=>x.id===p.id?p:x)))toast('Excel-Datei erstellt – Download prüfen')}catch(e){toast('Excel-Export fehlgeschlagen');console.error(e)}}$('export').onclick=()=>exportExcel();
-
-function remaining(){return sequence().filter(n=>{let r=session.records[n];return !r?.absent&&(!r?.confirmed||r.notes.A==null||r.notes.B==null)})}
-$('end').onclick=()=>{if(session.ended)return;let open=remaining();if(open.length){ask('Prüfung noch nicht vollständig',`${open.length} von ${sequence().length} Bewertungen sind nicht bestätigt.`,()=>{filter='open';show('list')},'Offene anzeigen');return}let u=sequence().filter(n=>!session.records[n]?.absent&&session.records[n]?.uncertain).length;ask('Prüfung beenden?',`${u?u+' unsichere Bewertung(en). ':''}${absentCount(session)?absentCount(session)+" nicht angetreten. ":""}Alle übrigen Bewertungen sind bestätigt. Die Daten bleiben lokal gespeichert.`,()=>{if(remaining().length){toast('Noch offene Bewertungen');return}session.ended=true;if(!save()){session.ended=false;return}stopMic();show('management')},'Prüfung beenden')};
-const examLog=()=>speechLog.filter(e=>e.session===session?.id||(session?.legacy&&e.session==null));$('log').onclick=()=>ask('Sprachprotokoll',`<pre style="white-space:pre-wrap;max-height:45dvh;overflow:auto;font-size:12px">${esc(examLog().slice(-20).map(e=>e.raw+' → '+e.result).join('\n'))}</pre><button id="exportLog">JSON exportieren</button> <button id="clearLog">Löschen</button>`,()=>{},'Schließen','other',true);
-$('modalBody').onclick=e=>{if(e.target.id==='exportLog')download('ski-sprachprotokoll.json',JSON.stringify(examLog(),null,2),'application/json');if(e.target.id==='clearLog'&&confirm('Sprachprotokoll löschen?')){const remove=new Set(examLog());speechLog=speechLog.filter(e=>!remove.has(e));try{localStorage.setItem(LOG,JSON.stringify(speechLog))}catch{};closeModal()}};
-const words={ein:1,eins:1,eine:1,einen:1,zwei:2,drei:3,vier:4,fünf:5,fuenf:5,sechs:6,sieben:7,acht:8,neun:9,zehn:10,elf:11,zwölf:12,zwoelf:12,dreizehn:13,vierzehn:14,fünfzehn:15,sechzehn:16,siebzehn:17,achtzehn:18,neunzehn:19,zwanzig:20,dreißig:30,dreissig:30,vierzig:40,fünfzig:50,fuenfzig:50,sechzig:60,siebzig:70,achtzig:80,neunzig:90};
-function number(s){s=s.trim().toLowerCase().replace(/\s+/g,'');if(/^\d+$/.test(s))return Number(s);if(words[s])return words[s];let m=s.match(/^(.+)und(.+)$/);return m&&words[m[1]]<10&&words[m[2]]>=20?words[m[1]]+words[m[2]]:NaN}
-const aliases={tempo:['fahrtempo','tempo'],korridor:['fahrkorridor','korridor','corridor','koridor','korridore'],aufgabe:['besondere aufgabenstellung','besondere aufgabe','aufgabe'],kanten:['kantbewegungen','kantbewegung','kantenbewegungen','kantenbewegung','kant bewegungen','kant bewegung','kanten bewegungen','kanten bewegung','kanten'],drehen:['drehbewegungen','drehbewegung','dreh bewegungen','dreh bewegung','drehen'],wechsel:['kurvenwechsel','kurven wechsel','wechsel','kw','k w','ka we'],steuerung:['kurvensteuerung','kurven steuerung','steuerung','ks','k s','ka es']};
-const aliasPairs=Object.entries(aliases).flatMap(([k,arr])=>arr.map(a=>[a,k])).sort((a,b)=>b[0].length-a[0].length);const cpat=aliasPairs.map(a=>a[0]).join('|'), npat='[1-6]|eins|eine|ein|zwei|drei|vier|fünf|fuenf|sechs';
+const EXPORT_KEYS = ['tempo', 'korridor', 'aufgabe', 'kanten', 'drehen', 'wechsel', 'steuerung'];
+const EXPORT_HEADERS = ['Startnummer', 'Note A', 'Note B', 'Gesamtnote', 'Bestätigt', 'Unsicher', ...Array.from({ length: 2 }, (_, i) => EXPORT_KEYS.flatMap(k => [`A${i + 1}_${labels[k]}`, `A${i + 1}_${labels[k]}_Kommentar`])).flat(), 'Kommentar', 'Teilnehmerstatus'];
+function exportData(p) { let c = p.config; let meta = [['Datum', c.date], ['Ort', c.ort || ''], ['Prüfer A', c.a], ['Prüfer B', c.b], ['Level', Number(c.level)], ['Disziplin', c.discipline === 'frei' ? 'Freie Abfahrt' : 'Technik'], ['Abschnittwechsel', sections(c) === 2 ? 'Ja' : 'Nein'], ['Besondere Aufgabe', c.special ? 'Ja' : 'Nein'], ['Startnummer von', c.first], ['Startnummer bis', c.last], ['Aufgabenstellung', c.description || ''], ['Erfüllungsgradskala', `E1–E${scaleOf(p)}`]]; let rows = seqFor(p).map(n => { let stored = p.records[n] || empty(), r = stored.absent ? empty() : stored, a = [n, r.notes.A, r.notes.B, total(r), r.confirmed ? 'Ja' : 'Nein', r.uncertain ? 'Ja' : 'Nein']; for (let sec = 1; sec <= 2; sec++)
+    for (let k of EXPORT_KEYS) {
+        let v = sec <= sections(c) && keys(c).includes(k) ? r.cells[`${sec}:${k}`] || {} : {};
+        a.push(v.grade || '', v.comment || '');
+    } a.push(r.general || '', stored.absent ? 'Nicht angetreten' : r.confirmed ? 'Bestätigt' : dirty(r) ? 'Offen' : 'Nicht bewertet'); return a; }); return { meta, rows }; }
+function exportSignature(p) { let str = JSON.stringify(exportData(p)), a = 2166136261, b = 5381; for (let i = 0; i < str.length; i++) {
+    let c = str.charCodeAt(i);
+    a = Math.imul(a ^ c, 16777619);
+    b = Math.imul(b, 33) ^ c;
+} return `${str.length}:${a >>> 0}:${b >>> 0}`; }
+const xmlEsc = x => String(x ?? '').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const xlCol = i => { let r = ''; for (i++; i; i = Math.floor((i - 1) / 26))
+    r = String.fromCharCode(65 + (i - 1) % 26) + r; return r; };
+function zipStore(files) { const enc = new TextEncoder(), table = Array.from({ length: 256 }, (_, i) => { let c = i; for (let k = 0; k < 8; k++)
+    c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; }); const crc = d => { let c = 0xffffffff; for (let x of d)
+    c = table[(c ^ x) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }; let pieces = [], central = [], offset = 0, clen = 0; for (let [name, str] of Object.entries(files)) {
+    let n = enc.encode(name), data = enc.encode(str), sum = crc(data), h = new Uint8Array(30 + n.length), v = new DataView(h.buffer);
+    v.setUint32(0, 0x04034b50, true);
+    v.setUint16(4, 20, true);
+    v.setUint16(12, 33, true);
+    v.setUint32(14, sum, true);
+    v.setUint32(18, data.length, true);
+    v.setUint32(22, data.length, true);
+    v.setUint16(26, n.length, true);
+    h.set(n, 30);
+    let ch = new Uint8Array(46 + n.length), w = new DataView(ch.buffer);
+    w.setUint32(0, 0x02014b50, true);
+    w.setUint16(4, 20, true);
+    w.setUint16(6, 20, true);
+    w.setUint16(14, 33, true);
+    w.setUint32(16, sum, true);
+    w.setUint32(20, data.length, true);
+    w.setUint32(24, data.length, true);
+    w.setUint16(28, n.length, true);
+    w.setUint32(42, offset, true);
+    ch.set(n, 46);
+    pieces.push(h, data);
+    central.push(ch);
+    offset += h.length + data.length;
+    clen += ch.length;
+} let end = new Uint8Array(22), v = new DataView(end.buffer); v.setUint32(0, 0x06054b50, true); v.setUint16(8, central.length, true); v.setUint16(10, central.length, true); v.setUint32(12, clen, true); v.setUint32(16, offset, true); let out = new Uint8Array(offset + clen + 22), i = 0; for (let p of [...pieces, ...central, end]) {
+    out.set(p, i);
+    i += p.length;
+} return out; }
+function makeWorkbook(p) {
+    let { meta, rows } = exportData(p);
+    const ns = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main', rel = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships', decl = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+    const fillColors = ['102B3F', '16803C', '65A30D', 'C2A500', 'E99B19', 'EA7624', 'DC3838', 'AAAAAA', 'FFE000', 'E7EFF4'];
+    const fills = '<fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>' + fillColors.map(c => `<fill><patternFill patternType="solid"><fgColor rgb="FF${c}"/><bgColor indexed="64"/></patternFill></fill>`).join('');
+    const font = (c, b = false) => `<font>${b ? '<b/>' : ''}<sz val="11"/><color rgb="FF${c}"/><name val="Calibri"/><family val="2"/></font>`;
+    const xf = (f = 0, fill = 0, wrap = false) => `<xf numFmtId="0" fontId="${f}" fillId="${fill}" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center"${wrap ? ' wrapText="1"' : ' horizontal="center"'}/></xf>`;
+    const styles = decl + `<styleSheet xmlns="${ns}"><fonts count="3">${font('172B3B')}${font('FFFFFF', true)}${font('111111', true)}</fonts><fills count="${fillColors.length + 2}">${fills}</fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="13">${xf(0, 0, true)}${xf(1, 2, true)}${xf(1, 3)}${xf(2, 4)}${xf(2, 5)}${xf(2, 6)}${xf(2, 7)}${xf(1, 8)}${xf(2, 9)}${xf(2, 10)}${xf(2, 11, true)}${xf(2, 0)}${xf(0, 0)}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+    const cell = (v, c, r, st = 0) => { let ref = xlCol(c) + r; return v == null || v === '' ? `<c r="${ref}" s="${st}"/>` : typeof v === 'number' ? `<c r="${ref}" s="${st}"><v>${v}</v></c>` : `<c r="${ref}" s="${st}" t="inlineStr"><is><t xml:space="preserve">${xmlEsc(String(v).slice(0, 32767))}</t></is></c>`; };
+    const headerRow = 14;
+    let body = `<row r="1" ht="25" customHeight="1">${cell('Prüfungsdaten', 0, 1, 1)}</row>`;
+    meta.forEach(([k, v], i) => { let r = i + 2; body += `<row r="${r}"${i === 10 ? ' ht="45" customHeight="1"' : ''}>${cell(k, 0, r, 10)}${cell(v, 1, r, 0)}</row>`; });
+    body += `<row r="${headerRow}" ht="36" customHeight="1">${EXPORT_HEADERS.map((h, i) => cell(h, i, headerRow, 1)).join('')}</row>`;
+    const gradeStyles = scaleOf(p) === 4 ? { E1: 2, E2: 4, E3: 5, E4: 7, 'N/R': 8 } : { E1: 2, E2: 3, E3: 4, E4: 5, E5: 6, E6: 7, 'N/R': 8 };
+    rows.forEach((a, i) => { let r = headerRow + 1 + i; body += `<row r="${r}">${a.map((v, j) => cell(v, j, r, j >= 1 && j <= 3 && v != null ? (v >= 5 ? 7 : v === 4.5 ? 5 : 2) : j === 4 ? (v === 'Ja' ? 2 : 7) : j === 5 ? (v === 'Ja' ? 9 : 12) : j >= 6 && j < 34 && j % 2 === 0 ? (gradeStyles[v] || 12) : j === 0 ? 11 : 0)).join('')}</row>`; });
+    let cols = EXPORT_HEADERS.map((_, i) => `<col min="${i + 1}" max="${i + 1}" width="${i === 0 ? 22 : i <= 5 ? 13 : i === 34 ? 48 : i === 35 ? 22 : i % 2 === 0 ? 16 : 32}" customWidth="1"/>`).join('');
+    let sheet = decl + `<worksheet xmlns="${ns}"><dimension ref="A1:AJ${headerRow + rows.length}"/><sheetViews><sheetView workbookViewId="0"><pane xSplit="6" ySplit="${headerRow}" topLeftCell="G${headerRow + 1}" activePane="bottomRight" state="frozen"/><selection pane="topRight" activeCell="G1" sqref="G1"/><selection pane="bottomLeft" activeCell="A${headerRow + 1}" sqref="A${headerRow + 1}"/><selection pane="bottomRight" activeCell="G${headerRow + 1}" sqref="G${headerRow + 1}"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols>${cols}</cols><sheetData>${body}</sheetData><autoFilter ref="A${headerRow}:AJ${headerRow + rows.length}"/><mergeCells count="${meta.length + 1}"><mergeCell ref="A1:F1"/>${meta.map((_, i) => `<mergeCell ref="B${i + 2}:F${i + 2}"/>`).join('')}</mergeCells></worksheet>`;
+    return zipStore({ '[Content_Types].xml': decl + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>', '_rels/.rels': decl + `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${rel}/officeDocument" Target="xl/workbook.xml"/></Relationships>`, 'xl/workbook.xml': decl + `<workbook xmlns="${ns}" xmlns:r="${rel}"><bookViews><workbookView/></bookViews><sheets><sheet name="Prüfung" sheetId="1" r:id="rId1"/></sheets></workbook>`, 'xl/_rels/workbook.xml.rels': decl + `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${rel}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${rel}/styles" Target="styles.xml"/></Relationships>`, 'xl/styles.xml': styles, 'xl/worksheets/sheet1.xml': sheet });
+}
+function exportExcel(p = session) { if (!p)
+    return; try {
+    let c = p.config, slug = x => String(x || '').normalize('NFC').replace(/[^\p{L}\d_-]+/gu, '-').replace(/^-+|-+$/g, '').slice(0, 45), name = [c.date, slug(c.ort), `Level${c.level}`, c.discipline === 'frei' ? 'Freie-Abfahrt' : 'Technik', slug(c.a), `P${p.id}`, new Date().toISOString().replace(/[:.]/g, '-')].filter(Boolean).join('_') + '.xlsx';
+    let data = makeWorkbook(p);
+    download(name, data, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    p.lastExport = { time: new Date().toISOString(), rows: seqFor(p).length, confirmed: countConfirmed(p), signature: exportSignature(p) };
+    if (persistExams(exams.map(x => x.id === p.id ? p : x)))
+        toast('Excel-Datei erstellt – Download prüfen');
+}
+catch (e) {
+    toast('Excel-Export fehlgeschlagen');
+    console.error(e);
+} }
+$('export').onclick = () => exportExcel();
+function remaining() { return sequence().filter(n => { let r = session.records[n]; return !r?.absent && (!r?.confirmed || r.notes.A == null || r.notes.B == null); }); }
+$('end').onclick = () => { if (session.ended)
+    return; let open = remaining(); if (open.length) {
+    ask('Prüfung noch nicht vollständig', `${open.length} von ${sequence().length} Bewertungen sind nicht bestätigt.`, () => { filter = 'open'; show('list'); }, 'Offene anzeigen');
+    return;
+} let u = sequence().filter(n => !session.records[n]?.absent && session.records[n]?.uncertain).length; ask('Prüfung beenden?', `${u ? u + ' unsichere Bewertung(en). ' : ''}${absentCount(session) ? absentCount(session) + " nicht angetreten. " : ""}Alle übrigen Bewertungen sind bestätigt. Die Daten bleiben lokal gespeichert.`, () => { if (remaining().length) {
+    toast('Noch offene Bewertungen');
+    return;
+} session.ended = true; if (!save()) {
+    session.ended = false;
+    return;
+} stopMic(); show('management'); }, 'Prüfung beenden'); };
+const examLog = () => speechLog.filter(e => e.session === session?.id || (session?.legacy && e.session == null));
+$('log').onclick = () => ask('Sprachprotokoll', `<pre style="white-space:pre-wrap;max-height:45dvh;overflow:auto;font-size:12px">${esc(examLog().slice(-20).map(e => e.raw + ' → ' + e.result).join('\n'))}</pre><button id="exportLog">JSON exportieren</button> <button id="clearLog">Löschen</button>`, () => { }, 'Schließen', 'other', true);
+$('modalBody').onclick = e => { if (e.target.id === 'exportLog')
+    download('ski-sprachprotokoll.json', JSON.stringify(examLog(), null, 2), 'application/json'); if (e.target.id === 'clearLog' && confirm('Sprachprotokoll löschen?')) {
+    const remove = new Set(examLog());
+    speechLog = speechLog.filter(e => !remove.has(e));
+    try {
+        localStorage.setItem(LOG, JSON.stringify(speechLog));
+    }
+    catch { }
+    ;
+    closeModal();
+} };
+const words = { ein: 1, eins: 1, eine: 1, einen: 1, zwei: 2, drei: 3, vier: 4, fünf: 5, fuenf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, elf: 11, zwölf: 12, zwoelf: 12, dreizehn: 13, vierzehn: 14, fünfzehn: 15, sechzehn: 16, siebzehn: 17, achtzehn: 18, neunzehn: 19, zwanzig: 20, dreißig: 30, dreissig: 30, vierzig: 40, fünfzig: 50, fuenfzig: 50, sechzig: 60, siebzig: 70, achtzig: 80, neunzig: 90 };
+function number(s) { s = s.trim().toLowerCase().replace(/\s+/g, ''); if (/^\d+$/.test(s))
+    return Number(s); if (words[s])
+    return words[s]; let m = s.match(/^(.+)und(.+)$/); return m && words[m[1]] < 10 && words[m[2]] >= 20 ? words[m[1]] + words[m[2]] : NaN; }
+const aliases = { tempo: ['fahrtempo', 'tempo'], korridor: ['fahrkorridor', 'korridor', 'corridor', 'koridor', 'korridore'], aufgabe: ['besondere aufgabenstellung', 'besondere aufgabe', 'aufgabe'], kanten: ['kantbewegungen', 'kantbewegung', 'kantenbewegungen', 'kantenbewegung', 'kant bewegungen', 'kant bewegung', 'kanten bewegungen', 'kanten bewegung', 'kanten'], drehen: ['drehbewegungen', 'drehbewegung', 'dreh bewegungen', 'dreh bewegung', 'drehen'], wechsel: ['kurvenwechsel', 'kurven wechsel', 'wechsel', 'kw', 'k w', 'ka we'], steuerung: ['kurvensteuerung', 'kurven steuerung', 'steuerung', 'ks', 'k s', 'ka es'] };
+const aliasPairs = Object.entries(aliases).flatMap(([k, arr]) => arr.map(a => [a, k])).sort((a, b) => b[0].length - a[0].length);
+const cpat = aliasPairs.map(a => a[0]).join('|'), npat = '[1-6]|eins|eine|ein|zwei|drei|vier|fünf|fuenf|sechs';
 // V0.8.1: parse complete commands and preserve the context of fragmented commands.
-const gradeSource=`(?:erfüllungsgrad\\s+)?e\\s*(?:${npat})(?![\\p{L}\\d])`;
-const valueSource=`(?:${gradeSource}|nicht relevant|entfällt)`;
-const criterionSource=`(?:${cpat})(?![\\p{L}\\d])`;
-const noteSource=`(?:(?:prüfer\\s+[ab]\\s+note|note\\s*[ab])\\s*|[ab]\\s*)(?:${npat})(?![\\p{L}\\d])`;
-const navSource=`(?:bewertung bestätigen|bestätigen|nächste[rn]?(?: teilnehmer)?|letzte[rn]?(?: teilnehmer)?|teilnehmer\\s+(?:\\d+|[\\p{L}]+)|notenliste|zurück|unsicher|sicher|u entfernen|abbrechen)`;
-const starts=`(?:korrektur\\s+)?(?:abschnitt\\s+(?:[12]|eins|ein|zwei)|${noteSource}|${criterionSource}\\s*${valueSource}|kriterium\\s+${criterionSource}|${navSource})`;
-const boundary=new RegExp(`(?<![\\p{L}\\d])${starts}(?![\\p{L}\\d])`,'giu');
-const strongStart=new RegExp(`^(?:korrektur\\s+)?(?:abschnitt\\s+|${noteSource}|kriterium\\s+|${criterionSource}\\s*${valueSource})`,'iu');
-const bareCriterion=new RegExp(`(?<![\\p{L}\\d])(?:korrektur\\s+)?${criterionSource}`,'giu');
-const pureGrade=new RegExp(`^(?:korrektur\\s+)?(?:kriterium\\s+)?(?:${criterionSource}\\s+)?${valueSource}$`,'iu');
-const trimPart=x=>x.trim().replace(/^[,\s]+|[,\s]+$/g,'');
-function normalize(raw){return raw.normalize('NFC').replace(/\bnote\s*([ab])\s*(?=[1-6]|eins|ein|zwei|drei|vier|fünf|sechs)/gi,'Note $1 ').replace(/\bnote([ab])\b/gi,'Note $1').replace(/\s+/g,' ').trim()
- // Narrow repair for the observed fused transcript, not a general compound-word splitter.
- .replace(/^(\s*(?:korrektur\s+)?(?:fahr)?korridor\s+e\s*(?:[1-6]|eins|zwei|drei|vier|fünf|sechs)\s+(?:etwas\s+)?zu\s+)schmalkanten(?=\s*$|\s+e\s*[1-6]\b)/iu,'$1schmal. Kanten')}
-function splitCommandsBase(raw){let result=[];for(let p of raw.split(/[!?]+|(?<!\d)\.|\.(?!\d)|;+/).map(x=>x.trim()).filter(Boolean)){
-  // Only accept the acoustically confusable word at the start of a command, alone or with an E-grade.
-  p=p.replace(new RegExp(`^((?:korrektur\\s+)?(?:kriterium\\s+)?)könnten(?=\\s*$|\\s+${gradeSource})`,'iu'),'$1Kanten');
-  let prefix=p.match(/^((?:korrektur\s+)?abschnitt\s+(?:[12]|eins|ein|zwei))(?![\p{L}\d])[\s,:]+(.+)$/iu);if(prefix){result.push(prefix[1]);p=prefix[2]}
-  let hits=[...p.matchAll(boundary),...p.matchAll(bareCriterion),...p.matchAll(/(?<=,)\s*(?:korrektur\s+)?allgemeiner\s+kommentar\s+/gi)].sort((a,b)=>a.index-b.index||b[0].length-a[0].length);
-  let cuts=[],a=0,coveredUntil=-1;
-  for(let h of hits){let i=h.index;if(i<coveredUntil)continue;let token=h[0].trim(),before=trimPart(p.slice(a,i)),after=trimPart(p.slice(i+h[0].length)),comma=p.slice(a,i).trimEnd().endsWith(',');
-    let explicit=/^(?:korrektur\s+)?kriterium\s+/i.test(token),strong=strongStart.test(token),bare=aliasPairs.find(([alias])=>alias===token.replace(/^korrektur\s+/i,'').toLowerCase());
-    // A bare criterion at the end of a pure grade command is a new pending command.
-    // A bare criterion with a comment is ambiguous: allow a comma after a pure grade for other criteria, but require an E-grade or explicit 'Kriterium' for Kanten.
-    let nextStrong=hits.find(x=>x.index>i+h[0].length&&strongStart.test(x[0].trim()));let localAfter=nextStrong?trimPart(p.slice(i+h[0].length,nextStrong.index)):after;
-    let gradedLater=bare&&new RegExp(`^.+?\\s+${gradeSource}(?:\\s|$|,)`,'iu').test(localAfter);
-    let safeBare=bare&&pureGrade.test(before)&&(!after||gradedLater||(comma&&bare[1]!=='kanten'));
-    let shortNote=new RegExp(`^[ab]\\s*(?:${npat})$`,'iu').test(token);
-    if(i>0&&i>a&&before&&(explicit||(strong&&(!shortNote||comma||pureGrade.test(before)||new RegExp(`^${noteSource}$`,'iu').test(before)))||safeBare||(!bare&&comma)||(!bare&&pureGrade.test(before)&&!after))){cuts.push(i);a=i;coveredUntil=i+h[0].length}
-    else if(i===a&&(explicit||strong))coveredUntil=i+h[0].length;
-  }
-  a=0;for(let b of [...new Set(cuts),p.length]){let part=trimPart(p.slice(a,b));if(part)result.push(part);a=b}
-}return result}
-function splitCommands(raw){if(screen==='list')return [raw.trim().replace(/[.!?;]+$/,'').trim()];let parts=splitCommandsBase(raw),out=[];let startsCriterion=new RegExp(`^(?:korrektur\\s+)?(?:kriterium\\s+)?${criterionSource}(?:\\s|[:,]|$)`,'iu'),startsGrade=new RegExp(`^${gradeSource}(?:\\s|[:,]|$)`,'iu'),startsNote=new RegExp(`^(?:${noteSource}|note\\s*[ab]|prüfer\\s+[ab]\\s+note)(?:\\s|$)`,'iu'),standalone=new RegExp(`^(?:${navSource}|abschnitt\\s+(?:[12]|eins|ein|zwei))$`,'iu'),general=/^(?:korrektur\s+)?(?:allgemeiner\s+)?kommentar(?:\s|$)/i;
-for(let part of parts){let prev=out.at(-1),isCommand=startsCriterion.test(part)||startsGrade.test(part)||startsNote.test(part)||standalone.test(part)||general.test(part)||/^korrektur\s+/i.test(part);let canContinue=prev&&(startsCriterion.test(prev)||startsGrade.test(prev)||general.test(prev));if(canContinue&&!isCommand)out[out.length-1]=prev+'. '+part;else out.push(part)}return out}
-function cleanComment(s){return s.replace(/^[\s,:]+|[\s,]+$/g,'').trim()}
-function processOne(part){let s=part.trim(),corr=/^korrektur\b/i.test(s);s=s.replace(/^korrektur\s+/i,'').replace(/^kriterium\s+/i,'');let l=s.toLowerCase(),m;
-if($('modal').open){if(l==='abbrechen'){closeModal();return 'Dialog abgebrochen'}if(modalAction?.type==='removeU'&&l==='u entfernen'){$('okModal').click();return 'U entfernt'}return 'Dialog offen – keine Bewertung geändert'}
-if(!session||session.ended)return 'Keine aktive Prüfung';
-if(screen==='list'){if(l==='zurück'){show('eval');return 'zurück'}if((m=l.match(/^teilnehmer\s+(.+)$/)))return jump(number(m[1]))?'Teilnehmer geöffnet':'Sprung blockiert';if(['alle','bewertet','bewertete','bestätigt','offene','unsichere'].includes(l)){filter=({alle:'all',bewertet:'done',bewertete:'done',bestätigt:'done',offene:'open',unsichere:'u'})[l];renderList();return 'Filter '+l}return 'Auf Notenliste nicht verfügbar'}
-if(rec().absent&&!/^(?:notenliste|nächste[rn]?(?: teilnehmer)?|letzte[rn]?(?: teilnehmer)?|teilnehmer\s+.+)$/.test(l))return 'Teilnehmer nicht angetreten';
-if((m=l.match(/^abschnitt\s+(1|2|eins|ein|zwei)$/))){let n=number(m[1]);if(n>sections(session.config)){issue(part);return 'Ungültiger Abschnitt'}activeSection=n;pending=null;criterionContext=null;render();return `Abschnitt ${n}`}
-if(/^(?:bewertung )?bestätigen$/.test(l)){if(pending){issue('Unvollständiger Sprachbefehl: '+(pending.key||pending.kind));pending=null;}return commit()?'Bestätigt':'Bestätigung blockiert'}
-if(/^(?:nächste[rn]?|letzte[rn]?)(?: teilnehmer)?$/.test(l)){pending=null;move(l.startsWith('nächste')?1:-1);return 'Navigation'}
-if((m=l.match(/^teilnehmer\s+(.+)$/))){pending=null;return jump(number(m[1]))?'Teilnehmer geöffnet':'Sprung blockiert'}
-if(l==='notenliste'||l==='zurück'){pending=null;show(l==='notenliste'?'list':'eval');return l}
-if(['alle','bewertet','bewertete','offene','unsichere'].includes(l)&&screen==='list'){filter=({alle:'all',bewertet:'done',bewertete:'done',offene:'open',unsichere:'u'})[l];renderList();return 'Filter '+l}
-if(l==='unsicher'||l==='sicher'){criterionContext=null;pending=null;mark(session.current,l==='unsicher');return l}
-if((m=s.match(/^(?:allgemeiner\s+)?kommentar(?:\s*[:,]\s*|\s+)(.+)$/i))){setGeneral(cleanComment(m[1]),corr);pending=null;criterionContext=null;return 'Allgemeiner Kommentar'}
-if(/^(?:allgemeiner )?kommentar$/i.test(s)){criterionContext=null;pending={kind:'general',corr,participant:session.current,section:activeSection};return 'Kommentar erwartet'}
-if((m=l.match(new RegExp(`^(?:prüfer\\s+([ab])\\s+note|note\\s*([ab])|([ab]))\\s*(${npat})$`,'i')))){setNote((m[1]||m[2]||m[3]).toUpperCase(),number(m[4]),corr);pending=null;criterionContext=null;return 'Note'}
-if((m=l.match(/^(?:prüfer\s+([ab])\s+note|note\s*([ab]))$/i))){criterionContext=null;pending={kind:'note',key:(m[1]||m[2]).toUpperCase(),corr,participant:session.current,section:activeSection};return 'Note erwartet'}
-if((m=s.match(new RegExp(`^(${cpat})(?![\\p{L}])(?:\\s*[:,]\\s*|\\s+|$)(.*)$`,'iu')))){let k=aliasPairs.find(a=>a[0]===m[1].toLowerCase())[1],rest=m[2].trim(),g=null,comment=rest;
-criterionContext=null;if(!keys(session.config).includes(k)){pending=null;issue(part);return 'Kriterium nicht aktiv'}
-let gradePattern=new RegExp(`(?<![\\p{L}\\d])(?:erfüllungsgrad\\s+)?e\\s*(${npat})(?![\\p{L}\\d])`,'giu'), matches=[...rest.matchAll(gradePattern)];
-if(matches.length>1){pending=null;issue(part);return 'Mehrere E-Grade – nicht zugeordnet'}
-if(matches.length===1){let gm=matches[0];g='E'+number(gm[1]);comment=cleanComment([cleanComment(rest.slice(0,gm.index)),cleanComment(rest.slice(gm.index+gm[0].length))].filter(Boolean).join(', ')).replace(/^kommentar\s+/i,'')}
-else if(/^\s*(?:nicht relevant|entfällt)\b/i.test(rest)){let gm=rest.match(/^\s*(?:nicht relevant|entfällt)\b/i);g='N/R';comment=cleanComment(rest.slice(gm[0].length))}
-else if(/^e(?:\s|$)/i.test(rest)&&rest.toLowerCase()!=='e'){pending=null;issue(part);return 'Ungültiger E-Grad'}
-if(!rest||rest.toLowerCase()==='e'){pending={kind:'cell',key:k,corr,participant:session.current,section:activeSection,needsE:rest.toLowerCase()==='e'};return 'Kriterium erwartet Wert'}
-pending=null;if(rec().confirmed&&!corr){toast('Korrektur erforderlich');return 'Korrektur erforderlich'}setCell(activeSection,k,g,comment,corr);criterionContext={key:k,participant:session.current,section:activeSection,corr};return `Abschnitt ${activeSection} ${labels[k]} ${g||'Kommentar'}`}
-if(!pending&&(m=s.match(new RegExp(`^(?:erfüllungsgrad\\s+)?e\\s*(${npat})(?![\\p{L}\\d])(?:[\\s,:]+(.*))?$`,'iu')))){let ctx=criterionContext,g='E'+number(m[1]),comment=cleanComment(m[2]||'');if(ctx&&ctx.participant===session.current&&ctx.section===activeSection){if(rec().confirmed&&!corr&&!ctx.corr){criterionContext=null;toast('Korrektur erforderlich');return 'Korrektur erforderlich'}let prior=rec().cells[`${ctx.section}:${ctx.key}`]?.grade;
-// A different grade plus a comment after a fully graded criterion may belong to a missed criterion. Do not silently overwrite.
-if(comment&&prior&&prior!==g&&!corr){criterionContext=null;issue(part);return 'E-Grad mit Kommentar – Kriterium erneut nennen'}
-setCell(ctx.section,ctx.key,g,comment,corr||ctx.corr);return `Abschnitt ${ctx.section} ${labels[ctx.key]} ${g}`}criterionContext=null;issue(part);return 'E-Grad ohne Kriterienkontext'}
-if(pending&&pending.participant===session.current&&pending.section===activeSection){let p=pending;pending=null;if(p.kind==='general'){setGeneral(s,p.corr);return 'Allgemeiner Kommentar'}if(p.kind==='note'&&number(l)>=1&&number(l)<=6){setNote(p.key,number(l),p.corr);return 'Note'}if(p.kind==='cell'){return processOne((p.corr?'Korrektur ':'')+labels[p.key]+' '+(p.needsE&&!/^e(?:\s|[1-6])/i.test(s)?'E ':'')+s)}}
-criterionContext=null;issue(part);return 'Ungeklärt'}
-function processPhrase(raw){if(!session||session.ended||!['eval','list'].includes(screen)||!raw.trim())return;let originParticipant=session.current,originScreen=screen,parts=splitCommands(normalize(raw)),results=[];let scoped=false;for(let p of parts){if(screen!==originScreen||session.current!==originParticipant){results.push('Rest nach Navigation nicht verarbeitet');break}if(/^korrektur\s+abschnitt\s+/i.test(p)){scoped=true;results.push(processOne(p));continue}if(scoped){p=/^korrektur\b/i.test(p)?p:'Korrektur '+p;scoped=false}results.push(processOne(p));}let entry={time:new Date().toISOString(),session:session.id,participant:originParticipant,raw,parts,result:results.join(' | ')};speechLog.push(entry);try{localStorage.setItem(LOG,JSON.stringify(speechLog))}catch{}$('heard').textContent='Erkannt: '+raw;return results}
+const gradeSource = `(?:erfüllungsgrad\\s+)?e\\s*(?:${npat})(?![\\p{L}\\d])`;
+const valueSource = `(?:${gradeSource}|nicht relevant|entfällt)`;
+const criterionSource = `(?:${cpat})(?![\\p{L}\\d])`;
+const noteSource = `(?:(?:prüfer\\s+[ab]\\s+note|note\\s*[ab])\\s*|[ab]\\s*)(?:${npat})(?![\\p{L}\\d])`;
+const navSource = `(?:bewertung bestätigen|bestätigen|nächste[rn]?(?: teilnehmer)?|letzte[rn]?(?: teilnehmer)?|teilnehmer\\s+(?:\\d+|[\\p{L}]+)|notenliste|zurück|unsicher|sicher|u entfernen|abbrechen)`;
+const starts = `(?:korrektur\\s+)?(?:abschnitt\\s+(?:[12]|eins|ein|zwei)|${noteSource}|${criterionSource}\\s*${valueSource}|kriterium\\s+${criterionSource}|${navSource})`;
+const boundary = new RegExp(`(?<![\\p{L}\\d])${starts}(?![\\p{L}\\d])`, 'giu');
+const strongStart = new RegExp(`^(?:korrektur\\s+)?(?:abschnitt\\s+|${noteSource}|kriterium\\s+|${criterionSource}\\s*${valueSource})`, 'iu');
+const bareCriterion = new RegExp(`(?<![\\p{L}\\d])(?:korrektur\\s+)?${criterionSource}`, 'giu');
+const pureGrade = new RegExp(`^(?:korrektur\\s+)?(?:kriterium\\s+)?(?:${criterionSource}\\s+)?${valueSource}$`, 'iu');
+const trimPart = x => x.trim().replace(/^[,\s]+|[,\s]+$/g, '');
+function normalize(raw) {
+    return raw.normalize('NFC').replace(/\bnote\s*([ab])\s*(?=[1-6]|eins|ein|zwei|drei|vier|fünf|sechs)/gi, 'Note $1 ').replace(/\bnote([ab])\b/gi, 'Note $1').replace(/\s+/g, ' ').trim()
+        // Narrow repair for the observed fused transcript, not a general compound-word splitter.
+        .replace(/^(\s*(?:korrektur\s+)?(?:fahr)?korridor\s+e\s*(?:[1-6]|eins|zwei|drei|vier|fünf|sechs)\s+(?:etwas\s+)?zu\s+)schmalkanten(?=\s*$|\s+e\s*[1-6]\b)/iu, '$1schmal. Kanten');
+}
+function splitCommandsBase(raw) {
+    let result = [];
+    for (let p of raw.split(/[!?]+|(?<!\d)\.|\.(?!\d)|;+/).map(x => x.trim()).filter(Boolean)) {
+        // Only accept the acoustically confusable word at the start of a command, alone or with an E-grade.
+        p = p.replace(new RegExp(`^((?:korrektur\\s+)?(?:kriterium\\s+)?)könnten(?=\\s*$|\\s+${gradeSource})`, 'iu'), '$1Kanten');
+        let prefix = p.match(/^((?:korrektur\s+)?abschnitt\s+(?:[12]|eins|ein|zwei))(?![\p{L}\d])[\s,:]+(.+)$/iu);
+        if (prefix) {
+            result.push(prefix[1]);
+            p = prefix[2];
+        }
+        let hits = [...p.matchAll(boundary), ...p.matchAll(bareCriterion), ...p.matchAll(/(?<=,)\s*(?:korrektur\s+)?allgemeiner\s+kommentar\s+/gi)].sort((a, b) => a.index - b.index || b[0].length - a[0].length);
+        let cuts = [], a = 0, coveredUntil = -1;
+        for (let h of hits) {
+            let i = h.index;
+            if (i < coveredUntil)
+                continue;
+            let token = h[0].trim(), before = trimPart(p.slice(a, i)), after = trimPart(p.slice(i + h[0].length)), comma = p.slice(a, i).trimEnd().endsWith(',');
+            let explicit = /^(?:korrektur\s+)?kriterium\s+/i.test(token), strong = strongStart.test(token), bare = aliasPairs.find(([alias]) => alias === token.replace(/^korrektur\s+/i, '').toLowerCase());
+            // A bare criterion at the end of a pure grade command is a new pending command.
+            // A bare criterion with a comment is ambiguous: allow a comma after a pure grade for other criteria, but require an E-grade or explicit 'Kriterium' for Kanten.
+            let nextStrong = hits.find(x => x.index > i + h[0].length && strongStart.test(x[0].trim()));
+            let localAfter = nextStrong ? trimPart(p.slice(i + h[0].length, nextStrong.index)) : after;
+            let gradedLater = bare && new RegExp(`^.+?\\s+${gradeSource}(?:\\s|$|,)`, 'iu').test(localAfter);
+            let safeBare = bare && pureGrade.test(before) && (!after || gradedLater || (comma && bare[1] !== 'kanten'));
+            let shortNote = new RegExp(`^[ab]\\s*(?:${npat})$`, 'iu').test(token);
+            if (i > 0 && i > a && before && (explicit || (strong && (!shortNote || comma || pureGrade.test(before) || new RegExp(`^${noteSource}$`, 'iu').test(before))) || safeBare || (!bare && comma) || (!bare && pureGrade.test(before) && !after))) {
+                cuts.push(i);
+                a = i;
+                coveredUntil = i + h[0].length;
+            }
+            else if (i === a && (explicit || strong))
+                coveredUntil = i + h[0].length;
+        }
+        a = 0;
+        for (let b of [...new Set(cuts), p.length]) {
+            let part = trimPart(p.slice(a, b));
+            if (part)
+                result.push(part);
+            a = b;
+        }
+    }
+    return result;
+}
+function splitCommands(raw) {
+    if (screen === 'list')
+        return [raw.trim().replace(/[.!?;]+$/, '').trim()];
+    let parts = splitCommandsBase(raw), out = [];
+    let startsCriterion = new RegExp(`^(?:korrektur\\s+)?(?:kriterium\\s+)?${criterionSource}(?:\\s|[:,]|$)`, 'iu'), startsGrade = new RegExp(`^${gradeSource}(?:\\s|[:,]|$)`, 'iu'), startsNote = new RegExp(`^(?:${noteSource}|note\\s*[ab]|prüfer\\s+[ab]\\s+note)(?:\\s|$)`, 'iu'), standalone = new RegExp(`^(?:${navSource}|abschnitt\\s+(?:[12]|eins|ein|zwei))$`, 'iu'), general = /^(?:korrektur\s+)?(?:allgemeiner\s+)?kommentar(?:\s|$)/i;
+    for (let part of parts) {
+        let prev = out.at(-1), isCommand = startsCriterion.test(part) || startsGrade.test(part) || startsNote.test(part) || standalone.test(part) || general.test(part) || /^korrektur\s+/i.test(part);
+        let canContinue = prev && (startsCriterion.test(prev) || startsGrade.test(prev) || general.test(prev));
+        if (canContinue && !isCommand)
+            out[out.length - 1] = prev + '. ' + part;
+        else
+            out.push(part);
+    }
+    return out;
+}
+function cleanComment(s) { return s.replace(/^[\s,:]+|[\s,]+$/g, '').trim(); }
+function processOne(part) {
+    let s = part.trim(), corr = /^korrektur\b/i.test(s);
+    s = s.replace(/^korrektur\s+/i, '').replace(/^kriterium\s+/i, '');
+    let l = s.toLowerCase(), m;
+    if ($('modal').open) {
+        if (l === 'abbrechen') {
+            closeModal();
+            return 'Dialog abgebrochen';
+        }
+        if (modalAction?.type === 'removeU' && l === 'u entfernen') {
+            $('okModal').click();
+            return 'U entfernt';
+        }
+        return 'Dialog offen – keine Bewertung geändert';
+    }
+    if (!session || session.ended)
+        return 'Keine aktive Prüfung';
+    if (screen === 'list') {
+        if (l === 'zurück') {
+            show('eval');
+            return 'zurück';
+        }
+        if ((m = l.match(/^teilnehmer\s+(.+)$/)))
+            return jump(number(m[1])) ? 'Teilnehmer geöffnet' : 'Sprung blockiert';
+        if (['alle', 'bewertet', 'bewertete', 'bestätigt', 'offene', 'unsichere'].includes(l)) {
+            filter = ({ alle: 'all', bewertet: 'done', bewertete: 'done', bestätigt: 'done', offene: 'open', unsichere: 'u' })[l];
+            renderList();
+            return 'Filter ' + l;
+        }
+        return 'Auf Notenliste nicht verfügbar';
+    }
+    if (resultDraft && /^(?:notenliste|zurück|nächste[rn]?(?: teilnehmer)?|letzte[rn]?(?: teilnehmer)?|teilnehmer\s+.+|(?:bewertung )?bestätigen)$/.test(l))
+        return 'Editiermodus – Speichern oder Abbrechen antippen';
+    if (!resultDraft && rec().confirmed && !/^(?:notenliste|zurück|abschnitt\s+.+|nächste[rn]?(?: teilnehmer)?|letzte[rn]?(?: teilnehmer)?|teilnehmer\s+.+|(?:bewertung )?bestätigen)$/.test(l))
+        return 'Bestätigt – Editiermodus erforderlich';
+    if (rec().absent && !/^(?:notenliste|nächste[rn]?(?: teilnehmer)?|letzte[rn]?(?: teilnehmer)?|teilnehmer\s+.+)$/.test(l))
+        return 'Teilnehmer nicht angetreten';
+    if ((m = l.match(/^abschnitt\s+(1|2|eins|ein|zwei)$/))) {
+        let n = number(m[1]);
+        if (n > sections(session.config)) {
+            issue(part);
+            return 'Ungültiger Abschnitt';
+        }
+        activeSection = n;
+        pending = null;
+        criterionContext = null;
+        render();
+        return `Abschnitt ${n}`;
+    }
+    if (/^(?:bewertung )?bestätigen$/.test(l)) {
+        if (pending) {
+            issue('Unvollständiger Sprachbefehl: ' + (pending.key || pending.kind));
+            pending = null;
+        }
+        return commit() ? 'Bestätigt' : 'Bestätigung blockiert';
+    }
+    if (/^(?:nächste[rn]?|letzte[rn]?)(?: teilnehmer)?$/.test(l)) {
+        pending = null;
+        move(l.startsWith('nächste') ? 1 : -1);
+        return 'Navigation';
+    }
+    if ((m = l.match(/^teilnehmer\s+(.+)$/))) {
+        pending = null;
+        return jump(number(m[1])) ? 'Teilnehmer geöffnet' : 'Sprung blockiert';
+    }
+    if (l === 'notenliste' || l === 'zurück') {
+        pending = null;
+        show(l === 'notenliste' ? 'list' : 'eval');
+        return l;
+    }
+    if (['alle', 'bewertet', 'bewertete', 'offene', 'unsichere'].includes(l) && screen === 'list') {
+        filter = ({ alle: 'all', bewertet: 'done', bewertete: 'done', offene: 'open', unsichere: 'u' })[l];
+        renderList();
+        return 'Filter ' + l;
+    }
+    if (l === 'unsicher' || l === 'sicher') {
+        criterionContext = null;
+        pending = null;
+        mark(session.current, l === 'unsicher');
+        return l;
+    }
+    if ((m = s.match(/^(?:allgemeiner\s+)?kommentar(?:\s*[:,]\s*|\s+)(.+)$/i))) {
+        setGeneral(cleanComment(m[1]), corr);
+        pending = null;
+        criterionContext = null;
+        return 'Allgemeiner Kommentar';
+    }
+    if (/^(?:allgemeiner )?kommentar$/i.test(s)) {
+        criterionContext = null;
+        pending = { kind: 'general', corr, participant: session.current, section: activeSection };
+        return 'Kommentar erwartet';
+    }
+    if ((m = l.match(new RegExp(`^(?:prüfer\\s+([ab])\\s+note|note\\s*([ab])|([ab]))\\s*(${npat})$`, 'i')))) {
+        setNote((m[1] || m[2] || m[3]).toUpperCase(), number(m[4]), corr);
+        pending = null;
+        criterionContext = null;
+        return 'Note';
+    }
+    if ((m = l.match(/^(?:prüfer\s+([ab])\s+note|note\s*([ab]))$/i))) {
+        criterionContext = null;
+        pending = { kind: 'note', key: (m[1] || m[2]).toUpperCase(), corr, participant: session.current, section: activeSection };
+        return 'Note erwartet';
+    }
+    if ((m = s.match(new RegExp(`^(${cpat})(?![\\p{L}])(?:\\s*[:,]\\s*|\\s+|$)(.*)$`, 'iu')))) {
+        let k = aliasPairs.find(a => a[0] === m[1].toLowerCase())[1], rest = m[2].trim(), g = null, comment = rest;
+        criterionContext = null;
+        if (!keys(session.config).includes(k)) {
+            pending = null;
+            issue(part);
+            return 'Kriterium nicht aktiv';
+        }
+        let gradePattern = new RegExp(`(?<![\\p{L}\\d])(?:erfüllungsgrad\\s+)?e\\s*(${npat})(?![\\p{L}\\d])`, 'giu'), matches = [...rest.matchAll(gradePattern)];
+        if (matches.length > 1) {
+            pending = null;
+            issue(part);
+            return 'Mehrere E-Grade – nicht zugeordnet';
+        }
+        if (matches.length === 1) {
+            let gm = matches[0];
+            g = 'E' + number(gm[1]);
+            if (!validGrade(session, g)) {
+                pending = null;
+                issue(part);
+                return 'E-Grad außerhalb der Prüfungsskala';
+            }
+            comment = cleanComment([cleanComment(rest.slice(0, gm.index)), cleanComment(rest.slice(gm.index + gm[0].length))].filter(Boolean).join(', ')).replace(/^kommentar\s+/i, '');
+        }
+        else if (/^\s*(?:nicht relevant|entfällt)\b/i.test(rest)) {
+            let gm = rest.match(/^\s*(?:nicht relevant|entfällt)\b/i);
+            g = 'N/R';
+            comment = cleanComment(rest.slice(gm[0].length));
+        }
+        else if (/^e(?:\s|$)/i.test(rest) && rest.toLowerCase() !== 'e') {
+            pending = null;
+            issue(part);
+            return 'Ungültiger E-Grad';
+        }
+        if (!rest || rest.toLowerCase() === 'e') {
+            pending = { kind: 'cell', key: k, corr, participant: session.current, section: activeSection, needsE: rest.toLowerCase() === 'e' };
+            return 'Kriterium erwartet Wert';
+        }
+        pending = null;
+        setCell(activeSection, k, g, comment, corr);
+        criterionContext = { key: k, participant: session.current, section: activeSection, corr };
+        return `Abschnitt ${activeSection} ${labels[k]} ${g || 'Kommentar'}`;
+    }
+    if (!pending && (m = s.match(new RegExp(`^(?:erfüllungsgrad\\s+)?e\\s*(${npat})(?![\\p{L}\\d])(?:[\\s,:]+(.*))?$`, 'iu')))) {
+        let ctx = criterionContext, g = 'E' + number(m[1]), comment = cleanComment(m[2] || '');
+        if (!validGrade(session, g)) {
+            criterionContext = null;
+            issue(part);
+            return 'E-Grad außerhalb der Prüfungsskala';
+        }
+        if (ctx && ctx.participant === session.current && ctx.section === activeSection) {
+            let prior = rec().cells[`${ctx.section}:${ctx.key}`]?.grade;
+            // A different grade plus a comment after a fully graded criterion may belong to a missed criterion. Do not silently overwrite.
+            if (comment && prior && prior !== g && !corr) {
+                criterionContext = null;
+                issue(part);
+                return 'E-Grad mit Kommentar – Kriterium erneut nennen';
+            }
+            setCell(ctx.section, ctx.key, g, comment, corr || ctx.corr);
+            return `Abschnitt ${ctx.section} ${labels[ctx.key]} ${g}`;
+        }
+        criterionContext = null;
+        issue(part);
+        return 'E-Grad ohne Kriterienkontext';
+    }
+    if (pending && pending.participant === session.current && pending.section === activeSection) {
+        let p = pending;
+        pending = null;
+        if (p.kind === 'general') {
+            setGeneral(s, p.corr);
+            return 'Allgemeiner Kommentar';
+        }
+        if (p.kind === 'note' && number(l) >= 1 && number(l) <= 6) {
+            setNote(p.key, number(l), p.corr);
+            return 'Note';
+        }
+        if (p.kind === 'cell') {
+            return processOne((p.corr ? 'Korrektur ' : '') + labels[p.key] + ' ' + (p.needsE && !/^e(?:\s|[1-6])/i.test(s) ? 'E ' : '') + s);
+        }
+    }
+    criterionContext = null;
+    issue(part);
+    return 'Ungeklärt';
+}
+function processPhrase(raw) {
+    if (!session || session.ended || !['eval', 'list'].includes(screen) || !raw.trim())
+        return;
+    const target = dictationTarget, normalized = normalize(raw), plain = normalized.replace(/[.!?;]+$/, '').trim();
+    const explicit = new RegExp(`^(?:${starts}|${valueSource}|(?:allgemeiner\\s+)?kommentar)(?:[\\s,:.!?]|$)`, 'iu');
+    if (target && screen === 'eval' && canEdit(rec()) && target.participant === session.current && !$('modal').open && /^(?:nicht relevant|entfällt)$/i.test(plain)) {
+        setCell(target.section, target.key, 'N/R', '');
+        appendLog({ time: new Date().toISOString(), session: session.id, participant: session.current, raw, result: 'Stift-Diktat: N/R' });
+        return ['N/R'];
+    }
+    if (target && screen === 'eval' && canEdit(rec()) && target.participant === session.current && !$('modal').open && !explicit.test(plain)) {
+        setCell(target.section, target.key, null, raw.trim());
+        appendLog({ time: new Date().toISOString(), session: session.id, participant: session.current, raw, parts: [raw], result: 'Stift-Diktat: ' + labels[target.key] });
+        $('heard').textContent = 'Erkannt: ' + raw;
+        return ['Kommentar'];
+    }
+    if (target) {
+        dictationTarget = null;
+        render();
+    }
+    let originParticipant = session.current, originScreen = screen, parts = splitCommands(normalize(raw)), results = [];
+    let scoped = false;
+    for (let p of parts) {
+        if (screen !== originScreen || session.current !== originParticipant) {
+            results.push('Rest nach Navigation nicht verarbeitet');
+            break;
+        }
+        if (/^korrektur\s+abschnitt\s+/i.test(p)) {
+            scoped = true;
+            results.push(processOne(p));
+            continue;
+        }
+        if (scoped) {
+            p = /^korrektur\b/i.test(p) ? p : 'Korrektur ' + p;
+            scoped = false;
+        }
+        results.push(processOne(p));
+    }
+    let entry = { time: new Date().toISOString(), session: session.id, participant: originParticipant, raw, parts, result: results.join(' | ') };
+    appendLog(entry);
+    $('heard').textContent = 'Erkannt: ' + raw;
+    return results;
+}
 // Swappable speech adapter: engine emits only transcript and status, independent of assessment logic.
-class BrowserSpeechEngine{constructor(onText,onStatus,onInterim){this.onText=onText;this.onStatus=onStatus;this.onInterim=onInterim;this.active=false;this.sr=null;this.timer=null}start(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){this.onStatus('Sprache nicht verfügbar');return false}if(this.active)return true;this.active=true;let sr=this.sr=new SR();sr.lang='de-DE';sr.continuous=true;sr.interimResults=true;sr.onstart=()=>{if(this.active&&this.sr===sr)this.onStatus('● Aktiv')};sr.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){let t=e.results[i][0].transcript;if(!this.active||this.sr!==sr)return;if(e.results[i].isFinal)this.onText(t);else this.onInterim(t)}};sr.onerror=e=>{if(this.sr!==sr)return;if(['not-allowed','service-not-allowed','audio-capture','network'].includes(e.error)){this.active=false;this.onStatus('Mikrofon: '+e.error)}else if(e.error!=='no-speech')this.onStatus('Mikrofon: '+e.error)};sr.onend=()=>{if(this.sr!==sr)return;this.onStatus('Mikrofon aus');if(this.active)this.timer=setTimeout(()=>{if(this.active)try{sr.start()}catch{this.active=false;this.onStatus('Mikrofon aus')}},250);else this.onStatus('Mikrofon aus')};try{sr.start();return true}catch{this.active=false;this.onStatus('Mikrofon aus');return false}}stop(){this.active=false;clearTimeout(this.timer);if(this.sr){this.sr.onend=null;try{this.sr.abort()}catch{}}this.onStatus('Mikrofon aus')}}
-function renderMic(on,status='Mikrofon aus'){let b=$('mic');b.classList.toggle('listening',on);b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Mikrofon aktiv – ausschalten':'Mikrofon inaktiv – einschalten');b.title=status;b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/>${on?'':'<path d="M2 2l20 20"/>'}</svg>`}renderMic(false);
-const engine=new BrowserSpeechEngine(processPhrase,t=>{$('status').textContent=t;renderMic(t==='● Aktiv',t)},t=>$('heard').textContent='Live: '+t);function startMic(){engine.start()}function stopMic(){engine.stop()}$('mic').onclick=()=>engine.active?stopMic():startMic();
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});show('management');
+class BrowserSpeechEngine {
+    constructor(onText, onStatus, onInterim) { this.onText = onText; this.onStatus = onStatus; this.onInterim = onInterim; this.active = false; this.sr = null; this.timer = null; }
+    start() { const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) {
+        this.onStatus('Sprache nicht verfügbar');
+        return false;
+    } if (this.active)
+        return true; this.active = true; let sr = this.sr = new SR(); sr.lang = 'de-DE'; sr.continuous = true; sr.interimResults = true; sr.onstart = () => { if (this.active && this.sr === sr)
+        this.onStatus('● Aktiv'); }; sr.onresult = e => { for (let i = e.resultIndex; i < e.results.length; i++) {
+        let t = e.results[i][0].transcript;
+        if (!this.active || this.sr !== sr)
+            return;
+        if (e.results[i].isFinal)
+            this.onText(t);
+        else
+            this.onInterim(t);
+    } }; sr.onerror = e => { if (this.sr !== sr)
+        return; if (['not-allowed', 'service-not-allowed', 'audio-capture', 'network'].includes(e.error)) {
+        this.active = false;
+        this.onStatus('Mikrofon: ' + e.error);
+    }
+    else if (e.error !== 'no-speech')
+        this.onStatus('Mikrofon: ' + e.error); }; sr.onend = () => { if (this.sr !== sr)
+        return; this.onStatus('Mikrofon aus'); if (this.active)
+        this.timer = setTimeout(() => { if (this.active)
+            try {
+                sr.start();
+            }
+            catch {
+                this.active = false;
+                this.onStatus('Mikrofon aus');
+            } }, 250);
+    else
+        this.onStatus('Mikrofon aus'); }; try {
+        sr.start();
+        return true;
+    }
+    catch {
+        this.active = false;
+        this.onStatus('Mikrofon aus');
+        return false;
+    } }
+    stop() { this.active = false; clearTimeout(this.timer); if (this.sr) {
+        this.sr.onend = null;
+        try {
+            this.sr.abort();
+        }
+        catch { }
+    } this.onStatus('Mikrofon aus'); }
+}
+function updateMicWarning() { const b = $('mic'); let flag = b.querySelector('.speech-alert'); const count = session && screen === 'eval' ? (rec().issues || []).length : 0; if (flag)
+    flag.remove(); if (count) {
+    flag = document.createElement('span');
+    flag.className = 'speech-alert';
+    flag.textContent = '⚠';
+    flag.title = `${count} ungeklärte Spracheingabe(n)`;
+    flag.setAttribute('aria-label', flag.title);
+    flag.onclick = e => { e.stopPropagation(); ask('Sprachhinweise', rec().issues.map(x => typeof x === 'string' ? x : x.raw).join('\n'), () => { }, 'Schließen'); };
+    b.append(flag);
+} }
+function renderMic(on, status = 'Mikrofon aus') { let b = $('mic'); b.classList.toggle('listening', on); b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? 'Mikrofon aktiv – ausschalten' : 'Mikrofon inaktiv – einschalten'); b.title = status; b.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/>${on ? '' : '<path d="M2 2l20 20"/>'}</svg>`; updateMicWarning(); }
+renderMic(false);
+const engine = new BrowserSpeechEngine(processPhrase, t => { $('status').textContent = t; renderMic(t === '● Aktiv', t); }, t => $('heard').textContent = 'Live: ' + t);
+function startMic() { engine.start(); }
+function stopMic() { engine.stop(); }
+$('mic').onclick = () => engine.active ? stopMic() : startMic();
+if ('serviceWorker' in navigator && location.protocol.startsWith('http'))
+    navigator.serviceWorker.register('./sw.js').catch(() => { });
+show('management');
 </script></body></html>
