@@ -1,4 +1,4 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#102b3f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><title>Ski-Prüfung V0.9</title>
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#102b3f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Notenblatt"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><title>Notenblatt</title>
 <style>
 :root{color-scheme:dark;--bg:#102b3f;--panel:#203b4f;--bar:#294657;--fg:#fff;--muted:#bad0dd;--line:#496477;--accent:#78df98;--e1:#16803c;--e2:#65a30d;--e3:#c2a500;--e4:#e99b19;--e5:#ea7624;--e6:#dc3838}
 :root.light{color-scheme:light;--bg:#fff;--panel:#f2f2f2;--bar:#000;--fg:#000;--muted:#333;--line:#777;--accent:#006b21;--e1:#fff;--e2:#82c600;--e3:#ffe000;--e4:#ffb000;--e5:#ff7900;--e6:#e00000}
@@ -77,9 +77,18 @@
 .footer-icon{width:16px;height:16px;flex:none}
 @media(max-width:350px){.listfooter button{font-size:10px;gap:2px}.footer-icon{width:13px;height:13px}}
 .state.absent{font-size:11px}
-</style></head><body><main class="app"><header class="head"><button id="home" hidden aria-label="Zurück zu Prüfungen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h1 id="title">Prüfungsdetails</h1><span class="version" id="version" hidden>V0.9</span><nav id="examTabs" class="exam-tabs" aria-label="Prüfungsansicht" role="tablist" hidden><button id="tabDetails" role="tab" aria-controls="setup" aria-selected="false">Prüfungsdetails</button><button id="tabList" role="tab" aria-controls="listview" aria-selected="false">Notenliste</button></nav><div class="rightbuttons"><span class="status" id="status" hidden>Bereit</span><button id="editDetails" hidden aria-label="Prüfungsdetails bearbeiten">✎</button><button id="editResult" hidden aria-label="Bestätigte Bewertung bearbeiten">✎</button><button id="examActions" hidden aria-label="Prüfungsaktionen">⋯</button><button id="theme" aria-label="Design wechseln">☀︎</button></div></header><div id="saveerror" class="saveerror" role="alert" hidden>Speichern fehlgeschlagen. Daten sind nur im Arbeitsspeicher. Bitte Excel exportieren und Speichern erneut versuchen. <button id="retrySave">Erneut speichern</button></div>
+/* V0.9.1: safe area, common tabs, compact neutral footer. */
+html{background:var(--bg)}.app{height:100%;height:100dvh;padding-top:max(6px,env(safe-area-inset-top,0px));padding-bottom:max(6px,env(safe-area-inset-bottom,0px));padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+.head.exam-head .exam-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.head.exam-head .exam-tabs button{font-size:clamp(10px,3.05vw,13px)}.head.exam-head .rightbuttons button:not(#theme){min-width:28px;width:28px;padding:0;border:0;background:transparent}.head.exam-head #home,#theme{width:30px;min-width:30px}
+.participant .numberbutton{width:48px;min-width:48px;flex:none;text-align:right;font-variant-numeric:tabular-nums}.participant .numberbutton strong{display:block;text-align:right;letter-spacing:0}.participant.long .numberbutton,.participant.xlong .numberbutton{width:48px;min-width:48px}@media(max-width:370px){.participant .numberbutton,.participant.long .numberbutton,.participant.xlong .numberbutton{width:42px;min-width:42px}}.listtable th:first-child,.listtable td:first-child{text-align:right;padding-right:10px;font-variant-numeric:tabular-nums}
+#sheet .general{min-height:44px;flex:none;position:relative;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#sheet .generaltext{flex:1;min-width:0;min-height:2.4em}#sheet .general.dictation{outline:1px solid #80c9f5;padding-right:20px}#sheet .general .target-mic{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:13px;height:13px;color:#80c9f5;pointer-events:none}.light #sheet .general.dictation{outline-color:#0068a0}.light #sheet .general .target-mic{color:#0068a0}
+.evalfooter{display:flex;align-items:stretch;gap:4px;flex:none}.evalfooter .nav{flex:1;min-width:0;grid-template-columns:1fr 1.65fr 1.12fr}.evalfooter #editActions{flex:1;min-width:0}.evalfooter button{min-height:46px;font-size:clamp(10px,3vw,13px);font-weight:700;padding:3px 2px;white-space:nowrap;background:var(--panel);color:var(--fg)}.evalfooter #confirm{display:flex;align-items:center;justify-content:center;gap:3px}.evalfooter #confirm:disabled{opacity:1}.confirm-icon{width:15px;height:15px;flex:none}.evalfooter #mic{width:22%;min-width:58px;max-width:100px;flex:none}.evalfooter #mic svg{width:26px;height:26px;display:block;margin:auto}#mic .speech-alert{right:3px;font-size:14px}#mic.has-warning svg{transform:translateX(-5px)}
+#mic[data-state=off]{color:var(--muted)}#mic[data-state=starting]{color:#ffe000}#mic[data-state=ready],#mic[data-state=speech]{color:#69df8c}#mic[data-state=error]{color:#ff4545}.light #mic[data-state=starting]{color:#946400}.light #mic[data-state=ready],.light #mic[data-state=speech]{color:#00762b}.light #mic[data-state=error]{color:#c52222}
+/* The live transcript is retained in the log; keep existing feedback line. */
+@media(max-height:650px){.evalfooter button{min-height:39px}#sheet .general{min-height:40px}}
+</style></head><body><main class="app"><header class="head"><button id="home" hidden aria-label="Zurück zu Prüfungen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h1 id="title">Prüfungsdetails</h1><span class="version" id="version" hidden>V0.9.1</span><nav id="examTabs" class="exam-tabs" aria-label="Prüfungsansicht" role="tablist" hidden><button id="tabDetails" role="tab" aria-controls="setup" aria-selected="false" aria-label="Prüfungsdetails">Details</button><button id="tabEval" role="tab" aria-controls="eval" aria-selected="false">Notenblatt</button><button id="tabList" role="tab" aria-controls="listview" aria-selected="false">Notenliste</button></nav><div class="rightbuttons"><span class="status" id="status" hidden>Bereit</span><button id="editDetails" hidden aria-label="Prüfungsdetails bearbeiten">✎</button><button id="editResult" hidden aria-label="Bestätigte Bewertung bearbeiten">✎</button><button id="examActions" hidden aria-label="Prüfungsaktionen">⋯</button><button id="theme" aria-label="Design wechseln">☀︎</button></div></header><div id="saveerror" class="saveerror" role="alert" hidden>Speichern fehlgeschlagen. Daten sind nur im Arbeitsspeicher. Bitte Excel exportieren und Speichern erneut versuchen. <button id="retrySave">Erneut speichern</button></div>
 <section id="management" class="screen management" hidden><button id="newExam" class="primary">+ Neue Prüfung</button><div id="examrows"></div></section><section id="setup" class="screen setup" role="tabpanel" aria-labelledby="tabDetails" hidden><div class="setupgrid"><div class="left"><input id="date" type="date" required aria-label="Prüfungsdatum"><input id="ort" required placeholder="Ort *" aria-label="Ort"><input id="a" required placeholder="Prüfer A *" aria-label="Prüfer A"><input id="b" required placeholder="Prüfer B *" aria-label="Prüfer B"><div class="range" aria-label="Startnummern"><input id="first" type="number" required min="1" max="9999" step="1" placeholder="von *" aria-label="Erste Startnummer">→<input id="last" type="number" required min="1" max="9999" step="1" placeholder="bis *" aria-label="Letzte Startnummer"></div></div><div class="right"><div class="seg" data-opt="level"><button data-val="1">Level 1</button><button data-val="2">Level 2</button></div><div class="seg" data-opt="discipline"><button data-val="technik">Technik</button><button data-val="frei" aria-label="Freie Abfahrt">FA</button></div><label class="checkopt" id="splitopt"><input type="checkbox" id="splitcheck">Abschnittwechsel</label><label class="checkopt"><input type="checkbox" id="specialcheck">Besondere Aufgabe</label></div></div><textarea class="setupdesc" id="description" rows="3" placeholder="Aufgabenstellung beschreiben …" aria-label="Aufgabenstellung"></textarea><div id="detailhint" class="detailhint" hidden></div><div class="titleline"><span>Vorschau Notenblatt</span><span id="previewcount" class="muted"></span></div><div id="preview" class="preview"></div><div class="setupnote" id="rangeinfo"></div><div class="setup-actions"><button id="cancelDetails" hidden>Abbrechen</button><button id="start" class="primary setupstart">Prüfung starten</button></div></section>
-<section id="eval" class="screen" hidden><div id="editBanner" hidden>Editiermodus · Änderungen erst nach Speichern wirksam</div><div id="sheet" class="screen"></div><div id="warning" class="warn" hidden></div><div id="heard" class="heard">Sprachsteuerung bereit</div><div id="editActions" hidden><button id="cancelResult">Abbrechen</button><button id="saveResult" class="primary">Speichern</button></div><div class="nav" id="evalNav"><button id="prev">‹ Letzter</button><button id="confirm" class="primary">Bestätigen</button><button id="next">Nächster ›</button></div><div class="endrow"><button id="list">Notenliste</button><button id="mic" aria-label="Mikrofon einschalten" aria-pressed="false"></button></div></section>
+<section id="eval" class="screen" role="tabpanel" aria-labelledby="tabEval" hidden><div id="editBanner" hidden>Editiermodus · Änderungen erst nach Speichern wirksam</div><div id="sheet" class="screen"></div><div id="warning" class="warn" hidden></div><div id="heard" class="heard">Sprachsteuerung bereit</div><div class="evalfooter"><div id="editActions" hidden><button id="cancelResult">Abbrechen</button><button id="saveResult">Speichern</button></div><div class="nav" id="evalNav"><button id="prev">‹ Letzter</button><button id="confirm">Bestätigen</button><button id="next">Nächster ›</button></div><button id="mic" aria-label="Mikrofon einschalten" aria-pressed="false"></button></div></section>
 <section id="listview" class="screen" role="tabpanel" aria-labelledby="tabList" hidden><div id="listcount" class="muted"></div><div class="listtools" id="filters"><button data-filter="all">Alle</button><button data-filter="done">Bestätigt</button><button data-filter="open">Offene</button><button data-filter="u">Unsichere</button></div><div class="scroll"><table class="listtable"><thead><tr><th>Starter</th><th class="markcell">U</th><th>A</th><th>B</th><th>Gesamt</th><th style="width:42px;padding:4px 1px" aria-label="Status">Status</th></tr></thead><tbody id="listrows"></tbody></table></div><div class="listfooter"><button id="export"><svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="16" height="20" rx="2" fill="#21a366"/><path d="M13 5H20V19H13 M13 10H20 M13 14H20 M16.5 5V19" stroke="#fff" stroke-width=".8" fill="none"/><rect x="1" y="5" width="13" height="14" rx="1" fill="#107c41"/><path d="M5 9L10 15 M10 9L5 15" stroke="#fff" stroke-width="1.8"/></svg><span>Excel-Export</span></button><button id="log"><svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1" fill="var(--panel)"/><path d="M9 10h6 M9 14h6 M9 18h6"/></svg><span>Protokoll</span></button><button id="end" class="danger">Prüfung beenden</button></div></section></main><div id="toast" class="toast" hidden></div><dialog id="modal"><h2 id="modalTitle"></h2><div id="modalBody" style="margin-top:8px"></div><div class="dialogbuttons"><button id="cancelModal">Abbrechen</button><button id="okModal" class="primary">OK</button></div></dialog>
 <script>
 'use strict';
@@ -123,7 +132,7 @@ catch { } }
 const total = r => r.notes.A != null && r.notes.B != null ? (r.notes.A + r.notes.B) / 2 : null;
 const fmt = n => n == null ? '–' : String(n).replace('.', ',');
 const gradeColor = n => n == null ? 'empty' : n >= 5 ? 'bad' : n === 4.5 ? 'mid' : 'good';
-const numberLabel = n => String(n).padStart(2, '0');
+const numberLabel = n => String(n);
 function toast(t) { $('toast').textContent = t; $('toast').hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').hidden = true, 2500); }
 function persistExams(next) { try {
     localStorage.setItem(ARCHIVE, JSON.stringify(next));
@@ -177,8 +186,9 @@ function examMenu(p) {
     });
 }
 $('examActions').onclick = () => { if (session && !editingDetails) examMenu(session); };
-$('tabDetails').onclick = () => { if (screen === 'list' && session) openDetails(session); };
-$('tabList').onclick = () => { if (screen === 'setup' && detailsExam && !editingDetails) { session = detailsExam; show('list'); } };
+$('tabDetails').onclick = () => { if (screen !== 'setup' && session && !resultDraft) openDetails(session); };
+$('tabEval').onclick = () => { if (session && !editingDetails && screen !== 'eval') show('eval'); };
+$('tabList').onclick = () => { if (session && !editingDetails && !resultDraft && screen !== 'list') show('list'); };
 $('examrows').onclick = e => { let b = e.target.closest('[data-exam]'); if (b) {
     let p = exams.find(x => String(x.id) === b.dataset.exam);
     if (p)
@@ -186,12 +196,12 @@ $('examrows').onclick = e => { let b = e.target.closest('[data-exam]'); if (b) {
 } };
 $('newExam').onclick = () => { if (storageFailed && !persistExams(exams))
     return; detailsExam = null; editingDetails = false; session = null; config = { level: '', discipline: '', split: false, special: false, gradeScale: 4 }; $('date').value = dateNow(); $('ort').value = ''; $('a').value = ''; $('b').value = ''; $('first').value = ''; $('last').value = ''; $('description').value = ''; show('setup'); };
-$('home').onclick = () => { if (screen === 'setup' && editingDetails) {
+$('home').onclick = () => { if (resultDraft) return; if (screen === 'setup' && editingDetails) {
     cancelDetails();
     return;
 } if (session && !save())
     return; stopMic(); detailsExam = null; editingDetails = false; show('management'); };
-function setTheme(light) { document.documentElement.classList.toggle('light', light); $('theme').innerHTML = light ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/></svg>' : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>'; prefs.light = light; try {
+function setTheme(light) { document.documentElement.classList.toggle('light', light); document.querySelector('meta[name=theme-color]').content = light ? '#ffffff' : '#102b3f'; $('theme').innerHTML = light ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/></svg>' : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>'; prefs.light = light; try {
     localStorage.setItem(PREF, JSON.stringify(prefs));
 }
 catch { } }
@@ -214,10 +224,30 @@ $('description').setAttribute('enterkeyhint','enter');
 function configReady(c) { return ['1', '2'].includes(c.level) && ['technik', 'frei'].includes(c.discipline) && !(c.level === '1' && c.discipline === 'frei'); }
 function formReady() { return !!($('date').value && $('date').validity.valid && $('ort').value.trim() && $('a').value.trim() && $('b').value.trim() && configReady(config)); }
 function range() { let a = Number($('first').value), b = Number($('last').value); return Number.isInteger(a) && Number.isInteger(b) && a >= 1 && b >= 1 && a <= 9999 && b <= 9999 && Math.abs(a - b) < 1000 ? { a, b } : null; }
-function show(s) { if ((resultDraft && s !== 'eval') || (editingDetails && s === 'list'))
-    return; screen = s; for (const [id, n] of [['management', 'management'], ['setup', 'setup'], ['eval', 'eval'], ['listview', 'list']])
-    $(id).hidden = n !== s; $('title').textContent = s === 'management' ? 'Prüfungen' : 'Notenblatt'; $('title').hidden = ['setup','list'].includes(s); document.querySelector('.head').classList.toggle('exam-head',['setup','list'].includes(s)); $('version').hidden = s !== 'management'; $('examTabs').hidden = !['setup','list'].includes(s); $('tabDetails').setAttribute('aria-selected', String(s === 'setup')); $('tabList').setAttribute('aria-selected', String(s === 'list')); $('tabList').disabled = s === 'setup' && (!detailsExam || editingDetails); $('examActions').hidden = !(s === 'list' && session); $('home').hidden = !['setup', 'list'].includes(s); $('editDetails').hidden = !(s === 'setup' && detailsExam && !editingDetails); document.querySelector('.head').classList.toggle('live', s === 'eval'); $('status').hidden = true; resetContext(); $('editResult').hidden = true; if (s === 'management' || s === 'setup')
-    stopMic(); render(); }
+function syncTabs() {
+    const locked = !!resultDraft || editingDetails;
+    for (const [id, view] of [['tabDetails','setup'],['tabEval','eval'],['tabList','list']]) {
+        const t = $(id); t.setAttribute('aria-selected', String(screen === view));
+        t.disabled = (locked && screen !== view) || (!session && view !== 'setup');
+    }
+    $('home').disabled = !!resultDraft || editingDetails;
+}
+function show(s) {
+    if ((resultDraft && s !== 'eval') || (editingDetails && s !== 'setup')) return;
+    if (['eval','list'].includes(s) && !session) return;
+    screen = s;
+    for (const [id,n] of [['management','management'],['setup','setup'],['eval','eval'],['listview','list']]) $(id).hidden = n !== s;
+    $('title').textContent = 'Prüfungen'; $('title').hidden = s !== 'management';
+    document.querySelector('.head').classList.toggle('exam-head',s !== 'management');
+    $('version').hidden = s !== 'management'; $('examTabs').hidden = s === 'management';
+    $('examActions').hidden = !(s === 'list' && session);
+    $('home').hidden = s === 'management';
+    $('editDetails').hidden = !(s === 'setup' && detailsExam && !editingDetails);
+    document.querySelector('.head').classList.toggle('live',s === 'eval');
+    $('status').hidden = true; resetContext(); $('editResult').hidden = true;
+    if (s === 'management' || s === 'setup') stopMic();
+    syncTabs(); render();
+}
 function renderSheet(c, r, n, preview = false) {
     let count = sections(c), cols = Array.from({ length: count }, (_, i) => i + 1);
     let out = `<div class="tablehead" style="--sections:${count}"><div class="participant ${String(n).length >= 4 ? 'xlong' : String(n).length === 3 ? 'long' : ''}"><button class="numberbutton" data-action="attendance" aria-label="Teilnehmerstatus ändern"><strong>${esc(numberLabel(n))}</strong></button>${preview ? '' : `<button class="u ${r.uncertain ? '' : 'off'}" data-action="u" aria-label="Unsicher-Markierung">U</button>`}</div>${cols.map(s => `<button data-section="${s}" class="${s === (preview ? 1 : activeSection) ? 'selected' : ''}">Abschnitt ${s}</button>`).join('')}</div><div class="table" style="--sections:${count}">`;
@@ -232,7 +262,7 @@ function renderSheet(c, r, n, preview = false) {
             out += '</div>';
         }
     }
-    out += `</div><button class="general" data-action="general"><b>Kommentar</b><span>${esc(r.general || '–')}</span></button><div class="gradebar">${[['Note A', r.notes.A, 'A'], ['Note B', r.notes.B, 'B'], ['Gesamt', total(r), '']].map(([l, v, k]) => `<button class="grade ${gradeColor(v)}" ${k ? `data-note="${k}"` : 'disabled'}><small>${l}</small><strong>${fmt(v)}</strong></button>`).join('')}</div>`;
+    out += `</div><button class="general ${!preview && dictationTarget?.id === 'general' ? 'dictation' : ''}" data-action="general" aria-pressed="${!preview && dictationTarget?.id === 'general'}"><b>Kommentar</b><span class="generaltext">${esc(r.general || '–')}</span>${!preview && dictationTarget?.id === 'general' ? '<svg class="target-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></svg>' : ''}</button><div class="gradebar">${[['Note A', r.notes.A, 'A'], ['Note B', r.notes.B, 'B'], ['Gesamt', total(r), '']].map(([l, v, k]) => `<button class="grade ${gradeColor(v)}" ${k ? `data-note="${k}"` : 'disabled'}><small>${l}</small><strong>${fmt(v)}</strong></button>`).join('')}</div>`;
     return out;
 }
 function renderPreview(c, n) { const count = sections(c), cols = Array.from({ length: count }, (_, i) => i + 1), style = `--sections:${count}`; return `<div class="schematic" style="${style}"><div class="schematicrow schematichead"><span></span>${cols.map(s => `<span class="schematicsection">Abschnitt ${s}</span>`).join('')}</div>${groups(c).map(([group, ks]) => `<div class="schematicrow"><div class="schematiclabel"><strong>${group}</strong><span>${ks.map(k => labels[k]).join(' · ')}</span></div>${cols.map(s => `<div class="schematicmarks" aria-label="Abschnitt ${s}: ${ks.length} Kriterien">${ks.map(() => '<span class="schematicmark" aria-hidden="true"></span>').join('')}</div>`).join('')}</div>`).join('')}<div class="schematicgrades">Note A · Note B · Gesamtnote</div></div>`; }
@@ -277,7 +307,7 @@ function render() {
     const r = rec(), editing = !!resultDraft, locked = !canEdit(r);
     $('sheet').classList.toggle('scale4', scaleOf(session) === 4);
     $('sheet').innerHTML = renderSheet(session.config, r.absent ? empty() : r, session.current);
-    $('confirm').textContent = r.absent ? 'DNS' : r.confirmed ? '✓ Bestätigt' : 'Bestätigen';
+    $('confirm').innerHTML = r.absent ? 'DNS' : `<svg class="confirm-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${r.confirmed ? '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>' : '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>'}</svg><span>${r.confirmed ? 'Bestätigt' : 'Bestätigen'}</span>`;
     $('confirm').disabled = r.absent || r.confirmed || session.ended;
     $('sheet').classList.toggle('archive', locked);
     if (locked || r.absent)
@@ -286,7 +316,7 @@ function render() {
     $('editBanner').hidden = !editing;
     $('editActions').hidden = !editing;
     $('evalNav').hidden = editing;
-    $('list').disabled = editing;
+    syncTabs();
     $('mic').disabled = !!session.ended;
     $('warning').hidden = !r.absent;
     $('warning').textContent = r.absent ? 'DNS' : '';
@@ -459,6 +489,11 @@ $('okModal').onclick = () => { let f = modalAction?.fn; modalAction = null; if (
 // A short tap selects the comment target; a deliberate long tap opens the editor.
 function selectDictation(id) {
     if (screen !== 'eval' || !session || $('modal').open || !change(rec())) return false;
+    if (id === 'general') {
+        pending = null; criterionContext = null;
+        dictationTarget = { id, participant: session.current };
+        return true;
+    }
     const [sec, k] = id.split(':'), s = Number(sec);
     if (!keys(session.config).includes(k) || s < 1 || s > sections(session.config)) return false;
     activeSection = s;
@@ -477,9 +512,9 @@ function activateComment(id) { if (selectDictation(id)) render(); }
 const COMMENT_HOLD_MS = 550, COMMENT_MOVE_PX = 10;
 let commentPress = null;
 $('sheet').addEventListener('pointerdown', e => {
-    const t = e.target.closest('button.comment');
+    const t = e.target.closest('button.comment,button.general');
     if (!t || t.disabled || !e.isPrimary || e.button !== 0 || !session) return;
-    commentPress = { pointer: e.pointerId, button: t, id: t.dataset.cell, x: e.clientX, y: e.clientY,
+    commentPress = { pointer: e.pointerId, button: t, id: t.dataset.cell || 'general', x: e.clientX, y: e.clientY,
         time: performance.now(), exam: session.id, participant: session.current, draft: resultDraft, moved: false };
     try { t.setPointerCapture(e.pointerId); } catch {}
 });
@@ -489,8 +524,8 @@ $('sheet').addEventListener('pointermove', e => {
 });
 $('sheet').addEventListener('pointercancel', e => { if (commentPress?.pointer === e.pointerId) commentPress = null; });
 $('sheet').addEventListener('lostpointercapture', e => { if (commentPress?.pointer === e.pointerId) commentPress = null; });
-$('sheet').addEventListener('keydown', e => { const t = e.target.closest('button.comment'); if (t && !t.disabled && e.key === 'Enter' && e.shiftKey) { e.preventDefault(); editCell(t.dataset.cell); render(); } });
-$('sheet').addEventListener('contextmenu', e => { if (e.target.closest('button.comment')) e.preventDefault(); });
+$('sheet').addEventListener('keydown', e => { const t = e.target.closest('button.comment,button.general'); if (t && !t.disabled && e.key === 'Enter' && e.shiftKey) { e.preventDefault(); (t.dataset.action === 'general' ? editGeneral() : editCell(t.dataset.cell)); render(); } });
+$('sheet').addEventListener('contextmenu', e => { if (e.target.closest('button.comment,button.general')) e.preventDefault(); });
 $('sheet').addEventListener('pointerup', e => {
     const p = commentPress;
     if (!p || p.pointer !== e.pointerId) return;
@@ -498,7 +533,7 @@ $('sheet').addEventListener('pointerup', e => {
     if (p.moved || Math.hypot(e.clientX - p.x, e.clientY - p.y) > COMMENT_MOVE_PX || !p.button.isConnected || p.button.disabled ||
         screen !== 'eval' || session?.id !== p.exam || session.current !== p.participant || resultDraft !== p.draft || $('modal').open) return;
     if (performance.now() - p.time >= COMMENT_HOLD_MS) {
-        editCell(p.id);
+        if (p.id === 'general') editGeneral(); else editCell(p.id);
         render();
     } else activateComment(p.id);
 });
@@ -527,8 +562,8 @@ else if (t.dataset.cell) {
 }
 else if (t.dataset.note)
     cycleNote(t.dataset.note);
-else if (t.dataset.action === 'general')
-    editGeneral();
+else if (t.dataset.action === 'general' && e.detail === 0)
+    activateComment('general');
 else if (t.dataset.action === 'attendance')
     attendance();
 else if (t.dataset.action === 'u')
@@ -536,7 +571,7 @@ else if (t.dataset.action === 'u')
 $('prev').onclick = () => move(-1);
 $('next').onclick = () => move(1);
 $('confirm').onclick = commit;
-$('list').onclick = () => show('list');
+
 function renderList() { $('end').disabled = !!session.ended; $('end').textContent = session.ended ? 'Abgeschlossen' : 'Prüfung beenden'; let seq = sequence(), rows = seq.map(n => [n, session.records[n] || empty()]); $('listcount').textContent = `${countConfirmed(session)} / ${seq.length} bestätigt · ${rows.filter(x => !x[1].absent && x[1].uncertain).length} unsicher${absentCount(session) ? ` · ${absentCount(session)} DNS` : ''}`; $('filters').querySelectorAll('button').forEach(b => b.classList.toggle('selected', b.dataset.filter === filter)); $('listrows').innerHTML = rows.filter(([n, r]) => filter === 'all' || filter === 'done' && r.confirmed && !r.absent || filter === 'open' && !r.confirmed && !r.absent || filter === 'u' && !r.absent && r.uncertain).map(([n, r]) => `<tr data-n="${n}" class="${n === session.current ? 'current' : ''}"><td><b>${numberLabel(n)}</b></td><td><button class="u ${!r.absent && r.uncertain ? '' : 'off'}" data-u="${n}" aria-label="U Teilnehmer ${n}" ${r.absent || session.ended || r.confirmed ? 'disabled' : ''}>${!r.absent && r.uncertain ? 'U' : '·'}</button></td>${(r.absent ? [null, null, null] : [r.notes.A, r.notes.B, total(r)]).map(v => `<td><span class="notecell ${gradeColor(v)}">${fmt(v)}</span></td>`).join('')}<td><span class="state ${r.absent ? 'absent' : r.confirmed ? 'ok' : dirty(r) ? 'open' : 'blank'}" aria-label="${r.absent ? 'DNS' : r.confirmed ? 'Bestätigt' : dirty(r) ? 'Nicht bestätigt' : 'Nicht bewertet'}">${r.absent ? 'DNS' : r.confirmed ? '✓' : dirty(r) ? '✕' : '–'}</span></td></tr>`).join(''); }
 $('filters').onclick = e => { let f = e.target.dataset.filter; if (f) {
     filter = f;
@@ -612,14 +647,14 @@ function makeWorkbook(p) {
     const fills = '<fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>' + fillColors.map(c => `<fill><patternFill patternType="solid"><fgColor rgb="FF${c}"/><bgColor indexed="64"/></patternFill></fill>`).join('');
     const font = (c, b = false) => `<font>${b ? '<b/>' : ''}<sz val="11"/><color rgb="FF${c}"/><name val="Calibri"/><family val="2"/></font>`;
     const xf = (f = 0, fill = 0, wrap = false) => `<xf numFmtId="0" fontId="${f}" fillId="${fill}" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center"${wrap ? ' wrapText="1"' : ' horizontal="center"'}/></xf>`;
-    const styles = decl + `<styleSheet xmlns="${ns}"><fonts count="3">${font('172B3B')}${font('FFFFFF', true)}${font('111111', true)}</fonts><fills count="${fillColors.length + 2}">${fills}</fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="13">${xf(0, 0, true)}${xf(1, 2, true)}${xf(1, 3)}${xf(2, 4)}${xf(2, 5)}${xf(2, 6)}${xf(2, 7)}${xf(1, 8)}${xf(2, 9)}${xf(2, 10)}${xf(2, 11, true)}${xf(2, 0)}${xf(0, 0)}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+    const styles = decl + `<styleSheet xmlns="${ns}"><fonts count="3">${font('172B3B')}${font('FFFFFF', true)}${font('111111', true)}</fonts><fills count="${fillColors.length + 2}">${fills}</fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="14">${xf(0, 0, true)}${xf(1, 2, true)}${xf(1, 3)}${xf(2, 4)}${xf(2, 5)}${xf(2, 6)}${xf(2, 7)}${xf(1, 8)}${xf(2, 9)}${xf(2, 10)}${xf(2, 11, true)}${xf(2, 0)}${xf(0, 0)}<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
     const cell = (v, c, r, st = 0) => { let ref = xlCol(c) + r; return v == null || v === '' ? `<c r="${ref}" s="${st}"/>` : typeof v === 'number' ? `<c r="${ref}" s="${st}"><v>${v}</v></c>` : `<c r="${ref}" s="${st}" t="inlineStr"><is><t xml:space="preserve">${xmlEsc(String(v).slice(0, 32767))}</t></is></c>`; };
     const headerRow = 14;
     let body = `<row r="1" ht="25" customHeight="1">${cell('Prüfungsdaten', 0, 1, 1)}</row>`;
     meta.forEach(([k, v], i) => { let r = i + 2; body += `<row r="${r}"${i === 10 ? ' ht="45" customHeight="1"' : ''}>${cell(k, 0, r, 10)}${cell(v, 1, r, 0)}</row>`; });
     body += `<row r="${headerRow}" ht="36" customHeight="1">${EXPORT_HEADERS.map((h, i) => cell(h, i, headerRow, 1)).join('')}</row>`;
     const gradeStyles = scaleOf(p) === 4 ? { E1: 2, E2: 4, E3: 5, E4: 7, 'N/R': 8 } : { E1: 2, E2: 3, E3: 4, E4: 5, E5: 6, E6: 7, 'N/R': 8 };
-    rows.forEach((a, i) => { let r = headerRow + 1 + i; body += `<row r="${r}">${a.map((v, j) => cell(v, j, r, j >= 1 && j <= 3 && v != null ? (v >= 5 ? 7 : v === 4.5 ? 5 : 2) : j === 4 ? (v === 'Ja' ? 2 : 7) : j === 5 ? (v === 'Ja' ? 9 : 12) : j >= 6 && j < 34 && j % 2 === 0 ? (gradeStyles[v] || 12) : j === 0 ? 11 : 0)).join('')}</row>`; });
+    rows.forEach((a, i) => { let r = headerRow + 1 + i; body += `<row r="${r}">${a.map((v, j) => cell(v, j, r, j >= 1 && j <= 3 && v != null ? (v >= 5 ? 7 : v === 4.5 ? 5 : 2) : j === 4 ? (v === 'Ja' ? 2 : 7) : j === 5 ? (v === 'Ja' ? 9 : 12) : j >= 6 && j < 34 && j % 2 === 0 ? (gradeStyles[v] || 12) : j === 0 ? 13 : 0)).join('')}</row>`; });
     let cols = EXPORT_HEADERS.map((_, i) => `<col min="${i + 1}" max="${i + 1}" width="${i === 0 ? 22 : i <= 5 ? 13 : i === 34 ? 48 : i === 35 ? 22 : i % 2 === 0 ? 16 : 32}" customWidth="1"/>`).join('');
     let sheet = decl + `<worksheet xmlns="${ns}"><dimension ref="A1:AJ${headerRow + rows.length}"/><sheetViews><sheetView workbookViewId="0"><pane xSplit="6" ySplit="${headerRow}" topLeftCell="G${headerRow + 1}" activePane="bottomRight" state="frozen"/><selection pane="topRight" activeCell="G1" sqref="G1"/><selection pane="bottomLeft" activeCell="A${headerRow + 1}" sqref="A${headerRow + 1}"/><selection pane="bottomRight" activeCell="G${headerRow + 1}" sqref="G${headerRow + 1}"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols>${cols}</cols><sheetData>${body}</sheetData><autoFilter ref="A${headerRow}:AJ${headerRow + rows.length}"/><mergeCells count="${meta.length + 1}"><mergeCell ref="A1:F1"/>${meta.map((_, i) => `<mergeCell ref="B${i + 2}:F${i + 2}"/>`).join('')}</mergeCells></worksheet>`;
     return zipStore({ '[Content_Types].xml': decl + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>', '_rels/.rels': decl + `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${rel}/officeDocument" Target="xl/workbook.xml"/></Relationships>`, 'xl/workbook.xml': decl + `<workbook xmlns="${ns}" xmlns:r="${rel}"><bookViews><workbookView/></bookViews><sheets><sheet name="Prüfung" sheetId="1" r:id="rId1"/></sheets></workbook>`, 'xl/_rels/workbook.xml.rels': decl + `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${rel}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${rel}/styles" Target="styles.xml"/></Relationships>`, 'xl/styles.xml': styles, 'xl/worksheets/sheet1.xml': sheet });
@@ -938,14 +973,14 @@ function processPhrase(raw) {
         return;
     const target = dictationTarget, normalized = normalize(raw), plain = normalized.replace(/[.!?;]+$/, '').trim();
     const explicit = new RegExp(`^(?:${starts}|${valueSource}|(?:allgemeiner\\s+)?kommentar)(?:[\\s,:.!?]|$)`, 'iu');
-    if (target && screen === 'eval' && canEdit(rec()) && target.participant === session.current && !$('modal').open && /^(?:nicht relevant|entfällt)$/i.test(plain)) {
+    if (target && screen === 'eval' && canEdit(rec()) && target.participant === session.current && !$('modal').open && target.id !== 'general' && /^(?:nicht relevant|entfällt)$/i.test(plain)) {
         setCell(target.section, target.key, 'N/R', '');
         appendLog({ time: new Date().toISOString(), session: session.id, participant: session.current, raw, result: 'Stift-Diktat: N/R' });
         return ['N/R'];
     }
     if (target && screen === 'eval' && canEdit(rec()) && target.participant === session.current && !$('modal').open && !explicit.test(plain)) {
-        setCell(target.section, target.key, null, raw.trim());
-        appendLog({ time: new Date().toISOString(), session: session.id, participant: session.current, raw, parts: [raw], result: 'Stift-Diktat: ' + labels[target.key] });
+        if (target.id === 'general') setGeneral(raw.trim()); else setCell(target.section, target.key, null, raw.trim());
+        appendLog({ time: new Date().toISOString(), session: session.id, participant: session.current, raw, parts: [raw], result: 'Stift-Diktat: ' + (target.id === 'general' ? 'Kommentar' : labels[target.key]) });
         $('heard').textContent = 'Erkannt: ' + raw;
         return ['Kommentar'];
     }
@@ -978,55 +1013,50 @@ function processPhrase(raw) {
 }
 // Swappable speech adapter: engine emits only transcript and status, independent of assessment logic.
 class BrowserSpeechEngine {
-    constructor(onText, onStatus, onInterim) { this.onText = onText; this.onStatus = onStatus; this.onInterim = onInterim; this.active = false; this.sr = null; this.timer = null; }
-    start() { const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) {
-        this.onStatus('Sprache nicht verfügbar');
-        return false;
-    } if (this.active)
-        return true; this.active = true; let sr = this.sr = new SR(); sr.lang = 'de-DE'; sr.continuous = true; sr.interimResults = true; sr.onstart = () => { if (this.active && this.sr === sr)
-        this.onStatus('● Aktiv'); }; sr.onresult = e => { for (let i = e.resultIndex; i < e.results.length; i++) {
-        let t = e.results[i][0].transcript;
-        if (!this.active || this.sr !== sr)
-            return;
-        if (e.results[i].isFinal)
-            this.onText(t);
-        else
-            this.onInterim(t);
-    } }; sr.onerror = e => { if (this.sr !== sr)
-        return; if (['not-allowed', 'service-not-allowed', 'audio-capture', 'network'].includes(e.error)) {
-        this.active = false;
-        this.onStatus('Mikrofon: ' + e.error);
+    constructor(onText,onStatus,onInterim,onEvent) {
+        Object.assign(this,{onText,onStatus,onInterim,onEvent,active:false,sr:null,retry:null,watch:null,attempts:0,state:'off'});
     }
-    else if (e.error !== 'no-speech')
-        this.onStatus('Mikrofon: ' + e.error); }; sr.onend = () => { if (this.sr !== sr)
-        return; this.onStatus('Mikrofon aus'); if (this.active)
-        this.timer = setTimeout(() => { if (this.active)
-            try {
-                sr.start();
-            }
-            catch {
-                this.active = false;
-                this.onStatus('Mikrofon aus');
-            } }, 250);
-    else
-        this.onStatus('Mikrofon aus'); }; try {
-        sr.start();
-        return true;
+    stateTo(state,detail) { this.state=state; this.onStatus(state,detail); }
+    event(name,detail='') { this.onEvent(name,detail); }
+    clearWatch() { clearTimeout(this.watch); this.watch=null; }
+    arm(ms,reason) { this.clearWatch(); this.watch=setTimeout(()=>this.fail(reason),ms); }
+    detach() { this.clearWatch(); const sr=this.sr; this.sr=null; if(sr) { try{sr.abort();}catch{} } }
+    start() {
+        if(this.active) return true;
+        this.active=true; this.attempts=0; this.launch(); return this.active;
     }
-    catch {
-        this.active = false;
-        this.onStatus('Mikrofon aus');
-        return false;
-    } }
-    stop() { this.active = false; clearTimeout(this.timer); if (this.sr) {
-        this.sr.onend = null;
-        try {
-            this.sr.abort();
-        }
-        catch { }
-    } this.onStatus('Mikrofon aus'); }
+    launch() {
+        if(!this.active) return;
+        this.detach();
+        const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+        if(!SR) { this.fail('Spracherkennung nicht verfügbar',true); return; }
+        this.stateTo('starting','Spracherkennung startet'); this.event('start-request');
+        let sr;
+        try { sr=this.sr=new SR(); sr.lang='de-DE'; sr.continuous=true; sr.interimResults=true; }
+        catch(e) { this.fail('Initialisierung: '+e.message); return; }
+        const current=()=>this.active && this.sr===sr;
+        let startedAt=0, awaiting=false, normalSilence=false, received=false;
+        sr.onstart=()=>{if(!current())return; startedAt=Date.now(); this.clearWatch(); this.event('start'); this.stateTo('ready','Spracherkennung hört zu');};
+        sr.onaudiostart=()=>{if(current())this.event('audiostart');};
+        sr.onaudioend=()=>{if(current())this.event('audioend');};
+        sr.onsoundstart=()=>{if(current())this.event('soundstart');};
+        sr.onspeechstart=()=>{if(!current())return; awaiting=true; received=false; this.event('speechstart'); this.stateTo('speech','Sprache wird erfasst'); this.arm(25000,'Keine Rückmeldung nach Sprachbeginn');};
+        sr.onspeechend=()=>{if(!current())return; this.event('speechend'); if(awaiting&&!received)this.arm(10000,'Keine Texterkennung nach Spracheingabe'); else this.stateTo('ready','Spracherkennung hört zu');};
+        sr.onresult=e=>{if(!current())return; this.attempts=0; for(let i=e.resultIndex;i<e.results.length;i++) {
+            if(!current())return; const t=e.results[i][0].transcript;
+            if(e.results[i].isFinal){received=true; awaiting=false; this.clearWatch(); this.event('result'); this.stateTo('ready','Spracherkennung hört zu'); this.onText(t);}
+            else {this.stateTo('speech','Sprache wird erfasst'); this.onInterim(t); this.arm(15000,'Keine abschließende Texterkennung');}
+        }};
+        sr.onerror=e=>{if(!current())return; this.event('error',e.error); if(e.error==='no-speech'){normalSilence=true;awaiting=false;this.clearWatch();return;} this.fail(e.error,['not-allowed','service-not-allowed','language-not-supported','audio-capture'].includes(e.error));};
+        sr.onend=()=>{if(!current())return; this.event('end'); if(awaiting&&!received){this.fail('Spracherkennung beendet ohne Ergebnis');return;} if(!normalSilence&&!received&&(!startedAt||Date.now()-startedAt<1000)){this.fail('Spracherkennung unerwartet beendet');return;} if(normalSilence||received||Date.now()-startedAt>5000)this.attempts=0; this.schedule(300,'Spracherkennung wird neu gestartet');};
+        this.arm(8000,'Keine Bereitschaftsmeldung');
+        try{sr.start();}catch(e){this.fail('Start: '+e.message);}
+    }
+    schedule(delay,detail){this.detach(); clearTimeout(this.retry); this.stateTo('starting',detail); this.event('restart',detail); this.retry=setTimeout(()=>this.launch(),delay);}
+    fail(reason,permanent=false){if(!this.active)return;this.event('failure',reason);this.detach();clearTimeout(this.retry);if(permanent||++this.attempts>3){this.active=false;this.stateTo('error',reason+' – antippen zum Neustart');return;}this.schedule(500*this.attempts,reason+' – Neustart');}
+    stop(){const was=this.active||this.state!=='off';this.active=false;clearTimeout(this.retry);this.detach();if(was)this.event('stop');this.stateTo('off','Mikrofon ausgeschaltet');}
 }
-function updateMicWarning() { const b = $('mic'); let flag = b.querySelector('.speech-alert'); const count = session && screen === 'eval' ? (rec().issues || []).length : 0; if (flag)
+function updateMicWarning() { const b = $('mic'); let flag = b.querySelector('.speech-alert'); const count = session && screen === 'eval' ? (rec().issues || []).length : 0; b.classList.toggle('has-warning',!!count); if (flag)
     flag.remove(); if (count) {
     flag = document.createElement('span');
     flag.className = 'speech-alert';
@@ -1036,12 +1066,16 @@ function updateMicWarning() { const b = $('mic'); let flag = b.querySelector('.s
     flag.onclick = e => { e.stopPropagation(); ask('Sprachhinweise', rec().issues.map(x => typeof x === 'string' ? x : x.raw).join('\n'), () => { }, 'Schließen'); };
     b.append(flag);
 } }
-function renderMic(on, status = 'Mikrofon aus') { let b = $('mic'); b.classList.toggle('listening', on); b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? 'Mikrofon aktiv – ausschalten' : 'Mikrofon inaktiv – einschalten'); b.title = status; b.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/>${on ? '' : '<path d="M2 2l20 20"/>'}</svg>`; updateMicWarning(); }
-renderMic(false);
-const engine = new BrowserSpeechEngine(processPhrase, t => { $('status').textContent = t; renderMic(t === '● Aktiv', t); }, t => $('heard').textContent = 'Live: ' + t);
-function startMic() { engine.start(); }
-function stopMic() { engine.stop(); }
-$('mic').onclick = () => engine.active ? stopMic() : startMic();
+function renderMic(state, status = 'Mikrofon ausgeschaltet') {
+    const b=$('mic'); b.dataset.state=state; b.setAttribute('aria-pressed',String(['starting','ready','speech'].includes(state))); b.setAttribute('aria-label',status); b.title=status;
+    const glyph=state==='speech' ? '<path d="M2 10v4m4-8v12m6-16v20m6-16v12m4-8v4"/>' : `<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/>${state==='off'?'<path d="M2 2l20 20"/>':''}`;
+    b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${glyph}</svg>`; updateMicWarning();
+}
+renderMic('off');
+const engine=new BrowserSpeechEngine(processPhrase,(state,t)=>{$('status').textContent=t;renderMic(state,t);if(['error','off','starting'].includes(state))$('heard').textContent=t;else if(state==='ready'&&!$('heard').textContent.startsWith('Erkannt:'))$('heard').textContent='Sprachsteuerung bereit';},t=>$('heard').textContent='Live: '+t,(event,detail)=>{if(session)appendLog({time:new Date().toISOString(),session:session.id,participant:session.current,type:'technical',event,raw:'Technik: '+event,result:detail||event});});
+function startMic(){if(session&&!session.ended)engine.start();}
+function stopMic(){engine.stop();}
+$('mic').onclick=()=>engine.active?stopMic():startMic();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http'))
     navigator.serviceWorker.register('./sw.js').catch(() => { });
 show('management');
