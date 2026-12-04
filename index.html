@@ -110,14 +110,29 @@ html.ios-pwa .app{padding-top:calc(max(6px,env(safe-area-inset-top,0px)) + 24px)
 
 
 .head.brand-head{gap:9px;min-height:54px}.brand-head #brandLogo{width:120px;height:auto;background:white;border-radius:4px;padding:4px;flex:none}.brand-head #title{font-size:clamp(13px,3.8vw,19px);line-height:1.15;flex:1;min-width:0;padding-bottom:15px}.brand-head #version{position:absolute;left:129px;bottom:5px;transform:none;font-size:10px}.managementheading{display:flex;align-items:center;justify-content:space-between;flex:none;padding:4px 0}.managementheading h2{font-size:17px}.examcard{display:flex;align-items:center;gap:12px}.examcard .examopen{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,43%);column-gap:8px;align-items:start}.examcard .cardmenu{position:static;flex:none;min-width:34px;min-height:38px;align-self:center}.examcard .meta{padding:0;display:block;font-weight:700;color:var(--fg)}.examcard .examtype{font-size:12px}.examcard .task{font-size:12px;margin:2px 0 0}.examcard .examstatus{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:2px;font-size:11px;line-height:1.2}.examcard .examstatus small{font-size:10px;color:var(--muted)}.welcome{justify-content:center;align-items:center;overflow:auto}.welcomeinner{width:min(100%,360px);display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px}.welcomeinner img{width:116px;height:116px;border-radius:23px}.welcomeinner h1{font-size:26px}.welcomeactions{width:100%;display:grid;gap:9px;margin-top:24px}.welcomeactions button{min-height:54px;background:var(--action-bg);color:var(--action-fg);font-size:17px}.welcomeactions #welcomeApp{background:#2563eb;color:#fff}.welcomeinner label{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:7px}.welcomeinner input{width:20px;height:20px;flex:none}.welcome-head #title{visibility:hidden}#confirm{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
-</style></head><body><main class="app"><header class="head"><button id="home" hidden aria-label="Zurück zur Prüfungsliste"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><img id="brandLogo" src="./dslv-header.png" alt="Deutscher Skilehrerverband" hidden><h1 id="title">Prüfungsdetails</h1><span class="version" id="version" hidden>V0.9.5</span><nav id="examTabs" class="exam-tabs" aria-label="Prüfungsansicht" role="tablist" hidden><button id="tabDetails" role="tab" aria-controls="setup" aria-selected="false" aria-label="Prüfung">Prüfung</button><button id="tabList" role="tab" aria-controls="listview" aria-selected="false">Notenliste</button><button id="tabEval" role="tab" aria-controls="eval" aria-selected="false">Notenblatt</button></nav><div class="rightbuttons"><span class="status" id="status" hidden>Bereit</span><button id="editDetails" hidden aria-label="Prüfungsdetails bearbeiten"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5 5 5M4 20l5-1 12-12-5-5L4 14z"/></svg></button><button id="editResult" hidden aria-label="Bestätigte Bewertung bearbeiten"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5 5 5M4 20l5-1 12-12-5-5L4 14z"/></svg></button><button id="examActions" hidden aria-label="Prüfungsaktionen">⋯</button><button id="theme" aria-label="Design wechseln">☀︎</button></div></header><div id="tutorialPanel" hidden><button id="tutorialToggle"></button><div id="tutorialText"></div></div><div id="saveerror" class="saveerror" role="alert" hidden>Speichern fehlgeschlagen. Daten sind nur im Arbeitsspeicher. Bitte Excel exportieren und Speichern erneut versuchen. <button id="retrySave">Erneut speichern</button></div>
-<div id="logsaveerror" class="saveerror" role="alert" hidden>Protokoll nicht vollständig dauerhaft gespeichert. Bitte Protokoll exportieren.</div><section id="welcome" class="screen welcome" hidden><div class="welcomeinner"><img src="./icon-512.png" alt="Notenblatt App-Icon"><h1>Notenblatt</h1><p class="muted">V0.9.5</p><div class="welcomeactions"><button id="welcomeApp">App starten</button><button id="welcomeTutorial">Tutorial starten</button></div><label><input id="alwaysApp" type="checkbox"> Zukünftig immer App starten</label></div></section><section id="management" class="screen management" hidden><div class="managementheading"><h2>Prüfungsliste</h2><span id="examCount" class="muted"></span></div><div id="examrows"></div><div class="managefoot"><button id="helpBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5c-3-3-7-3-10-2v16c4-1 7 0 10 2 3-2 6-3 10-2V3c-3-1-7-1-10 2v16"/></svg>Anleitung</button><button id="rulesBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 21 6v6c0 5-4 8-9 10-5-2-9-5-9-10V6zM8 12l3 3 5-6"/></svg>Regelwerk</button><button id="newExam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Prüfung erstellen</button></div></section><section id="setup" class="screen setup" role="tabpanel" aria-labelledby="tabDetails" hidden><div class="setupgrid"><div class="left"><input id="date" type="date" required aria-label="Prüfungsdatum"><input id="ort" required placeholder="Ort *" aria-label="Ort"><input id="a" required placeholder="Prüfer A *" aria-label="Prüfer A"><input id="b" required placeholder="Prüfer B *" aria-label="Prüfer B"><div class="range" aria-label="Startnummern"><input id="first" type="number" required min="1" max="9999" step="1" placeholder="von *" aria-label="Erste Startnummer">→<input id="last" type="number" required min="1" max="9999" step="1" placeholder="bis *" aria-label="Letzte Startnummer"></div></div><div class="right"><div class="seg" data-opt="level"><button data-val="1">Level 1</button><button data-val="2">Level 2</button></div><div class="seg" data-opt="discipline"><button data-val="technik">Technik</button><button data-val="frei" aria-label="Freie Abfahrt">FA</button></div><label class="checkopt" id="splitopt"><input type="checkbox" id="splitcheck">Abschnittwechsel</label><label class="checkopt"><input type="checkbox" id="specialcheck">Besondere Aufgabe</label></div></div><label id="ruleSetup" class="ruleSetup"><input type="checkbox" id="applyRules"> <span id="ruleSetupText">Regelwerk anwenden</span></label><textarea class="setupdesc" id="description" rows="3" placeholder="Aufgabenstellung beschreiben …" aria-label="Aufgabenstellung"></textarea><div id="detailhint" class="detailhint" hidden></div><div class="titleline"><span>Vorschau Notenblatt</span><span id="previewcount" class="muted"></span></div><div id="preview" class="preview"></div><div class="setupnote" id="rangeinfo"></div><div class="setup-actions"><button id="cancelDetails" hidden>Abbrechen</button><button id="start" class="primary setupstart">Prüfung starten</button></div></section>
+
+/* V0.9.6: compact official header, readable exam cards and larger list targets. */
+.head.brand-head{background:#fff;color:#102b3f;border-radius:7px;padding:8px 10px;gap:8px;min-height:64px;flex-shrink:0}
+.brand-head #brandLogo{padding:0;background:#fff;border-radius:0;width:112px}
+.brand-head #title{color:#102b3f;padding-bottom:14px}
+.brand-head #version{left:130px;bottom:7px;color:#526677}
+.brand-head #theme{color:#102b3f}
+.management .managementheading{margin-top:24px}
+.examcard .meta{font-size:13px}.examcard .examtype{font-size:14px}.examcard .task{font-size:13px}
+.listtable tbody td{height:38px;padding-top:4px;padding-bottom:4px}
+.setup .titleline>span:first-child{font-size:18px;font-weight:750}
+#tutorialPanel,#tutorialFoot{background:#dbeafe;color:#102b3f;border:1px solid #93c5fd;border-radius:7px;padding:6px;flex-shrink:0}
+#tutorialToggle{color:#1e40af;background:transparent;border:0;text-align:left}#tutorialText{color:#102b3f;max-height:85px;overflow:auto}
+#tutorialFoot button{color:#1e40af;background:#eff6ff;border:1px solid #1e40af}#tutorialFoot button:first-child{color:#1e40af;background:#dbeafe;border:0}#tutorialFoot #tutorialNext{color:#fff;background:#1e40af}
+#principles{overflow:auto;gap:8px;min-height:0}#principles h2{font-size:16px;margin:2px 0}#principles p{margin:0;line-height:1.35;font-size:13px}#principles .principlerow{display:flex;align-items:center;gap:10px}#principles .code{display:grid;place-items:center;flex:none;width:38px;height:32px;border-radius:4px;font-weight:750}#principles .principlerow small{display:block;color:var(--muted)}#principles .e1{background:#16803c;color:white}#principles .e2{background:#c2a500;color:#102b3f}#principles .e3{background:#e99b19;color:#102b3f}#principles .e4{background:#dc3838;color:white}#principles .default{background:var(--panel);color:var(--muted)}#principles .principlebuttons{display:flex;gap:6px;align-items:center}#principles .principlebuttons span{flex:1;text-align:center;padding:8px;border-radius:4px;color:#fff;font-weight:700}#principles .tablehead,#principles .criterion{--sections:2;min-height:24px}#principles .code:disabled,#principles .comment:disabled,#principles .tablehead button:disabled{opacity:1}#principles .tablehead button{font-size:11px;min-height:24px}#principles .principlemini{padding:3px 0}#sheet .code.interim-grade{outline:2px dashed #93c5fd;outline-offset:1px}
+</style></head><body><main class="app"><header class="head"><button id="home" hidden aria-label="Zurück zur Prüfungsliste"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><img id="brandLogo" src="./dslv-header.png" alt="Deutscher Skilehrerverband" hidden><h1 id="title">Prüfungsdetails</h1><span class="version" id="version" hidden>V0.9.6</span><nav id="examTabs" class="exam-tabs" aria-label="Prüfungsansicht" role="tablist" hidden><button id="tabDetails" role="tab" aria-controls="setup" aria-selected="false" aria-label="Prüfung">Prüfung</button><button id="tabList" role="tab" aria-controls="listview" aria-selected="false">Notenliste</button><button id="tabEval" role="tab" aria-controls="eval" aria-selected="false">Notenblatt</button></nav><div class="rightbuttons"><span class="status" id="status" hidden>Bereit</span><button id="editDetails" hidden aria-label="Prüfungsdetails bearbeiten"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5 5 5M4 20l5-1 12-12-5-5L4 14z"/></svg></button><button id="editResult" hidden aria-label="Bestätigte Bewertung bearbeiten"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5 5 5M4 20l5-1 12-12-5-5L4 14z"/></svg></button><button id="examActions" hidden aria-label="Prüfungsaktionen">⋯</button><button id="theme" aria-label="Design wechseln">☀︎</button></div></header><div id="tutorialPanel" hidden><button id="tutorialToggle"></button><div id="tutorialText"></div></div><div id="saveerror" class="saveerror" role="alert" hidden>Speichern fehlgeschlagen. Daten sind nur im Arbeitsspeicher. Bitte Excel exportieren und Speichern erneut versuchen. <button id="retrySave">Erneut speichern</button></div>
+<div id="logsaveerror" class="saveerror" role="alert" hidden>Protokoll nicht vollständig dauerhaft gespeichert. Bitte Protokoll exportieren.</div><section id="welcome" class="screen welcome" hidden><div class="welcomeinner"><img src="./icon-512.png" alt="Notenblatt App-Icon"><h1>Notenblatt</h1><p class="muted">V0.9.6</p><div class="welcomeactions"><button id="welcomeApp">App starten</button><button id="welcomeTutorial">Tutorial starten</button></div><label><input id="alwaysApp" type="checkbox"> Zukünftig immer App starten</label></div></section><section id="management" class="screen management" hidden><div class="managementheading"><h2>Prüfungsliste</h2><span id="examCount" class="muted"></span></div><div id="examrows"></div><div class="managefoot"><button id="helpBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5c-3-3-7-3-10-2v16c4-1 7 0 10 2 3-2 6-3 10-2V3c-3-1-7-1-10 2v16"/></svg>Anleitung</button><button id="rulesBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 21 6v6c0 5-4 8-9 10-5-2-9-5-9-10V6zM8 12l3 3 5-6"/></svg>Regelwerk</button><button id="newExam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Prüfung erstellen</button></div></section><section id="setup" class="screen setup" role="tabpanel" aria-labelledby="tabDetails" hidden><div class="setupgrid"><div class="left"><input id="date" type="date" required aria-label="Prüfungsdatum"><input id="ort" required placeholder="Ort *" aria-label="Ort"><input id="a" required placeholder="Prüfer A *" aria-label="Prüfer A"><input id="b" required placeholder="Prüfer B *" aria-label="Prüfer B"><div class="range" aria-label="Startnummern"><input id="first" type="number" required min="1" max="9999" step="1" placeholder="von *" aria-label="Erste Startnummer">→<input id="last" type="number" required min="1" max="9999" step="1" placeholder="bis *" aria-label="Letzte Startnummer"></div></div><div class="right"><div class="seg" data-opt="level"><button data-val="1">Level 1</button><button data-val="2">Level 2</button></div><div class="seg" data-opt="discipline"><button data-val="technik">Technik</button><button data-val="frei" aria-label="Freie Abfahrt">FA</button></div><label class="checkopt" id="splitopt"><input type="checkbox" id="splitcheck">Abschnittwechsel</label><label class="checkopt"><input type="checkbox" id="specialcheck">Besondere Aufgabe</label></div></div><textarea class="setupdesc" id="description" rows="3" placeholder="Aufgabenstellung beschreiben …" aria-label="Aufgabenstellung"></textarea><div id="detailhint" class="detailhint" hidden></div><div class="titleline"><span>Vorschau Notenblatt</span><span id="previewcount" class="muted"></span></div><div id="preview" class="preview"></div><div class="setupnote" id="rangeinfo"></div><div class="setup-actions"><button id="cancelDetails" hidden>Abbrechen</button><button id="start" class="primary setupstart">Prüfung starten</button></div></section>
 <section id="eval" class="screen" role="tabpanel" aria-labelledby="tabEval" hidden><div id="editBanner" hidden>Editiermodus · Änderungen erst nach Speichern wirksam</div><div id="sheet" class="screen"></div><div id="warning" class="warn" hidden></div><div id="heard" class="heard"></div><div class="evalfooter"><div id="editActions" hidden><button id="cancelResult">Abbrechen</button><button id="saveResult">Speichern</button></div><div class="nav" id="evalNav"><button id="prev">‹ Letzter</button><button id="confirm">Bestätigen</button><button id="next">Nächster ›</button></div><button id="mic" aria-label="Mikrofon einschalten" aria-pressed="false"></button></div></section>
-<section id="listview" class="screen" role="tabpanel" aria-labelledby="tabList" hidden><div id="listcount" class="muted"></div><div class="listtools" id="filters"><button data-filter="all">Alle</button><button data-filter="done">Bestätigt</button><button data-filter="open">Offene</button><button data-filter="rule">Abweichungen</button></div><div class="scroll"><table class="listtable"><thead><tr><th class="nrcol">Nr.</th><th>Note A</th><th>Note B</th><th class="confcol">Konform</th><th class="statecol">Bestätigt</th><th>Gesamt</th></tr></thead><tbody id="listrows"></tbody></table></div><div class="listfooter"><button id="log"><svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1" fill="var(--panel)"/><path d="M9 10h6 M9 14h6 M9 18h6"/></svg><span>Protokoll</span></button><button id="end">Prüfung beenden</button><button id="export"><svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="16" height="20" rx="2" fill="#21a366"/><path d="M13 5H20V19H13 M13 10H20 M13 14H20 M16.5 5V19" stroke="#fff" stroke-width=".8" fill="none"/><rect x="1" y="5" width="13" height="14" rx="1" fill="#107c41"/><path d="M5 9L10 15 M10 9L5 15" stroke="#fff" stroke-width="1.8"/></svg><span>Excel-Export</span></button></div></section><section id="logview" class="screen" hidden><div id="loghint" class="muted"></div><div id="logrows" class="scroll"></div><div class="logfooter"><button id="logjson"><span aria-hidden="true">⇩</span> JSON-Export</button><button id="logtxt"><span aria-hidden="true">⇩</span> TXT-Export</button></div></section><section id="helpview" class="screen" hidden><div id="helpcontent" class="scroll"></div></section><section id="ruleview" class="screen" hidden><div id="rulehead"></div><div id="rulebody" class="scroll"></div><div id="rulefoot" class="managefoot"></div></section><div id="tutorialFoot" class="managefoot" hidden><button id="tutorialExit">Verlassen</button><button id="tutorialBack">‹ Zurück</button><button id="tutorialNext">Weiter ›</button></div></main><div id="toast" class="toast" hidden></div><dialog id="modal"><h2 id="modalTitle"></h2><div id="modalBody" style="margin-top:8px"></div><div class="dialogbuttons"><button id="cancelModal">Abbrechen</button><button id="okModal" class="primary">OK</button></div></dialog>
+<section id="listview" class="screen" role="tabpanel" aria-labelledby="tabList" hidden><div id="listcount" class="muted"></div><div class="listtools" id="filters"><button data-filter="all">Alle</button><button data-filter="done">Bestätigt</button><button data-filter="open">Offene</button><button data-filter="rule">Abweichungen</button></div><div class="scroll"><table class="listtable"><thead><tr><th class="nrcol">Nr.</th><th>Note A</th><th>Note B</th><th class="confcol">Konform</th><th class="statecol">Bestätigt</th><th>Gesamt</th></tr></thead><tbody id="listrows"></tbody></table></div><div class="listfooter"><button id="log"><svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1" fill="var(--panel)"/><path d="M9 10h6 M9 14h6 M9 18h6"/></svg><span>Protokoll</span></button><button id="end">Prüfung beenden</button><button id="export"><svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="16" height="20" rx="2" fill="#21a366"/><path d="M13 5H20V19H13 M13 10H20 M13 14H20 M16.5 5V19" stroke="#fff" stroke-width=".8" fill="none"/><rect x="1" y="5" width="13" height="14" rx="1" fill="#107c41"/><path d="M5 9L10 15 M10 9L5 15" stroke="#fff" stroke-width="1.8"/></svg><span>Excel-Export</span></button></div></section><section id="logview" class="screen" hidden><div id="loghint" class="muted"></div><div id="logrows" class="scroll"></div><div class="logfooter"><button id="logjson"><span aria-hidden="true">⇩</span> JSON-Export</button><button id="logtxt"><span aria-hidden="true">⇩</span> TXT-Export</button></div></section><section id="helpview" class="screen" hidden><div id="helpcontent" class="scroll"></div></section><section id="ruleview" class="screen" hidden><div id="rulehead"></div><div id="rulebody" class="scroll"></div><div id="rulefoot" class="managefoot"></div></section><section id="principles" class="screen" hidden><h2>Erfüllungsgrade</h2><div class="principlerow"><span class="code e1">E1</span><div><b>Erfüllt</b><small>Anforderungen vollständig erfüllt</small></div></div><div class="principlerow"><span class="code e2">E2</span><div><b>Weitgehend erfüllt</b><small>Geringe Abweichungen</small></div></div><div class="principlerow"><span class="code e3">E3</span><div><b>Teilweise erfüllt</b><small>Deutliche Abweichungen</small></div></div><div class="principlerow"><span class="code e4">E4</span><div><b>Nicht erfüllt</b><small>Gravierende Abweichungen</small></div></div><div class="principlerow"><span class="code default">E1</span><span>→</span><span class="code e1">E1</span><p>E1 ist neutral vorbelegt und wird bei aktiver Auswahl oder Bestätigung grün.</p></div><p><b>Nur Abweichungen müssen aktiv bewertet werden.</b></p><h2>Abschnitt 1 / 2</h2><div class="principlemini" id="principleMini"></div><p>Bei einem Wechsel unterscheiden wir zwei Fahrabschnitte mit separaten Erfüllungsgraden.</p><h2>Bewertung bestätigen</h2><div class="principlebuttons"><span style="background:#2563eb">✓ Bestätigen</span>→<span style="background:#64748b">Bestätigt</span></div><p>Mit „Bestätigen“ wird die Notengebung abgeschlossen und gesperrt. <b>Bei Unsicherheit nicht bestätigen, sondern zum nächsten Teilnehmer wechseln.</b> Die bisherige Bewertung bleibt gespeichert.</p></section><div id="tutorialFoot" class="managefoot" hidden><button id="tutorialExit">Verlassen</button><button id="tutorialBack">‹ Zurück</button><button id="tutorialNext">Weiter ›</button></div></main><div id="toast" class="toast" hidden></div><dialog id="modal"><h2 id="modalTitle"></h2><div id="modalBody" style="margin-top:8px"></div><div class="dialogbuttons"><button id="cancelModal">Abbrechen</button><button id="okModal" class="primary">OK</button></div></dialog>
 <script>
 'use strict';
 if((/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))&&(navigator.standalone||matchMedia('(display-mode: standalone)').matches))document.documentElement.classList.add('ios-pwa');
-const $ = id => document.getElementById(id), KEY = 'ski-pruefung-v07-session', PREF = 'ski-pruefung-v07-pref', LOG = 'ski-pruefung-v07-log', ARCHIVE = 'ski-pruefung-v08-exams';
+const $ = id => document.getElementById(id), KEY = 'ski-pruefung-v07-session', PREF = 'ski-pruefung-v07-pref', LOG = 'ski-pruefung-v07-log', ARCHIVE = 'notenblatt-v096-exams', OLD_ARCHIVE='ski-pruefung-v08-exams';
 const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 function read(k, d) { try {
     return JSON.parse(localStorage.getItem(k)) ?? d;
@@ -125,38 +140,37 @@ function read(k, d) { try {
 catch {
     return d;
 } }
-let exams = read(ARCHIVE, null);
-if (!Array.isArray(exams)) {
-    const legacy = read(KEY, null);
-    exams = legacy ? [{ ...legacy, legacy: true }] : [];
-    try {
-        localStorage.setItem(ARCHIVE, JSON.stringify(exams));
+const RESET096='notenblatt-reset-096';
+let exams=[];let resetStorageError=false;
+try {
+    if(localStorage.getItem(RESET096)!=='done'){
+        localStorage.removeItem(KEY);localStorage.removeItem(LOG);localStorage.removeItem(OLD_ARCHIVE);localStorage.removeItem(ARCHIVE);
+        localStorage.setItem(ARCHIVE,'[]');localStorage.setItem(RESET096,'done');
     }
-    catch { }
-}
-let prefs = read(PREF, {}), config = { level: '', discipline: '', split: false, special: false, gradeScale: 4 }, session = null, screen = 'setup', filter = 'all', activeSection = 1, pending = null, criterionContext = null, modalAction = null, speechLog = read(LOG, []), toastTimer, detailsExam = null, editingDetails = false, storageFailed = false, resultDraft = null, dictationTarget = null;
-const scaleOf = p => p?.config?.gradeScale === 4 ? 4 : 6;
+    const stored=read(ARCHIVE,[]);exams=Array.isArray(stored)?stored:[];
+} catch {resetStorageError=true;}
+let prefs = read(PREF, {}), config = { level: '', discipline: '', split: false, special: false, gradeScale: 4 }, session = null, screen = 'setup', filter = 'all', activeSection = 1, pending = null, criterionContext = null, modalAction = null, toastTimer, detailsExam = null, editingDetails = false, storageFailed = false, resultDraft = null, dictationTarget = null;
+const scaleOf = () => 4;
 const gradeNames4 = { E1: 'Erfüllt', E2: 'Weitgehend erfüllt', E3: 'Teilweise erfüllt', E4: 'Nicht erfüllt', 'N/R': 'Nicht relevant' };
-const gradeNames6 = { E1: 'Vollständig erfüllt', E2: 'Weitgehend erfüllt', E3: 'Überwiegend erfüllt', E4: 'Teilweise erfüllt', E5: 'Ansatzweise erfüllt', E6: 'Nicht erfüllt', 'N/R': 'Nicht relevant' };
 const validGrade = (p, g) => !g || g === 'N/R' || Array.from({ length: scaleOf(p) }, (_, i) => 'E' + (i + 1)).includes(g);
 const labels = { tempo: 'Tempo', korridor: 'Korridor', aufgabe: 'Aufgabe', kanten: 'Kanten', drehen: 'Drehen', wechsel: 'Wechsel', steuerung: 'Steuerung' };
 const groups = c => [['Aufgabenstellung', ['tempo', 'korridor', ...(c.special ? ['aufgabe'] : [])]], ['Hauptbewegungen', ['kanten', 'drehen']], ['Regulative Bewegungen', ['wechsel', 'steuerung']]];
 const sections = c => c.discipline === 'technik' && c.split ? 2 : 1, keys = c => groups(c).flatMap(g => g[1]);
-const empty = () => ({ cells: {}, notes: { A: null, B: null }, general: '', uncertain: false, confirmed: false, issues: [] });
+const empty = () => ({ cells: {}, notes: { A: null, B: null }, general: '', confirmed: false, issues: [] });
 // Drafts are deliberately detached from persisted records.
 const storedRecord = () => session.records[session.current] ?? (session.records[session.current] = empty());
 const rec = () => resultDraft?.record ?? storedRecord();
 const clone = x => JSON.parse(JSON.stringify(x));
-const resetContext = () => { criterionContext = null; pending = null; dictationTarget = null; };
-const defaultGrade = (c, v) => v.grade || (scaleOf({ config: c }) === 4 ? 'E1' : '–');
+let dictationEpoch=0;
+const resetContext = () => { dictationEpoch++; criterionContext = null; pending = null; dictationTarget = null; };
+const defaultGrade = (c, v) => v.grade || 'E1';
 const canEdit = r => !!session && !session.ended && (!r.confirmed || !!resultDraft);
 let tutorial=null, tutorialLogs=[];
-const legacyExamId=exams.find(x=>x.legacy)?.id??'legacy';
 let logDB=null, logFallback=[], logWarn=false, logPending=new Set(), voiceDepth=0, voiceItems=null;
-const logReady=new Promise(resolve=>{try{const q=indexedDB.open('notenblatt-protokoll',1);q.onupgradeneeded=()=>{const store=q.result.createObjectStore('events',{keyPath:'id',autoIncrement:true});store.createIndex('session','session');};q.onerror=()=>resolve(null);q.onblocked=()=>resolve(null);q.onsuccess=()=>{logDB=q.result;resolve(logDB);};}catch{resolve(null);}}).then(db=>{if(!db)return null;return new Promise(resolve=>{const tx=db.transaction(['events'],'readwrite'),st=tx.objectStore('events');const check=st.get('legacy-migration');check.onsuccess=()=>{if(!check.result){for(const e of speechLog)st.add({...e,session:e.session??legacyExamId,type:e.type||'voice'});st.put({id:'legacy-migration'});}};tx.oncomplete=()=>{speechLog=[];try{localStorage.removeItem(LOG)}catch{}resolve(db);};tx.onabort=tx.onerror=()=>{logDB=null;resolve(null);};});});
+const logReady=new Promise(resolve=>{try{const q=indexedDB.open('notenblatt-protokoll',1);q.onupgradeneeded=()=>{const store=q.result.createObjectStore('events',{keyPath:'id',autoIncrement:true});store.createIndex('session','session');};q.onerror=()=>resolve(null);q.onblocked=()=>resolve(null);q.onsuccess=()=>{logDB=q.result;resolve(logDB);};}catch{resolve(null);}}).then(db=>{if(!db)return null;return new Promise(resolve=>{const tx=db.transaction('events','readwrite'),st=tx.objectStore('events');const check=st.get('reset-096');check.onsuccess=()=>{if(!check.result){st.clear();st.put({id:'reset-096'});}};tx.oncomplete=()=>resolve(db);tx.onabort=tx.onerror=()=>{logDB=null;resolve(null);};});});
 function warnLog(){if(!logWarn)toast('Protokoll konnte nicht dauerhaft gespeichert werden. Bitte exportieren.');logWarn=true;$('logsaveerror').hidden=false;}
 function appendLog(entry){if(tutorial){tutorialLogs.push(clone(entry));return;}entry=clone({time:new Date().toISOString(),type:'voice',...entry});if(entry.session==null)return;const task=logReady.then(db=>{if(!db){logFallback.push(entry);warnLog();return;}return new Promise(resolve=>{try{const tx=db.transaction('events','readwrite');tx.objectStore('events').add(entry);tx.oncomplete=resolve;let failed=false;tx.onabort=tx.onerror=()=>{if(!failed){failed=true;logFallback.push(entry);warnLog();}resolve();};}catch{logFallback.push(entry);warnLog();resolve();}});});logPending.add(task);task.finally(()=>logPending.delete(task));}
-async function examLog(p=session){if(tutorial)return clone(tutorialLogs.filter(e=>e.session===p.id));const db=await logReady;if(!db&&speechLog.length)warnLog();await Promise.all([...logPending]);const legacy=speechLog.filter(e=>e.session===p.id||(p.legacy&&e.session==null));const rows=await new Promise(resolve=>{if(!logDB)return resolve([]);try{const q=logDB.transaction('events').objectStore('events').index('session').getAll(p.id);q.onsuccess=()=>resolve(q.result);q.onerror=()=>{warnLog();resolve([]);};}catch{warnLog();resolve([]);}});return [...legacy,...rows,...logFallback.filter(e=>e.session===p.id)].sort((a,b)=>String(a.time).localeCompare(String(b.time)));}
+async function examLog(p=session){if(tutorial)return clone(tutorialLogs.filter(e=>e.session===p.id));const db=await logReady;await Promise.all([...logPending]);const rows=await new Promise(resolve=>{if(!logDB)return resolve([]);try{const q=logDB.transaction('events').objectStore('events').index('session').getAll(p.id);q.onsuccess=()=>resolve(q.result);q.onerror=()=>{warnLog();resolve([]);};}catch{warnLog();resolve([]);}});return [...rows,...logFallback.filter(e=>e.session===p.id)].sort((a,b)=>String(a.time).localeCompare(String(b.time)));}
 function audit(raw,before,after,participant=session?.current,item=null){
     if(!session)return;
     if(voiceDepth){if(item&&voiceItems)voiceItems.push(item);return;}
@@ -170,7 +184,7 @@ const fmt = n => n == null ? '–' : String(n).replace('.', ',');
 const gradeColor = n => n == null ? 'empty' : n >= 5 ? 'bad' : n === 4.5 ? 'mid' : 'good';
 const numberLabel = n => String(n);
 function toast(t) { $('toast').textContent = t; $('toast').hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').hidden = true, 2500); }
-function persistExams(next) { if(tutorial){exams=next;return true;} try {
+function persistExams(next) { if(tutorial){exams=next;return true;} if(resetStorageError){storageFailed=true;$('saveerror').hidden=false;return false;} try {
     localStorage.setItem(ARCHIVE, JSON.stringify(next));
     exams = next;
     storageFailed = false;
@@ -211,8 +225,7 @@ function openExam(p, view = 'eval', mic = false) { session = p; detailsExam = nu
 async function removeExamLogs(p){if(tutorial){tutorialLogs=tutorialLogs.filter(e=>e.session!==p.id);return;}
     await Promise.all([...logPending]);const db=await logReady;
     if(db){await new Promise(resolve=>{try{const tx=db.transaction('events','readwrite'),q=tx.objectStore('events').index('session').openCursor(p.id);q.onsuccess=()=>{const cursor=q.result;if(cursor){cursor.delete();cursor.continue();}};tx.oncomplete=resolve;tx.onabort=tx.onerror=()=>{warnLog();resolve();};}catch{warnLog();resolve();}});}
-    logFallback=logFallback.filter(e=>e.session!==p.id);speechLog=speechLog.filter(e=>e.session!==p.id&&!(p.legacy&&e.session==null));
-    try{if(speechLog.length)localStorage.setItem(LOG,JSON.stringify(speechLog));else localStorage.removeItem(LOG);}catch{warnLog();}
+    logFallback=logFallback.filter(e=>e.session!==p.id);
 }
 function confirmDelete(p){
     if(!exams.some(x=>x.id===p.id)||resultDraft||editingDetails)return;const safe=finalExportCurrent(p), c=p.config;
@@ -245,7 +258,7 @@ $('examrows').onclick = e => {const menu=e.target.closest('[data-exam-menu]');if
         openExam(p, 'list', false);
 } };
 $('newExam').onclick = () => { if (storageFailed && !persistExams(exams))
-    return; detailsExam = null; editingDetails = false; session = null; config = { level: '', discipline: '', split: false, special: false, gradeScale: 4 }; $('applyRules').checked=rulebook.rules.some(r=>r.active); $('date').value = dateNow(); $('ort').value = ''; $('a').value = ''; $('b').value = ''; $('first').value = ''; $('last').value = ''; $('description').value = ''; show('setup'); };
+    return; detailsExam = null; editingDetails = false; session = null; config = { level: '', discipline: '', split: false, special: false, gradeScale: 4 }; $('date').value = dateNow(); $('ort').value = ''; $('a').value = ''; $('b').value = ''; $('first').value = ''; $('last').value = ''; $('description').value = ''; show('setup'); };
 $('home').onclick = () => { if(tutorial){exitTutorial();return;} if(screen==='help'||screen==='rules'){show('management');return;} if(screen==='log'){show('list');return;} if (resultDraft) return; if (screen === 'setup' && editingDetails) {
     cancelDetails();
     return;
@@ -283,11 +296,13 @@ function syncTabs() {
     $('home').disabled = !!resultDraft || editingDetails;
 }
 function show(s) {
+    flushSpeechUpdates();
     if ((resultDraft && s !== 'eval') || (editingDetails && s !== 'setup')) return;
     if (['eval','list'].includes(s) && !session) return;
     const enteringEval=screen!=='eval'&&s==='eval';
+    document.querySelector('.head').hidden=s==='principles';
     screen = s;
-    for (const [id,n] of [['welcome','welcome'],['management','management'],['setup','setup'],['eval','eval'],['listview','list'],['logview','log'],['helpview','help'],['ruleview','rules']]) $(id).hidden = n !== s;
+    for (const [id,n] of [['welcome','welcome'],['management','management'],['setup','setup'],['eval','eval'],['listview','list'],['logview','log'],['helpview','help'],['ruleview','rules'],['principles','principles']]) $(id).hidden = n !== s;
     $('title').textContent = s==='log'?'Protokoll':s==='help'?'Anleitung':s==='rules'?'Regelwerk':s==='management'?'DSLV Notenblatt App':''; $('title').hidden = !['welcome','management','log','help','rules'].includes(s);
     document.querySelector('.head').classList.toggle('exam-head',!['welcome','management','log','help','rules'].includes(s));
     $('version').hidden = s !== 'management'; $('examTabs').hidden = ['welcome','management','log','help','rules'].includes(s);
@@ -308,7 +323,7 @@ function renderSheet(c, r, n, preview = false) {
             out += `<div class="criterion ${k===ks[ks.length-1]?'before-group':''}"><span class="cname">${labels[k]}</span>`;
             for (const s of cols) {
                 const id = `${s}:${k}`, v = r.cells[id] || {}, g = defaultGrade(c, v), neutral = !v.grade && !r.confirmed, active = !preview && dictationTarget?.id === id;
-                out += `<div class="cell"><button class="code ${neutral ? 'default' : g === 'N/R' ? 'na' : g.toLowerCase()}" data-cell="${s}:${k}" aria-label="${labels[k]} Abschnitt ${s} bewerten" title="${esc((scaleOf({ config: c }) === 4 ? gradeNames4 : gradeNames6)[g] || 'Offen')}">${g}</button><button class="comment ${active ? 'dictation' : ''}" data-cell="${s}:${k}" title="${esc(v.comment)}" aria-label="Kommentar ${labels[k]} Abschnitt ${s}" aria-pressed="${active}">${esc(v.comment || '')}${active ? '<svg class="target-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></svg>' : ''}</button></div>`;
+                out += `<div class="cell"><button class="code ${neutral ? 'default' : g === 'N/R' ? 'na' : g.toLowerCase()}" data-cell="${s}:${k}" aria-label="${labels[k]} Abschnitt ${s} bewerten" title="${esc(gradeNames4[g] || 'Offen')}">${g}</button><button class="comment ${active ? 'dictation' : ''}" data-cell="${s}:${k}" title="${esc(v.comment)}" aria-label="Kommentar ${labels[k]} Abschnitt ${s}" aria-pressed="${active}">${esc(v.comment || '')}${active ? '<svg class="target-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></svg>' : ''}</button></div>`;
             }
             out += '</div>';
         }
@@ -327,7 +342,7 @@ function openDetails(p) { stopMic(); session = p; detailsExam = p; editingDetail
 function cancelDetails() { editingDetails = false; loadDetails(); show('setup'); }
 $('cancelDetails').onclick = cancelDetails;
 $('editDetails').onclick = () => { if(detailsExam?.ended)return; editingDetails = true; show('setup'); };
-function setupRender() { $('ruleSetup').hidden=!!detailsExam&&!detailsExam.ruleSnapshot; $('applyRules').disabled=!!tutorial||!!detailsExam||!rulebook.rules.some(r=>r.active); if(detailsExam)$('applyRules').checked=!!detailsExam.ruleSnapshot; $('ruleSetupText').textContent=tutorial?'Beispiel-Regelwerk der Übungsprüfung':'Regelwerk anwenden · '+(detailsExam?.ruleSnapshot?'V'+detailsExam.ruleSnapshot.version+' / '+detailsExam.ruleSnapshot.rules.length:'V'+rulebook.version+' / '+rulebook.rules.filter(r=>r.active).length)+' aktive Regeln'; let ro = !!detailsExam && !editingDetails, locked = !!detailsExam && hasAssessment(detailsExam); for (let id of ['date', 'ort', 'a', 'b', 'first', 'last', 'description']) {
+function setupRender() { let ro = !!detailsExam && !editingDetails, locked = !!detailsExam && hasAssessment(detailsExam); for (let id of ['date', 'ort', 'a', 'b', 'first', 'last', 'description']) {
     $(id).disabled = ro;
 } document.querySelectorAll('[data-opt]').forEach(el => { let k = el.dataset.opt; el.querySelectorAll('button').forEach(b => { b.classList.toggle('selected', String(config[k]) === b.dataset.val); b.disabled = ro || locked || (k === 'discipline' && config.level === '1' && b.dataset.val === 'frei'); }); }); $('splitopt').hidden = config.discipline !== 'technik'; $('splitcheck').checked = config.split; $('specialcheck').checked = config.special; $('splitcheck').disabled = $('specialcheck').disabled = ro || locked; let rr = range(), valid = validDetailsRange(rr); $('previewcount').textContent = configReady(config) ? `${keys(config).length * sections(config)} Kriterien · E1–E${scaleOf({ config })}` : ''; $('preview').innerHTML = configReady(config) ? renderPreview(config, rr?.a ?? '–') : '<p class="muted" style="text-align:center;padding:12px">Level und Disziplin auswählen.</p>'; $('rangeinfo').textContent = valid ? `${Math.abs(rr.b - rr.a) + 1} Teilnehmer · ${rr.a} → ${rr.b}` : detailsExam ? 'Startnummernbereich nur in bestehender Richtung erweitern (max. 1000).' : (!$('first').value || !$('last').value ? 'Startnummernbereich eingeben' : 'Ungültige Startnummern (max. 1000 Teilnehmer)'); $('start').hidden = !!detailsExam?.ended || ro; $('start').disabled = !!detailsExam?.ended || (!ro && (!valid || !formReady())); $('start').textContent = detailsExam ? (editingDetails ? 'Speichern' : 'Bearbeiten') : 'Prüfung starten'; $('cancelDetails').hidden = !editingDetails; $('detailhint').hidden = !detailsExam; $('detailhint').textContent = detailsExam?.ended ? 'Prüfung abgeschlossen · schreibgeschützt' : ro ? 'Schreibgeschützt · zum Ändern Stift antippen' : locked ? 'Editiermodus · Prüfungsart gesperrt · Startnummern nur erweiterbar' : 'Editiermodus · Startnummern nur erweiterbar'; }
 function saveDetails() { let rr = range(), p = detailsExam; if (!p || p.ended || !editingDetails || !validDetailsRange(rr) || !formReady()) {
@@ -341,7 +356,7 @@ function saveDetails() { let rr = range(), p = detailsExam; if (!p || p.ended ||
     return; if (session?.id === p.id)
     session = updated; appendLog({session:p.id,participant:null,type:'manual',raw:'Prüfungsdetails geändert',result:'Prüfungsdetails gespeichert',before:old,after:c}); detailsExam = updated; editingDetails = false; loadDetails(); show('setup'); toast('Prüfungsdetails gespeichert'); }
 function render() {
-    if(screen==='welcome')return; if(screen==='help'){renderHelp();return;} if(screen==='rules'){renderRules();return;} if (screen === 'management') {
+    if(screen==='welcome'||screen==='principles')return; if(screen==='help'){renderHelp();return;} if(screen==='rules'){renderRules();return;} if (screen === 'management') {
         renderManagement();
         return;
     }
@@ -386,7 +401,7 @@ function begin() { let rr = range(); if (!rr || !formReady()) {
     toast('Datum, Ort, beide Prüfernamen, Startnummern, Level und Disziplin erforderlich');
     return;
 } let c = { ...config, split: config.discipline === 'technik' && config.split, date: $('date').value, ort: $('ort').value.trim(), a: $('a').value.trim(), b: $('b').value.trim(), description: $('description').value.trim(), first: rr.a, last: rr.b }; let id = Date.now(); while (exams.some(p => p.id === id))
-    id++; session = { id, config: c, current: c.first, records: {}, ended: false, release094:true, ruleSnapshot:tutorial?demoExam().ruleSnapshot:$('applyRules').checked?{version:rulebook.version,rules:clone(rulebook.rules.filter(r=>r.active))}:null };  if (!save()) {
+    id++; session = { id, config: c, current: c.first, records: {}, ended: false, ruleSnapshot:tutorial?demoExam().ruleSnapshot:{version:rulebook.version,rules:clone(rulebook.rules.filter(r=>r.active))} };  if (!save()) {
     session = null;
     return;
 } if(tutorial){session.ruleSnapshot=demoExam().ruleSnapshot;session.config.ort='ÜBUNG – '+session.config.ort.replace(/^ÜBUNG – /,'');}eventLog('Prüfung gestartet');openExam(session, 'eval', !tutorial); }
@@ -396,7 +411,7 @@ else if (editingDetails)
     saveDetails(); };
 function sequence() { return seqFor(session); }
 function dirty(r) { return Object.keys(r.cells).length || r.general || r.notes.A != null || r.notes.B != null; }
-function jump(n) { if (resultDraft)
+function jump(n) { flushSpeechUpdates(); if (resultDraft)
     return false; if (!sequence().includes(n)) {
     toast('Startnummer außerhalb der Prüfung');
     return false;
@@ -405,7 +420,7 @@ function move(d) { let seq = sequence(), i = seq.indexOf(session.current) + d; i
     toast('Ende der Startreihenfolge');
     return;
 } jump(seq[i]); }
-function commit() { if (resultDraft)
+function commit() { flushSpeechUpdates(); if (resultDraft)
     return finishResultEdit(); if (session.ended || rec().absent)
     return false; resetContext(); let r = rec(); if (r.confirmed)
     return true; if (r.notes.A == null || r.notes.B == null) {
@@ -454,32 +469,13 @@ function setCell(s, k, g, comment, correction = false, replace = false) {
     if (!r.cells[id].grade && !r.cells[id].comment)
         delete r.cells[id];
     audit(`${labels[k]} · Abschnitt ${s}`,old,r.cells[id]||null,session.current,{section:s,criterion:labels[k],value:r.cells[id]?.grade||null,source:voiceDepth?'Sprache':replace&&comment!==(old.comment||'')?'Text':null,text:!voiceDepth&&replace&&comment!==(old.comment||'')?comment:null});
-    save();
-    render();
+    speechUpdate();
     return true;
 }
 function setNote(k, n) { const r = rec(); if (!change(r) || !['A', 'B'].includes(k) || !Number.isInteger(n) || n < 1 || n > 6)
-    return false; const old=r.notes[k];r.notes[k] = n; audit('Note '+k,old,n,session.current,{criterion:'Note '+k,value:n});save(); render(); return true; }
+    return false; const old=r.notes[k];r.notes[k] = n; audit('Note '+k,old,n,session.current,{criterion:'Note '+k,value:n});speechUpdate(); return true; }
 function setGeneral(text, correction = false, replace = false) { const r = rec(); if (!change(r))
-    return false; const old=r.general;r.general = replace ? text : [r.general, text].filter(Boolean).join('; '); audit('Kommentar',old,r.general,session.current,{criterion:'Kommentar',source:voiceDepth?'Sprache':'Text',text:voiceDepth?null:text});save(); render(); return true; }
-function mark(n, on) {
-    const r = n === session.current ? rec() : session.records[n] ?? (session.records[n] = empty());
-    if (!change(r))
-        return;
-    if (!on && r.uncertain) {
-        ask(`Teilnehmer ${n}: U entfernen?`, 'Die Bewertung wird nicht mehr zur Überprüfung vorgemerkt.', () => { if (change(r)) {
-            r.uncertain = false;
-            audit('U entfernt',true,false,n,{criterion:'U',value:'Entfernt'});save();
-            render();
-        } }, 'U entfernen', 'removeU');
-        return;
-    }
-    if (on) {
-        const old=r.uncertain;r.uncertain = true;
-        audit('U markiert',old,true,n,{criterion:'U',value:'Markiert'});save();
-        render();
-    }
-}
+    return false; const old=r.general;r.general = replace ? text : [r.general, text].filter(Boolean).join('; '); audit('Kommentar',old,r.general,session.current,{criterion:'Kommentar',source:voiceDepth?'Sprache':'Text',text:voiceDepth?null:text});speechUpdate(); return true; }
 function startResultEdit() {
     const r = storedRecord();
     if (session.ended || !r.confirmed || resultDraft)
@@ -537,6 +533,7 @@ $('okModal').onclick = () => { if($('okModal').disabled)return;let f = modalActi
 // A short tap selects the comment target; a deliberate long tap opens the editor.
 function selectDictation(id) {
     if (screen !== 'eval' || !session || $('modal').open || !change(rec())) return false;
+    dictationEpoch++; clearInterim();
     if (id === 'general') {
         pending = null; criterionContext = null;
         dictationTarget = { id, participant: session.current };
@@ -553,7 +550,7 @@ function selectDictation(id) {
 function cycleCell(id) {
     if (!selectDictation(id)) return;
     const {section: s, key: k} = dictationTarget, v = rec().cells[id] || {},
-        base = v.grade || (scaleOf(session) === 4 ? 'E1' : 'E0'), n = Number(base.slice(1)) || 0;
+        base = v.grade || 'E1', n = Number(base.slice(1)) || 0;
     setCell(s, k, 'E' + (n % scaleOf(session) + 1), '');
 }
 function activateComment(id) { if (selectDictation(id)) render(); }
@@ -612,8 +609,7 @@ else if (t.dataset.note)
     cycleNote(t.dataset.note);
 else if (t.dataset.action === 'general' && e.detail === 0)
     activateComment('general');
-else if (t.dataset.action === 'u')
-    mark(session.current, !rec().uncertain); };
+};
 $('prev').onclick = () => move(-1);
 $('next').onclick = () => move(1);
 const confirmButton=$('confirm');let confirmPress=null, suppressConfirm=false;
@@ -644,12 +640,12 @@ $('listrows').addEventListener('click', e => { if (gesture?.moved) {
 function download(name, content, type) { let url = URL.createObjectURL(new Blob([content], { type })), a = document.createElement('a'); a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 30000); }
 // Self-contained OOXML writer: no external dependencies or network.
 const EXPORT_KEYS = ['tempo', 'korridor', 'aufgabe', 'kanten', 'drehen', 'wechsel', 'steuerung'];
-const EXPORT_HEADERS = ['Startnummer', 'Note A', 'Note B', 'Gesamtnote', 'Bestätigt', 'Unsicher', ...Array.from({ length: 2 }, (_, i) => EXPORT_KEYS.flatMap(k => [`A${i + 1}_${labels[k]}`, `A${i + 1}_${labels[k]}_Kommentar`])).flat(), 'Kommentar', 'Teilnehmerstatus'];
-function exportData(p) { let c = p.config; let meta = [['Datum', c.date], ['Ort', c.ort || ''], ['Prüfer A', c.a], ['Prüfer B', c.b], ['Level', Number(c.level)], ['Disziplin', c.discipline === 'frei' ? 'Freie Abfahrt' : 'Technik'], ['Abschnittwechsel', sections(c) === 2 ? 'Ja' : 'Nein'], ['Besondere Aufgabe', c.special ? 'Ja' : 'Nein'], ['Startnummer von', c.first], ['Startnummer bis', c.last], ['Aufgabenstellung', c.description || ''], ['Erfüllungsgradskala', `E1–E${scaleOf(p)}`]]; let rows = seqFor(p).map(n => { let stored = p.records[n] || empty(), r = stored.absent ? empty() : stored, a = [n, r.notes.A, r.notes.B, total(r), r.confirmed ? 'Ja' : 'Nein', p.release094?(conformity(p,stored)===null?'':conformity(p,stored)?'Ja':'Nein'):r.uncertain ? 'Ja' : 'Nein']; for (let sec = 1; sec <= 2; sec++)
+const EXPORT_HEADERS = ['Startnummer', 'Note A', 'Note B', 'Gesamtnote', 'Bestätigt', 'Konform', ...Array.from({ length: 2 }, (_, i) => EXPORT_KEYS.flatMap(k => [`A${i + 1}_${labels[k]}`, `A${i + 1}_${labels[k]}_Kommentar`])).flat(), 'Kommentar', 'Teilnehmerstatus'];
+function exportData(p) { let c = p.config; let meta = [['Datum', c.date], ['Ort', c.ort || ''], ['Prüfer A', c.a], ['Prüfer B', c.b], ['Level', Number(c.level)], ['Disziplin', c.discipline === 'frei' ? 'Freie Abfahrt' : 'Technik'], ['Abschnittwechsel', sections(c) === 2 ? 'Ja' : 'Nein'], ['Besondere Aufgabe', c.special ? 'Ja' : 'Nein'], ['Startnummer von', c.first], ['Startnummer bis', c.last], ['Aufgabenstellung', c.description || ''], ['Erfüllungsgradskala', `E1–E${scaleOf(p)}`]]; let rows = seqFor(p).map(n => { let stored = p.records[n] || empty(), r = stored.absent ? empty() : stored, a = [n, r.notes.A, r.notes.B, total(r), r.confirmed ? 'Ja' : 'Nein', conformity(p,stored)===null?'':conformity(p,stored)?'Ja':'Nein']; for (let sec = 1; sec <= 2; sec++)
     for (let k of EXPORT_KEYS) {
         let v = sec <= sections(c) && keys(c).includes(k) ? r.cells[`${sec}:${k}`] || {} : {};
         a.push(v.grade || '', v.comment || '');
-    } a.push(r.general || '', stored.absent ? 'DNS' : r.confirmed ? 'Bestätigt' : dirty(r) ? 'Offen' : 'Nicht bewertet'); return a; }); return { meta, rows, ...(p.release094?{ruleSnapshot:p.ruleSnapshot||null}:{}), status:p.ended?'Abgeschlossen':countConfirmed(p)+absentCount(p)===seqFor(p).length?'Vollständig (nicht abgeschlossen)':'Unvollständig', completed:countConfirmed(p)+absentCount(p), open:seqFor(p).length-countConfirmed(p)-absentCount(p) }; }
+    } a.push(r.general || '', stored.absent ? 'DNS' : r.confirmed ? 'Bestätigt' : dirty(r) ? 'Offen' : 'Nicht bewertet'); return a; }); return { meta, rows, ruleSnapshot:p.ruleSnapshot||null, status:p.ended?'Abgeschlossen':countConfirmed(p)+absentCount(p)===seqFor(p).length?'Vollständig (nicht abgeschlossen)':'Unvollständig', completed:countConfirmed(p)+absentCount(p), open:seqFor(p).length-countConfirmed(p)-absentCount(p) }; }
 function exportSignature(p) { let str = JSON.stringify(exportData(p)), a = 2166136261, b = 5381; for (let i = 0; i < str.length; i++) {
     let c = str.charCodeAt(i);
     a = Math.imul(a ^ c, 16777619);
@@ -700,10 +696,10 @@ function makeWorkbook(p) {
     const cell = (v, c, r, st = 0) => { let ref = xlCol(c) + r; return v == null || v === '' ? `<c r="${ref}" s="${st}"/>` : typeof v === 'number' ? `<c r="${ref}" s="${st}"><v>${v}</v></c>` : `<c r="${ref}" s="${st}" t="inlineStr"><is><t xml:space="preserve">${xmlEsc(String(v).slice(0, 32767))}</t></is></c>`; };
     const headerRow = 14;
     let body = `<row r="1" ht="25" customHeight="1">${cell('Prüfungsdaten · '+status+(p.ended?'':' · ZWISCHENEXPORT'), 0, 1, 1)}${cell('Bearbeitet', 6, 1, 1)}${cell(completed, 7, 1)}${cell('Offen', 8, 1, 1)}${cell(open, 9, 1)}</row>`;
-    meta.forEach(([k, v], i) => { let r = i + 2; body += `<row r="${r}"${i === 10 ? ' ht="45" customHeight="1"' : ''}>${cell(k, 0, r, 10)}${cell(v, 1, r, 0)}${p.release094&&i===0?cell('Regelwerk',6,r,10)+cell(p.ruleSnapshot?'V'+p.ruleSnapshot.version+' · '+p.ruleSnapshot.rules.length+' Regeln':'Nicht angewendet',7,r):''}</row>`; });
-    body += `<row r="${headerRow}" ht="36" customHeight="1">${EXPORT_HEADERS.map((h, i) => cell(i===5&&p.release094?'Konform':h, i, headerRow, 1)).join('')}</row>`;
+    meta.forEach(([k, v], i) => { let r = i + 2; body += `<row r="${r}"${i === 10 ? ' ht="45" customHeight="1"' : ''}>${cell(k, 0, r, 10)}${cell(v, 1, r, 0)}${i===0?cell('Regelwerk',6,r,10)+cell(p.ruleSnapshot?'V'+p.ruleSnapshot.version+' · '+p.ruleSnapshot.rules.length+' Regeln':'Nicht angewendet',7,r):''}</row>`; });
+    body += `<row r="${headerRow}" ht="36" customHeight="1">${EXPORT_HEADERS.map((h, i) => cell(h, i, headerRow, 1)).join('')}</row>`;
     const gradeStyles = scaleOf(p) === 4 ? { E1: 2, E2: 4, E3: 5, E4: 7, 'N/R': 8 } : { E1: 2, E2: 3, E3: 4, E4: 5, E5: 6, E6: 7, 'N/R': 8 };
-    rows.forEach((a, i) => { let r = headerRow + 1 + i; body += `<row r="${r}">${a.map((v, j) => cell(v, j, r, j >= 1 && j <= 3 && v != null ? (v >= 5 ? 7 : v === 4.5 ? 5 : 2) : j === 4 ? (v === 'Ja' ? 2 : 7) : j === 5 ? (p.release094?(v==='Ja'?2:v==='Nein'?7:12):(v === 'Ja' ? 9 : 12)) : j >= 6 && j < 34 && j % 2 === 0 ? (gradeStyles[v] || 12) : j === 0 ? 13 : 0)).join('')}</row>`; });
+    rows.forEach((a, i) => { let r = headerRow + 1 + i; body += `<row r="${r}">${a.map((v, j) => cell(v, j, r, j >= 1 && j <= 3 && v != null ? (v >= 5 ? 7 : v === 4.5 ? 5 : 2) : j === 4 ? (v === 'Ja' ? 2 : 7) : j === 5 ? (v==='Ja'?2:v==='Nein'?7:12) : j >= 6 && j < 34 && j % 2 === 0 ? (gradeStyles[v] || 12) : j === 0 ? 13 : 0)).join('')}</row>`; });
     let cols = EXPORT_HEADERS.map((_, i) => `<col min="${i + 1}" max="${i + 1}" width="${i === 0 ? 22 : i <= 5 ? 13 : i === 34 ? 48 : i === 35 ? 22 : i % 2 === 0 ? 16 : 32}" customWidth="1"/>`).join('');
     let sheet = decl + `<worksheet xmlns="${ns}"><dimension ref="A1:AJ${headerRow + rows.length}"/><sheetViews><sheetView workbookViewId="0"><pane xSplit="6" ySplit="${headerRow}" topLeftCell="G${headerRow + 1}" activePane="bottomRight" state="frozen"/><selection pane="topRight" activeCell="G1" sqref="G1"/><selection pane="bottomLeft" activeCell="A${headerRow + 1}" sqref="A${headerRow + 1}"/><selection pane="bottomRight" activeCell="G${headerRow + 1}" sqref="G${headerRow + 1}"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols>${cols}</cols><sheetData>${body}</sheetData><autoFilter ref="A${headerRow}:AJ${headerRow + rows.length}"/><mergeCells count="${meta.length + 1}"><mergeCell ref="A1:F1"/>${meta.map((_, i) => `<mergeCell ref="B${i + 2}:F${i + 2}"/>`).join('')}</mergeCells></worksheet>`;
     return zipStore({ '[Content_Types].xml': decl + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>', '_rels/.rels': decl + `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${rel}/officeDocument" Target="xl/workbook.xml"/></Relationships>`, 'xl/workbook.xml': decl + `<workbook xmlns="${ns}" xmlns:r="${rel}"><bookViews><workbookView/></bookViews><sheets><sheet name="Prüfung" sheetId="1" r:id="rId1"/></sheets></workbook>`, 'xl/_rels/workbook.xml.rels': decl + `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${rel}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${rel}/styles" Target="styles.xml"/></Relationships>`, 'xl/styles.xml': styles, 'xl/worksheets/sheet1.xml': sheet });
@@ -726,7 +722,7 @@ $('end').onclick=()=>{if(session.ended){ask('Prüfung wieder öffnen?', 'Danach 
 let protocolGeneration=0, protocolSnapshot=null;
 const logError=e=>/ungeklärt|ungültig|nicht verarbeitet|nicht zugeordnet|nicht verfügbar|außerhalb|blockiert|erforderlich|ohne Kriterien|erneut nennen|mehrere E-Grade|keine Bewertung geändert/i.test(e.result||'')||['error','failure'].includes(e.event);
 
-function recordDelta(before,after){let a={},b={};for(const k of ['notes','general','confirmed','uncertain','absent'])if(JSON.stringify(before[k])!==JSON.stringify(after[k])){a[k]=before[k]??null;b[k]=after[k]??null;}for(const id of new Set([...Object.keys(before.cells||{}),...Object.keys(after.cells||{})]))if(JSON.stringify(before.cells?.[id])!==JSON.stringify(after.cells?.[id])){const [sec,k]=id.split(':');let label=`Abschnitt ${sec} · ${labels[k]||k}`;a[label]=before.cells?.[id]??null;b[label]=after.cells?.[id]??null;}return Object.keys(a).length?{before:a,after:b}:{};}
+function recordDelta(before,after){let a={},b={};for(const k of ['notes','general','confirmed','absent'])if(JSON.stringify(before[k])!==JSON.stringify(after[k])){a[k]=before[k]??null;b[k]=after[k]??null;}for(const id of new Set([...Object.keys(before.cells||{}),...Object.keys(after.cells||{})]))if(JSON.stringify(before.cells?.[id])!==JSON.stringify(after.cells?.[id])){const [sec,k]=id.split(':');let label=`Abschnitt ${sec} · ${labels[k]||k}`;a[label]=before.cells?.[id]??null;b[label]=after.cells?.[id]??null;}return Object.keys(a).length?{before:a,after:b}:{};}
 function logTime(t){const d=new Date(t);return Number.isNaN(d.getTime())?'–':d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});}
 function keepLog(e){return e.type!=='technical'||(['error','failure'].includes(e.event)&&e.result!=='no-speech');}
 function protocolItems(e,p){
@@ -782,16 +778,17 @@ const aliases = { tempo: ['fahrtempo', 'tempo'], korridor: ['fahrkorridor', 'kor
 const aliasPairs = Object.entries(aliases).flatMap(([k, arr]) => arr.map(a => [a, k])).sort((a, b) => b[0].length - a[0].length);
 const cpat = aliasPairs.map(a => a[0]).join('|'), npat = '[1-6]|eins|eine|ein|zwei|drei|vier|fünf|fuenf|sechs';
 // V0.8.1: parse complete commands and preserve the context of fragmented commands.
-const gradeSource = `(?:erfüllungsgrad\\s+)?e\\s*(?:${npat})(?![\\p{L}\\d])`;
+const gradeSource = `(?:erfüllungsgrad\\s+)?[ex]\\s*(?:${npat})(?![\\p{L}\\d])`;
 const valueSource = `(?:${gradeSource}|nicht relevant|entfällt)`;
+const criterionValue = `(?:${valueSource}|(?:${npat})(?![\\p{L}\\d]))`;
 const criterionSource = `(?:${cpat})(?![\\p{L}\\d])`;
 const noteSource = `(?:(?:prüfer\\s+[ab]\\s+note|note\\s*[ab])\\s*|[ab]\\s*)(?:${npat})(?![\\p{L}\\d])`;
-const navSource = `(?:bewertung bestätigen|bestätigen|nächste[rn]?(?: teilnehmer)?|letzte[rn]?(?: teilnehmer)?|teilnehmer\\s+(?:\\d+|[\\p{L}]+)|notenliste|zurück|unsicher|sicher|u entfernen|abbrechen)`;
-const starts = `(?:korrektur\\s+)?(?:abschnitt\\s+(?:[12]|eins|ein|zwei)|${noteSource}|${criterionSource}\\s*${valueSource}|kriterium\\s+${criterionSource}|${navSource})`;
+const navSource = `(?:bewertung bestätigen|bestätigen|nächste[rn]?(?: teilnehmer)?|letzte[rn]?(?: teilnehmer)?|teilnehmer\\s+(?:\\d+|[\\p{L}]+)|notenliste|zurück|abbrechen)`;
+const starts = `(?:korrektur\\s+)?(?:abschnitt\\s+(?:[12]|eins|ein|zwei)|${noteSource}|${criterionSource}\\s+${criterionValue}|kriterium\\s+${criterionSource}|${navSource})`;
 const boundary = new RegExp(`(?<![\\p{L}\\d])${starts}(?![\\p{L}\\d])`, 'giu');
-const strongStart = new RegExp(`^(?:korrektur\\s+)?(?:abschnitt\\s+|${noteSource}|kriterium\\s+|${criterionSource}\\s*${valueSource})`, 'iu');
+const strongStart = new RegExp(`^(?:korrektur\\s+)?(?:abschnitt\\s+|${noteSource}|kriterium\\s+|${criterionSource}\\s+${criterionValue})`, 'iu');
 const bareCriterion = new RegExp(`(?<![\\p{L}\\d])(?:korrektur\\s+)?${criterionSource}`, 'giu');
-const pureGrade = new RegExp(`^(?:korrektur\\s+)?(?:kriterium\\s+)?(?:${criterionSource}\\s+)?${valueSource}$`, 'iu');
+const pureGrade = new RegExp(`^(?:korrektur\\s+)?(?:kriterium\\s+)?(?:${criterionSource}\\s+${criterionValue}|${valueSource})$`, 'iu');
 const trimPart = x => x.trim().replace(/^[,\s]+|[,\s]+$/g, '');
 function normalize(raw) {
     return raw.normalize('NFC').replace(/\bnote\s*([ab])\s*(?=[1-6]|eins|ein|zwei|drei|vier|fünf|sechs)/gi, 'Note $1 ').replace(/\bnote([ab])\b/gi, 'Note $1').replace(/\s+/g, ' ').trim()
@@ -822,6 +819,8 @@ function splitCommandsBase(raw) {
             let localAfter = nextStrong ? trimPart(p.slice(i + h[0].length, nextStrong.index)) : after;
             let gradedLater = bare && new RegExp(`^.+?\\s+${gradeSource}(?:\\s|$|,)`, 'iu').test(localAfter);
             let safeBare = bare && pureGrade.test(before) && (!after || gradedLater || (comma && bare[1] !== 'kanten'));
+            const bareNumberCommand=new RegExp(`^(?:korrektur\\s+)?${criterionSource}\\s+(?:${npat})(?![\\p{L}\\d])$`,'iu').test(token);
+            if(i>a&&bareNumberCommand&&!comma&&!pureGrade.test(before)&&!new RegExp(`^${noteSource}$`,'iu').test(before))continue;
             let shortNote = new RegExp(`^[ab]\\s*(?:${npat})$`, 'iu').test(token);
             if (i > 0 && i > a && before && (explicit || (strong && (!shortNote || comma || pureGrade.test(before) || new RegExp(`^${noteSource}$`, 'iu').test(before))) || safeBare || (!bare && comma) || (!bare && pureGrade.test(before) && !after))) {
                 cuts.push(i);
@@ -865,10 +864,6 @@ function processOne(part) {
         if (l === 'abbrechen') {
             closeModal();
             return 'Dialog abgebrochen';
-        }
-        if (modalAction?.type === 'removeU' && l === 'u entfernen') {
-            $('okModal').click();
-            return 'U entfernt';
         }
         return 'Dialog offen – keine Bewertung geändert';
     }
@@ -932,7 +927,6 @@ function processOne(part) {
         renderList();
         return 'Filter ' + l;
     }
-    if (l === 'unsicher' || l === 'sicher') return 'Nicht mehr verfügbar – Bewertung offen lassen';
     if ((m = s.match(/^(?:allgemeiner\s+)?kommentar(?:\s*[:,]\s*|\s+)(.+)$/i))) {
         setGeneral(cleanComment(m[1]), corr);
         pending = null;
@@ -963,7 +957,9 @@ function processOne(part) {
             issue(part);
             return 'Kriterium nicht aktiv';
         }
-        let gradePattern = new RegExp(`(?<![\\p{L}\\d])(?:erfüllungsgrad\\s+)?e\\s*(${npat})(?![\\p{L}\\d])`, 'giu'), matches = [...rest.matchAll(gradePattern)];
+        let gradePattern = new RegExp(`(?<![\\p{L}\\d])(?:erfüllungsgrad\\s+)?[ex]\\s*(${npat})(?![\\p{L}\\d])`, 'giu'), matches = [...rest.matchAll(gradePattern)];
+        const bare=rest.match(new RegExp(`^(${npat})(?![\\p{L}\\d])`,'iu'));
+        if(bare)matches.unshift(bare);
         if (matches.length > 1) {
             pending = null;
             issue(part);
@@ -984,13 +980,13 @@ function processOne(part) {
             g = 'N/R';
             comment = cleanComment(rest.slice(gm[0].length));
         }
-        else if (/^e(?:\s|$)/i.test(rest) && rest.toLowerCase() !== 'e') {
+        else if (/^[ex](?:\s|$)/i.test(rest) && !/^[ex]$/i.test(rest)) {
             pending = null;
             issue(part);
             return 'Ungültiger E-Grad';
         }
-        if (!rest || rest.toLowerCase() === 'e') {
-            pending = { kind: 'cell', key: k, corr, participant: session.current, section: activeSection, needsE: rest.toLowerCase() === 'e' };
+        if (!rest || /^[ex]$/i.test(rest)) {
+            pending = { kind: 'cell', key: k, corr, participant: session.current, section: activeSection, needsE: /^[ex]$/i.test(rest) };
             return 'Kriterium erwartet Wert';
         }
         pending = null;
@@ -998,7 +994,7 @@ function processOne(part) {
         criterionContext = { key: k, participant: session.current, section: activeSection, corr };
         return `Abschnitt ${activeSection} ${labels[k]} ${g || 'Kommentar'}`;
     }
-    if (!pending && (m = s.match(new RegExp(`^(?:erfüllungsgrad\\s+)?e\\s*(${npat})(?![\\p{L}\\d])(?:[\\s,:]+(.*))?$`, 'iu')))) {
+    if (!pending && (m = s.match(new RegExp(`^(?:erfüllungsgrad\\s+)?[ex]\\s*(${npat})(?![\\p{L}\\d])(?:[\\s,:]+(.*))?$`, 'iu')))) {
         let ctx = criterionContext, g = 'E' + number(m[1]), comment = cleanComment(m[2] || '');
         if (!validGrade(session, g)) {
             criterionContext = null;
@@ -1032,14 +1028,27 @@ function processOne(part) {
             return 'Note';
         }
         if (p.kind === 'cell') {
-            return processOne((p.corr ? 'Korrektur ' : '') + labels[p.key] + ' ' + (p.needsE && !/^e(?:\s|[1-6])/i.test(s) ? 'E ' : '') + s);
+            return processOne((p.corr ? 'Korrektur ' : '') + labels[p.key] + ' ' + (p.needsE && !/^[ex](?:\s|[1-6])/i.test(s) ? 'E ' : '') + s);
         }
     }
     criterionContext = null;
     issue(part);
     return 'Ungeklärt';
 }
-function processPhrase(raw){voiceDepth++;voiceItems=[];try{return processPhraseInner(raw);}finally{voiceDepth--;voiceItems=null;}}
+let speechDirty=false;
+function speechUpdate(){if(voiceDepth){speechDirty=true;}else{save();render();}}
+function flushSpeechUpdates(){if(speechDirty){speechDirty=false;save();render();}}
+function speechContext(){return {exam:session?.id,participant:session?.current,section:activeSection,screen,tutorial,epoch:dictationEpoch,target:dictationTarget?{...dictationTarget}:null,draft:resultDraft};}
+function clearInterim(){for(const b of $('sheet').querySelectorAll('.interim-grade')){b.className=b.dataset.priorClass;b.textContent=b.dataset.priorText;delete b.dataset.priorClass;delete b.dataset.priorText;}}
+function previewSpeech(raw,ctx){clearInterim();$('heard').textContent=raw;if(!ctx||ctx.epoch!==dictationEpoch||ctx.exam!==session?.id||ctx.participant!==session?.current||screen!=='eval'||!canEdit(rec())||rec().absent||$('modal').open)return;
+    let sec=ctx.section;for(const part of splitCommands(normalize(raw))){const sm=part.match(/^abschnitt\s+(1|2|eins|ein|zwei)$/i);if(sm){const v=number(sm[1]);if(v>sections(session.config))break;sec=v;continue;}if(/^(?:bestätigen|bewertung bestätigen|nächste[rn]?|letzte[rn]?|teilnehmer\s+|notenliste|zurück)/i.test(part))break;const m=part.match(new RegExp(`^(?:korrektur\\s+)?(?:kriterium\\s+)?(${cpat})\\s+(?:erfüllungsgrad\\s+)?(?:[ex]\\s*)?(${npat})(?![\\p{L}\\d])`,'iu'));if(!m)continue;const k=aliasPairs.find(([a])=>a===m[1].toLowerCase())?.[1],g=number(m[2]);if(!k||!keys(session.config).includes(k)||g<1||g>4)continue;const b=$('sheet').querySelector(`.code[data-cell="${sec}:${k}"]`);if(!b)continue;if(!b.classList.contains('interim-grade')){b.dataset.priorClass=b.className;b.dataset.priorText=b.textContent;}b.className='code e'+g+' interim-grade';b.textContent='E'+g;}
+}
+function processPhrase(raw,ctx=null){clearInterim();if(ctx&&ctx.tutorial!==tutorial)return ['Übungswechsel – Eingabe verworfen'];if(ctx&&(ctx.exam!==session?.id||ctx.participant!==session?.current||ctx.screen!==screen||ctx.draft!==resultDraft||ctx.epoch!==dictationEpoch)){
+    const same=ctx.exam===session?.id&&ctx.participant===session?.current&&ctx.screen===screen&&ctx.draft===resultDraft;
+    const explicit=new RegExp(`^(?:${starts}|${valueSource}|(?:allgemeiner\\s+)?kommentar)(?:[\\s,:.!?]|$)`,'iu').test(normalize(raw));
+    if(same&&ctx.target&&!explicit&&canEdit(rec())&&!rec().absent&&!$('modal').open){const t=ctx.target,before=clone(rec());voiceDepth++;voiceItems=[];try{if(t.id==='general')setGeneral(raw.trim());else setCell(t.section,t.key,null,raw.trim());appendLog({session:ctx.exam,participant:ctx.participant,section:t.section||ctx.section,raw,result:'Verspätetes Stift-Diktat: '+(t.id==='general'?'Kommentar':labels[t.key]),items:voiceItems.slice(),draft:!!resultDraft,...recordDelta(before,rec())});return ['Verspäteter Kommentar dem ursprünglichen Ziel zugeordnet'];}finally{voiceDepth--;voiceItems=null;flushSpeechUpdates();}}
+    if(ctx.exam!=null){appendLog({session:ctx.exam,participant:ctx.participant,section:ctx.section,raw,result:'Nicht zugeordnet – Diktierziel oder Ansicht gewechselt'});if(same)issue(raw);}return ['Verspätete Eingabe nicht übernommen'];
+    }voiceDepth++;voiceItems=[];try{return processPhraseInner(raw);}finally{voiceDepth--;voiceItems=null;flushSpeechUpdates();}}
 function processPhraseInner(raw) {
     if (!session || session.ended || !['eval', 'list'].includes(screen) || !raw.trim())
         return;
@@ -1107,20 +1116,20 @@ class BrowserSpeechEngine {
         try { sr=this.sr=new SR(); sr.lang='de-DE'; sr.continuous=true; sr.interimResults=true; }
         catch(e) { this.fail('Initialisierung: '+e.message); return; }
         const current=()=>this.active && this.sr===sr;
-        let startedAt=0, awaiting=false, normalSilence=false, received=false;
+        let startedAt=0, awaiting=false, normalSilence=false, received=false, phraseContext=null;
         sr.onstart=()=>{if(!current())return; startedAt=Date.now(); this.clearWatch(); this.event('start'); this.stateTo('ready','Spracherkennung hört zu');};
         sr.onaudiostart=()=>{if(current())this.event('audiostart');};
         sr.onaudioend=()=>{if(current())this.event('audioend');};
         sr.onsoundstart=()=>{if(current())this.event('soundstart');};
-        sr.onspeechstart=()=>{if(!current())return; awaiting=true; received=false; this.event('speechstart'); this.stateTo('speech','Sprache wird erfasst'); this.arm(25000,'Keine Rückmeldung nach Sprachbeginn');};
+        sr.onspeechstart=()=>{if(!current())return; awaiting=true; received=false; phraseContext=speechContext(); this.event('speechstart'); this.stateTo('speech','Sprache wird erfasst'); this.arm(25000,'Keine Rückmeldung nach Sprachbeginn');};
         sr.onspeechend=()=>{if(!current())return; this.event('speechend'); if(awaiting&&!received)this.arm(10000,'Keine Texterkennung nach Spracheingabe'); else this.stateTo('ready','Spracherkennung hört zu');};
         sr.onresult=e=>{if(!current())return; this.attempts=0; for(let i=e.resultIndex;i<e.results.length;i++) {
-            if(!current())return; const t=e.results[i][0].transcript;
-            if(e.results[i].isFinal){received=true; awaiting=false; this.clearWatch(); this.event('result'); this.stateTo('ready','Spracherkennung hört zu'); this.onText(t);}
-            else {this.stateTo('speech','Sprache wird erfasst'); this.onInterim(t); this.arm(15000,'Keine abschließende Texterkennung');}
+            if(!current())return; const t=e.results[i][0].transcript; if(!phraseContext)phraseContext=speechContext();
+            if(e.results[i].isFinal){received=true; awaiting=false; this.clearWatch(); this.event('result'); this.stateTo('ready','Spracherkennung hört zu'); this.onText(t,phraseContext);phraseContext=null;}
+            else {this.stateTo('speech','Sprache wird erfasst'); this.onInterim(t,phraseContext); this.arm(15000,'Keine abschließende Texterkennung');}
         }};
         sr.onerror=e=>{if(!current())return; this.event('error',e.error); if(e.error==='no-speech'){normalSilence=true;awaiting=false;this.clearWatch();return;} this.fail(e.error,['not-allowed','service-not-allowed','language-not-supported','audio-capture'].includes(e.error));};
-        sr.onend=()=>{if(!current())return; this.event('end'); if(awaiting&&!received){this.fail('Spracherkennung beendet ohne Ergebnis');return;} if(!normalSilence&&!received&&(!startedAt||Date.now()-startedAt<1000)){this.fail('Spracherkennung unerwartet beendet');return;} if(normalSilence||received||Date.now()-startedAt>5000)this.attempts=0; this.schedule(300,'Spracherkennung wird neu gestartet');};
+        sr.onend=()=>{if(!current())return; this.event('end'); if(awaiting&&!received){this.fail('Spracherkennung beendet ohne Ergebnis');return;} if(!normalSilence&&!received&&(!startedAt||Date.now()-startedAt<1000)){this.fail('Spracherkennung unerwartet beendet');return;} if(normalSilence||received||Date.now()-startedAt>5000)this.attempts=0; this.schedule(80,'Spracherkennung wird neu gestartet');};
         this.arm(8000,'Keine Bereitschaftsmeldung');
         try{sr.start();}catch(e){this.fail('Start: '+e.message);}
     }
@@ -1144,13 +1153,13 @@ function renderMic(state, status = 'Mikrofon ausgeschaltet') {
     b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${glyph}</svg>`; updateMicWarning();
 }
 renderMic('off');
-const engine=new BrowserSpeechEngine(processPhrase,(state,t)=>{$('status').textContent=t;renderMic(state,t);},t=>$('heard').textContent=t,(event,detail)=>{if(session&&event==='failure'&&detail!=='no-speech')appendLog({time:new Date().toISOString(),session:session.id,participant:screen==='eval'?session.current:null,type:'technical',event,raw:'Technik: '+event,result:detail||event});});
+const engine=new BrowserSpeechEngine(processPhrase,(state,t)=>{if(state!=='speech'&&state!=='ready')clearInterim();$('status').textContent=t;renderMic(state,t);},previewSpeech,(event,detail)=>{if(session&&event==='failure'&&detail!=='no-speech')appendLog({time:new Date().toISOString(),session:session.id,participant:screen==='eval'?session.current:null,type:'technical',event,raw:'Technik: '+event,result:detail||event});});
 function startMic(){if(screen==='eval'&&session&&!session.ended&&!engine.active)engine.start();}
-function stopMic(){engine.stop();}
+function stopMic(){clearInterim();engine.stop();}
 $('mic').onclick=()=>engine.active?stopMic():startMic();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http'))
     navigator.serviceWorker.register('./sw.js').catch(() => { });
-/* V0.9.5 extensions */
+/* V0.9.6 extensions */
 const RULEKEY='notenblatt-rulebook-v1';
 let rulebook=read(RULEKEY,{version:1,next:1,rules:[]});
 if(!Array.isArray(rulebook.rules))rulebook={version:1,next:1,rules:[]};
@@ -1184,24 +1193,22 @@ function renderRuleForm(){const r=ruleDraft;$('rulehead').innerHTML=`<b>${r.id?r
 function simplePDF(pages,w=595,h=842){const objects=['','<< /Type /Catalog /Pages 2 0 R >>','','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>'];const kids=[];const pdfstr=t=>String(t).replace(/[\\()]/g,'\\$&').replace(/[\u0100-\uffff]/g,c=>({'–':'-','≥':'>=','≤':'<=','→':'->','·':'·'}[c]||'?'));for(const page of pages){let stream='BT /F1 11 Tf 14 TL 38 '+(h-42)+' Td\n'+page.map((line,i)=>(i?'T* ':'')+'('+pdfstr(line)+') Tj').join('\n')+'\nET';let id=objects.length; kids.push(id+' 0 R');objects.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${w} ${h}] /Resources << /Font << /F1 3 0 R >> >> /Contents ${id+1} 0 R >>`,`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`);}objects[2]=`<< /Type /Pages /Count ${kids.length} /Kids [${kids.join(' ')}] >>`;let out='%PDF-1.4\n',offset=[0];for(let i=1;i<objects.length;i++){offset.push(out.length);out+=`${i} 0 obj\n${objects[i]}\nendobj\n`;}let x=out.length;out+=`xref\n0 ${objects.length}\n0000000000 65535 f \n`+offset.slice(1).map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${objects.length} /Root 1 0 R >>\nstartxref\n${x}\n%%EOF`;return Uint8Array.from(out,c=>c.charCodeAt(0)&255);}
 function wrapText(t,max=88){let lines=[],l='';for(const word of t.split(/\s+/)){if(l&&l.length+word.length+1>max){lines.push(l);l='';}l+=(l?' ':'')+word;}if(l)lines.push(l);return lines;}
 function exportRulesPDF(){let pages=[],head=['NOTENBLATT / Regelwerk V'+rulebook.version,dateNow()+' · '+rulebook.rules.filter(r=>r.active).length+' aktive Regeln',''],lines=[...head];for(const r of rulebook.rules){let block=[ruleNumber(r)+' · '+(r.active?'Aktiviert':'Deaktiviert'),...wrapText(levelOpts[r.level]+' · '+discOpts[r.disc]+' · '+ruleText(r)), ''];if(lines.length+block.length>51){pages.push(lines);lines=[...head];}for(const line of block){if(lines.length>=51){pages.push(lines);lines=[...head];}lines.push(line);}}if(!rulebook.rules.length)lines.push('Keine Regeln vorhanden.');pages.push(lines);download('Notenblatt-Regelwerk-V'+rulebook.version+'.pdf',simplePDF(pages),'application/pdf');}
-const helpSections=[['1. Prüfung erstellen','Datum, Ort, beide Prüfer, Startnummern, Level und Disziplin sind Pflicht. Enter führt zum nächsten Feld. Mit Prüfung starten wird die Prüfung geöffnet.'],['2. Bewerten: Stift und/oder Sprache','E1 erfüllt; E2 weitgehend erfüllt; E3 teilweise erfüllt; E4 nicht erfüllt. E1 ist neutral vorbelegt. E-Feld tippen: E2 → E3 → E4 → E1. Anschließend Kommentar diktieren. Das Mikrofon startet beim Öffnen des Notenblatts automatisch.'],['3. Abschnitt und Kommentar','E-Feld oder Kommentarfeld antippen aktiviert das Diktierziel. Kommentarfeld lange antippen aktiviert Texteingabe. „Kommentar …“ gilt für die gesamte Fahrt.'],['4. Noten und Regelkonformität','Note A/B tippen: leer → 1 → 2 → … → 6 → 1. Alternativ „Note A eins“. Rotes Schild: Regelabweichung; Noten bleiben frei wählbar. DNS über das Drei-Punkte-Menü.'],['5. Bestätigen und bearbeiten','Beide Noten erforderlich. Blau: Bestätigen; Grau: Bestätigt. Standard-E1 wird grün und das Blatt gesperrt. Bei Unsicherheit offen lassen und weiter prüfen. Korrektur über Stiftsymbol oder langes Drücken auf „Bestätigt“.'],['6. Abschließen und exportieren','Offene Bewertungen und Regelabweichungen prüfen. Prüfung beenden, Excel exportieren und Download prüfen. Nach Abschluss gesperrt; Zwischenexport nach Rückfrage.']];
-const speechHelp=[['Bewerten','„Kanten E3, zu flach“ · „Drehen nicht relevant“ · „Kriterium Kanten“'],['Abschnitt / Fahrt','„Abschnitt zwei“ · „Kommentar insgesamt unruhig“'],['Noten','„Note A 4“ · „Note B 5“'],['Steuern','„Bestätigen“ · „Nächster“ · „Letzter“ · „Teilnehmer zwölf“'],['Notenliste','„Notenliste“ öffnet die Liste. Dort ist das Mikrofon aus; Filter und Teilnehmer per Stift auswählen.'],['Mikrofonstatus','Grau: Aus · Orange: Initialisierung/Neustart · Grün: Bereit · Grüne Schallwellen: Sprache · Rot: technischer Fehler']];
+const helpSections=[['1. Prüfung erstellen','Datum, Ort, beide Prüfer, Startnummern, Level und Disziplin sind Pflicht. Enter führt zum nächsten Feld. Mit Prüfung starten wird die Prüfung geöffnet.'],['2. Bewerten: Stift und/oder Sprache','E1 erfüllt; E2 weitgehend erfüllt; E3 teilweise erfüllt; E4 nicht erfüllt. E1 ist neutral vorbelegt. E-Feld tippen: E2 → E3 → E4 → E1. Anschließend Kommentar diktieren. Das Mikrofon startet beim Öffnen des Notenblatts automatisch.'],['3. Abschnitt und Kommentar','E-Feld oder Kommentarfeld antippen aktiviert sofort das zugehörige Diktierziel. Kommentarfeld lange antippen aktiviert Texteingabe. „Kommentar …“ gilt für die gesamte Fahrt.'],['4. Noten und Regelkonformität','Note A/B tippen: leer → 1 → 2 → … → 6 → 1. Alternativ „Note A eins“. Rotes Schild: Regelabweichung; Noten bleiben frei wählbar. DNS über das Drei-Punkte-Menü.'],['5. Bestätigen und bearbeiten','Beide Noten erforderlich. Blau: Bestätigen; Grau: Bestätigt. Standard-E1 wird grün und das Blatt gesperrt. Bei Unsicherheit offen lassen und weiter prüfen. Korrektur über Stiftsymbol oder langes Drücken auf „Bestätigt“.'],['6. Abschließen und exportieren','Offene Bewertungen und Regelabweichungen prüfen. Prüfung beenden, Excel exportieren und Download prüfen. Nach Abschluss gesperrt; Zwischenexport nach Rückfrage.']];
+const speechHelp=[['Bewerten','„Kanten 3“ / „Kanten E3“ / „Kanten X3“ · „Drehen nicht relevant“ · „Kriterium Kanten“'],['Abschnitt / Fahrt','„Abschnitt zwei“ · „Kommentar insgesamt unruhig“'],['Noten','„Note A 4“ · „Note B 5“'],['Steuern','„Bestätigen“ · „Nächster“ · „Letzter“ · „Teilnehmer zwölf“'],['Notenliste','„Notenliste“ öffnet die Liste. Dort ist das Mikrofon aus; Filter und Teilnehmer per Stift auswählen.'],['Mikrofonstatus','Grau: Aus · Orange: Initialisierung/Neustart · Grün: Bereit · Grüne Schallwellen: Sprache · Rot: technischer Fehler']];
 let helpTab='menu';function renderHelp(){let el=$('helpcontent');if(helpTab==='menu'){el.innerHTML='<div class="helpactions"><button id="startTutorial">Tutorial</button><button id="openCheat">Spickzettel</button><button id="cheatPDF">Spickzettel (PDF)</button></div>';$('startTutorial').onclick=startTutorial;$('openCheat').onclick=()=>{helpTab='steps';renderHelp();};$('cheatPDF').onclick=downloadCheat;return;}el.innerHTML=`<div class="seg"><button id="helpSteps" class="${helpTab==='steps'?'selected':''}">Vorgehensweise</button><button id="helpSpeech" class="${helpTab==='speech'?'selected':''}">Sprachbefehle</button></div>${(helpTab==='steps'?helpSections:speechHelp).map(([h,t])=>`<div class="helpblock"><h2>${esc(h)}</h2><p>${esc(t)}</p></div>`).join('')}<button id="helpMenu">Zurück zur Anleitung</button>`;$('helpSteps').onclick=()=>{helpTab='steps';renderHelp();};$('helpSpeech').onclick=()=>{helpTab='speech';renderHelp();};$('helpMenu').onclick=()=>{helpTab='menu';renderHelp();};}
-function downloadCheat(){let a=document.createElement('a');a.href='./Spickzettel-V0.9.5.pdf';a.download='Spickzettel-V0.9.5.pdf';a.click();}
+function downloadCheat(){let a=document.createElement('a');a.href='./Spickzettel-V0.9.6.pdf';a.download='Spickzettel-V0.9.6.pdf';a.click();}
 $('helpBtn').onclick=()=>{helpTab='menu';show('help');};$('rulesBtn').onclick=()=>{ruleDraft=null;show('rules');};
-const tutorialSteps=[['1. Prüfung erstellen','Pflichtfelder ausfüllen. Enter führt zum nächsten Feld. Prüfung starten öffnet die Übungsprüfung.'],['2. Mikrofon aktivieren','Das Mikrofon startet beim Öffnen des Notenblatts automatisch. Bei Bedarf antippen. Grau: aus; Orange: Initialisierung; Grün: bereit; Schallwellen: Sprache; Rot: Fehler.'],['3. Erfüllungsgrade verstehen','E1 erfüllt, E2 weitgehend erfüllt, E3 teilweise erfüllt, E4 nicht erfüllt. E1 ist neutral vorbelegt. Nur Abweichungen aktiv bewerten. E-Feld antippen.'],['4a. Bewertung diktieren','Diktiere: „Kanten E3, zu wenig Kantwinkel“.'],['4b. Bewertung tippen','Kanten E3 antippen und „Zu wenig Kantwinkel“ diktieren. Die ganze Prüfung ist auch ohne Sprache möglich. Kommentarfeld lange antippen für Text.'],['5. Kommentare erfassen','Kurz antippen aktiviert das Diktierziel (hellblauer Rahmen). Lang antippen öffnet die Texteingabe.'],['6. Abschnitt wechseln','„Abschnitt zwei“ diktieren oder Abschnitt antippen.'],['7. Allgemeiner Kommentar','„Kommentar insgesamt zu wenig Dynamik“ diktieren.'],['8. Noten und Regelkonformität','„Note A 3“, „Note B 4“. Noten antippen ist ebenfalls möglich. Rotes Schild: Regelabweichung, keine Sperre. Tippe auf das Schild.'],['9. Bestätigen und navigieren','Beide Noten erforderlich. Blau: offen; Grau: bestätigt und gesperrt. Bei Unsicherheit offen lassen, weiter prüfen. DNS über ⋯.'],['10. Notenliste und Korrekturen','Filter für offene Bewertungen und Abweichungen. Teilnehmer antippen; bestätigte Bewertung per Stift oder langem Drücken auf „Bestätigt“ ändern.'],['11. Abschließen und exportieren','Alle Teilnehmer bestätigt oder DNS. Prüfung beenden, Excel exportieren, Download prüfen. Zwischenexport nach Rückfrage.']];
-function demoExam(){return {id:-9494,release094:true,config:{level:'2',discipline:'technik',split:true,special:true,gradeScale:4,date:dateNow(),ort:'ÜBUNG – Musterort',a:'Prüfer A',b:'Prüfer B',first:12,last:15,description:'Übungsprüfung'},current:12,records:{},ended:false,ruleSnapshot:{version:'Übung',rules:[{id:1,active:true,level:'all',disc:'all',scope:'ride',join:'and',note:4,conditions:[{target:'kanten',countOp:'ge',count:1,grade:3,gradeOp:'ge'}]}]}};}
+const tutorialSteps=[['1. Prüfung erstellen','Pflichtfelder ausfüllen. Enter führt zum nächsten Feld. Prüfung starten öffnet die Übungsprüfung.'],['2. Mikrofon aktivieren','Das Mikrofon startet beim Öffnen des Notenblatts automatisch. Bei Bedarf antippen. Grau: aus; Orange: Initialisierung; Grün: bereit; Schallwellen: Sprache; Rot: Fehler.'],['3. Bewertungsprinzip verstehen','Erfüllungsgrade, Fahrabschnitte und Bestätigung auf einen Blick.'],['4. Erfüllungsgrade auswählen','Tippe auf ein E-Feld: E2 → E3 → E4 → E1. Das Kommentarfeld wird sofort zum Diktierziel.'],['5a. Bewertung diktieren','Diktiere: „Kanten drei“, „Kanten E drei“ oder „Kanten X drei“. Mehrere Kriterien können direkt hintereinander gesprochen werden.'],['5b. Bewertung tippen','Kanten E3 antippen und „Zu wenig Kantwinkel“ diktieren. Die ganze Prüfung ist auch ohne Sprache möglich. Kommentarfeld lange antippen für Text.'],['6. Kommentare erfassen','Kurz antippen aktiviert das Diktierziel (hellblauer Rahmen). Lang antippen öffnet die Texteingabe.'],['7. Abschnitt wechseln','„Abschnitt zwei“ diktieren oder Abschnitt antippen.'],['8. Allgemeiner Kommentar','„Kommentar insgesamt zu wenig Dynamik“ diktieren.'],['9. Noten und Regelkonformität','„Note A 3“, „Note B 4“. Noten antippen ist ebenfalls möglich. Rotes Schild: Regelabweichung, keine Sperre. Tippe auf das Schild.'],['10. Bestätigen und navigieren','Beide Noten erforderlich. Blau: offen; Grau: bestätigt und gesperrt. Bei Unsicherheit offen lassen, weiter prüfen. DNS über ⋯.'],['11. Notenliste und Korrekturen','Filter für offene Bewertungen und Abweichungen. Teilnehmer antippen; bestätigte Bewertung per Stift oder langem Drücken auf „Bestätigt“ ändern.'],['12. Abschließen und exportieren','Alle Teilnehmer bestätigt oder DNS. Prüfung beenden, Excel exportieren, Download prüfen. Zwischenexport nach Rückfrage.']];
+function demoExam(){return {id:-9494,config:{level:'2',discipline:'technik',split:true,special:true,gradeScale:4,date:dateNow(),ort:'ÜBUNG – Musterort',a:'Prüfer A',b:'Prüfer B',first:12,last:15,description:'Übungsprüfung'},current:12,records:{},ended:false,ruleSnapshot:{version:'Übung',rules:[{id:1,active:true,level:'all',disc:'all',scope:'ride',join:'and',note:4,conditions:[{target:'kanten',countOp:'ge',count:1,grade:3,gradeOp:'ge'}]}]}};}
 function startTutorial(){if(tutorial)return;stopMic();tutorial={real:exams,step:0,expanded:true};tutorialLogs=[];exams=[];session=null;detailsExam=null;resultDraft=null;editingDetails=false;document.documentElement.classList.add('tutorial-active');$('tutorialPanel').hidden=false;$('tutorialFoot').hidden=false;gotoTutorial(0);}
 function ensureDemo(){if(!session){session=exams[0]||demoExam();if(!exams.length)exams=[session];}return session;}
-function gotoTutorial(n){if(!tutorial)return;if(n===0||n>=10||screen!=='eval')stopMic();if($('modal').open)closeModal();resultDraft=null;editingDetails=false;detailsExam=null;tutorial.step=n;tutorial.expanded=true;if(n===0){$('newExam').click();const p=demoExam();config={...p.config};for(const id of ['date','ort','a','b','first','last','description'])$(id).value=p.config[id];$('applyRules').checked=true;show('setup');}else {const p=ensureDemo();if(!p.ruleSnapshot)p.ruleSnapshot=demoExam().ruleSnapshot;if(n<10){if(p.ended)p.ended=false;if(screen!=='eval'||session!==p)openExam(p,'eval');else render();}else{if(n===11){for(const num of seqFor(p)){if(!p.records[num]?.confirmed&&!p.records[num]?.absent){const r=p.records[num]||empty();r.notes={A:4,B:4};r.confirmed=true;for(let s=1;s<=sections(p.config);s++)for(const k of keys(p.config))if(!r.cells[`${s}:${k}`]?.grade)r.cells[`${s}:${k}`]={grade:'E1',comment:'',auto:true};p.records[num]=r;}}}openExam(p,'list');}}renderTutorialPanel();}
-function renderTutorialPanel(){if(!tutorial)return;let n=tutorial.step;$('tutorialToggle').innerHTML=`<span>Übung · ${esc(tutorialSteps[n][0])}</span><span>${n+1}/12 ${tutorial.expanded?'⌃':'⌄'}</span>`;$('tutorialText').textContent=tutorialSteps[n][1]+(n===11?' Für diesen Schritt werden offene Übungsbewertungen beispielhaft bestätigt.':'');$('tutorialText').hidden=!tutorial.expanded;$('tutorialBack').disabled=n===0;$('tutorialNext').textContent=n===11?'Fertig':'Weiter ›';}
-$('tutorialToggle').onclick=()=>{tutorial.expanded=!tutorial.expanded;renderTutorialPanel();};$('tutorialBack').onclick=()=>gotoTutorial(Math.max(0,tutorial.step-1));$('tutorialNext').onclick=()=>tutorial.step===11?exitTutorial():gotoTutorial(tutorial.step+1);$('tutorialExit').onclick=exitTutorial;
+function gotoTutorial(n){if(!tutorial)return;if(n===0||n===2||n>=11||screen!=='eval')stopMic();if($('modal').open)closeModal();resultDraft=null;editingDetails=false;detailsExam=null;tutorial.step=n;tutorial.expanded=true;if(n===0){$('newExam').click();const p=demoExam();config={...p.config};for(const id of ['date','ort','a','b','first','last','description'])$(id).value=p.config[id];show('setup');}else if(n===2){show('principles');const c={...demoExam().config};const r=empty();r.cells={'1:kanten':{grade:'E2'},'2:kanten':{grade:'E3'}};const tmp=document.createElement('div');tmp.innerHTML=renderSheet(c,r,12,true);const head=tmp.querySelector('.tablehead');head.querySelector('.participant').innerHTML='';const row=tmp.querySelector('.code[data-cell="1:kanten"]').closest('.criterion');head.querySelectorAll('button').forEach(b=>b.disabled=true);row.querySelectorAll('button').forEach(b=>b.disabled=true);$('principleMini').replaceChildren(head,row);}else {const p=ensureDemo();if(!p.ruleSnapshot)p.ruleSnapshot=demoExam().ruleSnapshot;if(n<11){if(p.ended)p.ended=false;if(screen!=='eval'||session!==p)openExam(p,'eval');else render();}else{if(n===12){for(const num of seqFor(p)){if(!p.records[num]?.confirmed&&!p.records[num]?.absent){const r=p.records[num]||empty();r.notes={A:4,B:4};r.confirmed=true;for(let s=1;s<=sections(p.config);s++)for(const k of keys(p.config))if(!r.cells[`${s}:${k}`]?.grade)r.cells[`${s}:${k}`]={grade:'E1',comment:'',auto:true};p.records[num]=r;}}}openExam(p,'list');}}renderTutorialPanel();}
+function renderTutorialPanel(){if(!tutorial)return;let n=tutorial.step;$('tutorialToggle').innerHTML=`<span>TUTORIAL · ${esc(tutorialSteps[n][0])}</span><span>${n+1}/13 ${tutorial.expanded?'⌃':'⌄'}</span>`;$('tutorialText').textContent=tutorialSteps[n][1]+(n===12?' Für diesen Schritt werden offene Übungsbewertungen beispielhaft bestätigt.':'');$('tutorialText').hidden=!tutorial.expanded;$('tutorialBack').disabled=n===0;$('tutorialNext').textContent=n===12?'Fertig':'Weiter ›';}
+$('tutorialToggle').onclick=()=>{tutorial.expanded=!tutorial.expanded;renderTutorialPanel();};$('tutorialBack').onclick=()=>gotoTutorial(Math.max(0,tutorial.step-1));$('tutorialNext').onclick=()=>tutorial.step===12?exitTutorial():gotoTutorial(tutorial.step+1);$('tutorialExit').onclick=exitTutorial;
 function exitTutorial(){if(!tutorial)return;stopMic();if($('modal').open)closeModal();exams=tutorial.real;tutorial=null;tutorialLogs=[];session=null;resultDraft=null;detailsExam=null;editingDetails=false;document.documentElement.classList.remove('tutorial-active');$('tutorialPanel').hidden=true;$('tutorialFoot').hidden=true;show('management');}
-// A previously confirmed but explicitly uncertain result in an open exam becomes open.
-// Closed exams and historical U values remain intact; no grade is altered.
-{let next=clone(exams),changes=[];for(const p of next)if(!p.ended&&!p.migrated094){let changed=false;for(const [n,r] of Object.entries(p.records||{}))if(r.uncertain&&!r.absent){r.confirmed=false;r.legacyUncertain=true;r.uncertain=false;changes.push({session:p.id,participant:Number(n),type:'manual',raw:'V0.9.4: bisherige U-Markierung in offene Bewertung übernommen',result:'Migration'});changed=true;}if(changed)p.migrated094=true;}if(changes.length&&persistExams(next))for(const e of changes)appendLog(e);}
-
 function welcomeChoice(tut){prefs.alwaysApp=$('alwaysApp').checked;try{localStorage.setItem(PREF,JSON.stringify(prefs));}catch{toast('Einstellung konnte nicht gespeichert werden');}if(tut)startTutorial();else show('management');}
 $('welcomeApp').onclick=()=>welcomeChoice(false);$('welcomeTutorial').onclick=()=>welcomeChoice(true);
 show(prefs.alwaysApp?'management':'welcome');
+if(resetStorageError){storageFailed=true;$('saveerror').hidden=false;toast('Reset fehlgeschlagen – bitte Speicher prüfen');}
+logReady.then(db=>{if(!db)warnLog();});
 </script></body></html>
