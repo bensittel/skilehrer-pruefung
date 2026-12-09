@@ -1,0 +1,13 @@
+Notenblatt V0.9.28 – Änderungen gegenüber V0.9.27
+
+- Keine Prüfungsmigration: eigener Prüfungsspeicher und eigene Protokolldatenbank. Vorherige Prüfungsdaten werden nicht gelöscht. Einstellungen, Regelwerk, Fachbegriffe und Themenbibliothek behalten ihre bisherigen Schlüssel (gleiche Website-Adresse erforderlich).
+- Motorik und Methodik: Startnummer ist zugleich antippbarer Startstatus (grün / rot durchgestrichen).
+- Lehrprobe: Chart bleibt an erster Stelle, darunter + Aufgabe / + Variation, Intro, Bewertung einzelner Aufgaben und Bewertung der Lehrprobenführung.
+- Intro: Start-Weg-Ziel, Motivation, Schwerpunkte, jeweils E1–E4 und eigener Kommentar; drei Werte auch in der kompakten Ansicht.
+- Neue Kriterienbezeichnungen; einzeilige Titel und bündige Ex-Felder; allgemeiner Kommentar bei der Lehrprobenführung bleibt erhalten.
+- Chart: Rot/Gelb/Grün/Gelb/Rot, dezente Übergänge, grüner Bereich +/-0,065 (zuvor +/-0,13); gelb bis +/-0,26. Grenzen sind illustrative Annahmen, nicht offiziell kalibrierte Werte. Farbstreifen werden aus Punktposition berechnet. Keine zusätzlichen permanenten Ringe.
+- Bestehende Chartpunkte: erst nach 500 ms Halten verschiebbar, temporäre visuelle Rückmeldung, Vibration wenn unterstützt.
+- Separate interaktive Tutorials; Motorik mit schematischer Level-Grafik ohne Noten, Methodik mit eigenem Übungsablauf und -daten. Alter Motorik-PDF-Spickzettel bleibt unverändert.
+- Offline-Spracherkennung: optionales lokales deutsches Sprachpaket unter Anleitung einrichten, nur bei unterstützter Browser-API. Online-Erkennung bleibt Fallback; keine Garantie für lokale Erkennung auf allen Geräten.
+
+Prüfung: JavaScript-Syntax; Chromium-DOM-Test mit simuliertem localStorage (320 und 390 px), Tutorials, isolierter Prüfungsschlüssel, Verschiebeschutz, Exporterzeugung, Intro-Kommentare. Lokaler Webserver und Datei-Navigation in Testumgebung blockiert; daher kein vollständiger Test des Service Workers, der dauerhaften IndexedDB-Speicherung, echter Mikrofone oder des installierten Offlinebetriebs. Keine physische iOS-/Android-Prüfung.
