@@ -1,0 +1,17 @@
+Notenblatt V0.9.31 – 09.12.2026
+Basis: V0.9.30
+
+Änderungen:
+- Notenliste Lehrprobe: vollständiges Lernziel in Lernebenenfarbe unter der Notenzeile, beliebig umbrechend. Antippen öffnet den Teilnehmer. Motorik unverändert.
+- Notenblatt Lehrprobe: Thema innerhalb bestehender Kopfzeile, höchstens zwei Zeilen, Ellipse bei Überlänge. Antippen öffnet die vollständige Aufgabenstellung mit bisheriger Editiermöglichkeit und Schaltfläche zum Diktieren.
+- Aufgabe/Variation: nur ein sichtbares Titelfeld direkt in der geöffneten Titelzeile, automatisch aktives Diktierziel nach Platzierung. Im Chart erscheint erst ein tatsächlich erfasster Titel.
+- Verschieben von Chartpunkten: Ausgangspunkt einschließlich Titel während des Ziehens auf 20 % Deckkraft. Bewegte Vorschau vollständig sichtbar; bei Loslassen/Abbruch wird die Vorschau entfernt. Long Press, Fingerabstand und Undo unverändert.
+- + Aufgabe und + Variation: Blau (#2563b5), aktiver Platzierungsmodus Grün (#16803c); Undo bleibt dezent. Tutorialtexte aktualisiert.
+
+Speicherung:
+- Prüfungen: notenblatt-v0931-exams, Protokolle: notenblatt-protokoll-v0931.
+- Keine Migration oder Löschung der bisherigen Prüfungen oder Protokolle. Gemeinsame Einstellungen, Regelwerk, Fachbegriffe und LP-Themen behalten ihre bisherigen Schlüssel (gleiche Hosting-Adresse vorausgesetzt).
+- Service-Worker-Cache: ski-pruefung-v0931.
+
+Geprüft: JavaScript-Syntax; Chromium-Ansichten bei 320/390/430 px; identische Kopfzeilenhöhe bei kurzem und langem Thema; vollständige Themenanzeige und Navigation auf der Notenliste; Aufgabenplatzierung und einmaliger Titel-Diktierzielwechsel mit simuliertem Sprachtext; blaue/grüne Buttons; Ziehen, Loslassen und Abbruch; Motorik ohne Themenzeilen; isolierter Prüfungsspeicher mit simuliertem localStorage. Keine JavaScript-Ausnahme im Test.
+Nicht geprüft: echte Spracherkennung, physische Geräte, dauerhafte IndexedDB-Speicherung, Service-Worker/Offlinebetrieb (lokaler HTTP-Zugriff in Testumgebung blockiert), vollständige Regression aller Prüfungsabläufe. PDF-Spickzettel unverändert.
