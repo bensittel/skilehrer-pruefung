@@ -1,0 +1,33 @@
+Notenblatt V0.9.32
+Basis: V0.9.31
+
+Prüfungsdetails und Notenliste:
+- Startnummernbereich und einzelne Startnummern als zwei unterstrichene Tabs statt Aktionsbuttons.
+- Methodik: Note und Bestätigt (Überschrift und Werte) rechtsbündig.
+
+Methodik-Notenblatt:
+- Intro startet neutral ohne vorausgewähltes Diktierziel. Kriterien können ausdrücklich genannt oder angetippt werden.
+- Roter Button „Intro stoppen“, anschließend grüner Button „Bewertung bestätigen“.
+- Bewertung LP-Teile statt Bewertung einzelner Aufgaben. Beide Abschnittstitel größer; alle Chevron-Symbole einheitlich 18 px.
+- Zusätzliche 8 px zwischen Chartbuttons und LP-Führung.
+- Notenbereich nach Stopp fest oberhalb der unteren Navigation, unabhängig vom Scrollen.
+- Bestätigungsbuttons der vier Bewertungsbereiche nach Bestätigung ohne Platzhalter ausgeblendet. Bei Änderung der Bewertung erscheinen sie erneut.
+
+Chart:
+- Kein Außenrahmen, kein weißer Rand, keine Minutenzahlen.
+- Gedeckte Rosé-/Sand-/Jadetöne (#efd6da, #f6e8c9, #d3eae0); symmetrische grüne Zone von ±6,5 auf ±10 Prozentpunkte verbreitert, äußere Grenze ±26 Prozentpunkte unverändert. Gelbe Zonen entsprechend schmaler; Listenmarkierung nutzt die gleichen Grenzwerte.
+- Minutenstriche innen, ohne Anfangs- und Endstrich; Fünf-Minuten-Striche länger.
+- „Start-Weg-Ziel“ klein oben mittig, „Zeit (min)“ klein unten mittig, „Anforderung“ rechts etwas unterhalb der Mitte.
+- Aktuelle Zeitlinie blau gestrichelt (#2563b5), diagonale Ideallinie weiterhin grün gestrichelt.
+- Keine Verbindungslinie zwischen Aufgabenpunkten. SVG-Koordinaten entsprechen der tatsächlichen Chartgröße; unverzerrte Titel und Punkte, dieselbe Geometrie bei Platzierung und Verschiebung.
+
+Codebereinigung:
+- Gemeinsame Definition für Chartfarben und Grenzwerte, gemeinsame Koordinatenberechnung, einheitliche Chevron-Komponente. Nicht mehr genutzte Methodik-Hilfsfunktion, CSS-Regeln und überholte Notenbereichslogik entfernt. Kein vollständiger Refactor der übrigen App.
+- Tutorialtexte angepasst, Motorik-Bewertungslogik und -Layout unverändert.
+
+Speicherung:
+- Prüfungen: notenblatt-v0932-exams; Protokolle: notenblatt-protokoll-v0932; Cache: ski-pruefung-v0932.
+- Keine Migration oder Löschung alter Prüfungen/Protokolle. Gemeinsame Einstellungen, Regelwerk, Fachbegriffe und LP-Themen nutzen weiterhin ihre bisherigen Schlüssel (gleiche Hosting-Adresse vorausgesetzt).
+
+Geprüft: JavaScript-Syntax (App und Service Worker); Chromium mit simuliertem localStorage: alter Prüfungsspeicher unangetastet, Tabs, Rechtsausrichtung, neutraler Intro-Start, explizite Kriterienbewertung mit simuliertem Sprachtext, Intro-Stopp und Bestätigungsbuttons, Notenbereich und Noteneingabe, Motorik ohne Methodik-Notenbereich, Charts bei 320/390/430 px, gleiche Skalierung beider Achsen, 15/20-Minuten-Markierungen, Farbe der Zeitlinie und 18-px-Chevrons. Keine JavaScript-Ausnahme in diesen Tests.
+Nicht geprüft: echte Spracherkennung, vollständige Regression aller Abläufe einschließlich Drag/Undo, physische Geräte, IndexedDB und Offlinebetrieb. Lokaler HTTP-Zugriff in Testumgebung blockiert, daher simuliertes localStorage und direkte HTML-Browsertests. PDF-Spickzettel unverändert.
