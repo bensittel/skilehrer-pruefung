@@ -1,0 +1,19 @@
+Notenblatt V0.9.33
+Basis: V0.9.32
+
+Methodik:
+- Abschließende Notenbestätigung öffnet LP-Führung nicht mehr automatisch; der aktuelle Auf-/Einklappzustand bleibt erhalten.
+- Beim Stoppen der Lehrprobe öffnet sich die LP-Führung weiterhin automatisch. Nach eigener Bestätigung klappt sie ein. Beim erneuten Aufrufen eines bereits bewerteten Teilnehmers bleibt eine bestätigte LP-Führung zunächst eingeklappt.
+- Bewertung LP-Teile bleibt permanent sichtbar. Überschrift ohne Chevron oder Buttonfunktion. Einzelne Aufgaben/Variationen, Intro und LP-Führung bleiben auf-/einklappbar.
+- Abstand zwischen Stoppuhr und Pause-Button um 6 px erhöht (Gesamtabstand 10 px). Kopfzeilenhöhe und Buttonabmessungen unverändert.
+
+Codebereinigung:
+- Nicht mehr erforderliche Zustandsvariable der LP-Teile und zugehörige Umschalt-, Reset- und Renderinglogik entfernt. Überschrift als semantisches h2. Überholte CSS-Klasse für Aufgabenzähler entfernt. Tutorialtexte aktualisiert.
+- Gezielte Bereinigung der betroffenen Bereiche; kein vollständiger Umbau der App. Motorik unverändert.
+
+Speicherung:
+- Prüfungen: notenblatt-v0933-exams; Protokolle: notenblatt-protokoll-v0933; Cache: ski-pruefung-v0933.
+- Keine Migration oder Löschung alter Prüfungen/Protokolle. Gemeinsame Einstellungen, Regelwerk, Fachbegriffe und LP-Themen nutzen weiterhin ihre bisherigen Schlüssel (gleiche Hosting-Adresse vorausgesetzt).
+
+Geprüft: JavaScript-Syntax (App und Service Worker); Chromium mit simuliertem localStorage: alter V0.9.32-Prüfungsspeicher unangetastet, Intro- und Aufgaben-/Variationsbestätigung, Stopp über Sicherheitsdialog, dauerhaft sichtbare LP-Teile, LP-Führung nach eigener und abschließender Bestätigung geschlossen, erneutes Aufrufen eines bestätigten Teilnehmers, manuelles Öffnen/Schließen einzelner LP-Teile, fester Notenbereich, 10 px Abstand Stoppuhr/Pause ohne horizontalen Überlauf bei 320/390/430 px, Chartmarkierungen 15/20 Minuten, Startnummern-Tabs und Motorik-Wechsel. Keine JavaScript-Ausnahme in diesen Tests.
+Nicht geprüft: echte Spracherkennung, vollständige Regression aller Abläufe, physische Geräte, IndexedDB und Offlinebetrieb. PDF-Spickzettel unverändert.
