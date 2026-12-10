@@ -1,0 +1,10 @@
+Notenblatt V0.9.35 TEST — Experimentelle Bewertung
+Referenz: V0.9.34 (unverändert).
+
+Motorik (zwei Abschnitte): gemeinsames E1–E4-Raster, Abschnitt 1 oben/2 unten je Kriterium. Separate Bewertungen und Richtungspfeile; Abschnittsziffern antippbar, gemeinsamer Gruppenkommentar rechts. Alle Ex-Spalten bündig. Ein Abschnitt unverändert. Sprachbefehle z. B. „Tempo eins E2 zu schnell“, „Tempo zwei E3 zu langsam“, „Korridor zwei E3 zu schmal“, „Aufgabe zwei E3 ...“. „Tempo zwei“ wählt in einer Prüfung mit zwei Abschnitten das Diktierziel, keine Bewertung. „Tempo eins E2 zu schnell, zwei E3 zu langsam“ ebenfalls unterstützt. E explizit nennen. Bestehende Prüfungslogik, Pflichtkommentare und Einzelnoten bleiben erhalten.
+
+Methodik: eine Gesamtbewertung E1–E4 pro Aufgabe/Variation; antippbare und sprachlich wählbare Kommentarreferenzen Aufgwahl, Orga, Verm, Demo. „E2“ oder „Bewertung E2“ setzt den Gesamt-Ex; Kriterium nennen, um Kommentarziel zu setzen. Kriterien nicht separat bewerten. Freier Kommentar durch Tippen ins Kommentarfeld. Ein farbiges Ex in der eingeklappten Zeile; E1 bei Bestätigung ohne explizite Bewertung. Intro und LP-Führung unverändert. Excel-Ausgabe enthält den Gesamt-Ex und die einzelnen Kommentarreferenzen.
+
+Keine Migration. Prüfungsspeicher notenblatt-v0935-exams, Protokoll-Datenbank notenblatt-protokoll-v0935, Cache ski-pruefung-v0935. Einstellungen, Regelwerk, Fachbegriffe und Themenbibliothek bleiben gemeinsam. Unterlagen und Tutorial bleiben auf Stand V0.9.34 und wurden nicht aktualisiert; nicht als Bedienungsanleitung für die neuen Funktionen verwenden.
+
+Tests: Chromium mit simuliertem localStorage, 320/390/430 px Motorik-Raster; synthetische Sprachtranskripte, Methodik-Referenzen und Bestätigung, Variation und Excel-Daten. Keine echte Mikrofon-/Offline-/Hardware- oder dauerhafte Speicherprüfung. Die kleinen Motorik-Teilflächen (27 px Höhe auf Smartphone) sind im Praxistest zu prüfen.
