@@ -1,0 +1,10 @@
+Notenblatt V0.9.34 — Dokumentation und Methodik-Notenliste
+
+- Methodik: Noten und Bestätigungsstatus rechtsbündig; Lernziel vollständig unterhalb der Notenzeile. Motorik unverändert.
+- Tutorials Motorik (13 Schritte) und Methodik (15 Schritte) aktualisiert.
+- Integrierte Spickzettel nach Motorik/Methodik getrennt, jeweils Vorgehensweise und Sprachbefehle.
+- Zwei A6-Spickzettel (je 2 Seiten), zwei bebilderte A4-Prüferanleitungen und gemeinsamer A4-Prozessflow. Alte PDF-Version entfernt; alle neuen PDF-Dateien im Service-Worker-Assetverzeichnis.
+- Eigener Prüfungsspeicher notenblatt-v0934-exams und Protokoll-Datenbank notenblatt-protokoll-v0934. Keine Migration und keine Löschung früherer Prüfungen. Gemeinsame Einstellungen, Fachbegriffe, Regeln und LP-Themen unverändert.
+
+Prüfung: JavaScript-Syntax; alle 28 Tutorial-Ansichten programmatisch im Chromium aufgerufen, Anleitungstabs geprüft; Methodik-Tabellen bei 320, 390, 430 px für Einzel- und Doppelnoten geprüft; PDF-Seiten gerendert und visuell geprüft; ZIP-Integrität und Asset-Pfade geprüft.
+Grenzen: simuliertes localStorage; HTTP-Zugriff in Testumgebung blockiert. Keine Prüfung von Service Worker/Offline, echter Spracherkennung, dauerhafter Protokollspeicherung, vollständiger interaktiver Regression oder Smartphone-Hardware.
