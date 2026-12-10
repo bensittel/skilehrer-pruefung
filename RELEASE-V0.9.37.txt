@@ -1,0 +1,22 @@
+NOTENBLATT V0.9.37 – Testversion
+Referenz: V0.9.34 bleibt unverändert. Basis: V0.9.36.
+
+Motorik
+- Weiße Rahmen nur um betroffene Ex bei fehlendem kriterienspezifischem Pflichtkommentar; keine Zusatzbuttons. Gestrichelte Diktierzielmarkierung bleibt.
+- Kommentarfeld immer rechts, auch ohne Abschnittwechsel. Ex durchgehend bündig. Abschnittsnummern 1. / 2.; dezente Trennlinien zwischen Doppelreihen. Noten unten.
+- Level 1: übermittelte offizielle Aufgabenstellung und vollständige Anforderungen/Kriterien in den Prüfungsdetails. Abschnittwechsel automatisch; Reihenfolge S3–S5/M8–M13 oder umgekehrt. Bestehende Bewertungssystematik unverändert; weitere individuelle Anforderungen werden vom Prüfer ergänzt.
+
+Methodik
+- Intro, Aufgaben und Variationen je eine ganzheitliche Bewertung. Intro-Referenzen SWZ, Mot, SP, A/F; Unterrichtsführung weiterhin acht Kriterien.
+- Unterrichtsverlauf oben, Unterrichtsführung darunter; beide manuell einklappbar. Verlauf zeigt bei Einklappen je LP-Teil ein Ex mit Symbol. Einheitliche 21×21-Pixel-Zusammenfassungen. Intro: Beginn 00:00 links, Dauer einmal rechts, Abstand zur Bewertung. 
+- +A gefüllt, +V weiß umrandet; blau bereit, grün aktiv. 30×30 px unten rechts, 16px Undo-Pfeil. Keine Texte zu leicht/schwer. 12px Abschnittsabstand.
+- Notenliste: Noten und Bestätigungsstatus rechts am Rand; bei Staatlich Status rechts der Gesamtnote.
+- Themenübersicht: Teilnehmertext/Startnummer für Fotoansicht antippen, vorheriger/nächster Teilnehmer. Level 1 zeigt beide Themen. Gemeinsame Standardtextteile nur einmal; individuelle Anforderungen bleiben. Kompakte endgültige Themenauswahl.
+
+Sprache und Dokumentation
+- Lexikon-Nachbearbeitung ersetzt „macht“ nicht durch M8. M acht bleibt möglich. Wenn die native Spracherkennung bereits M8 liefert, ist eine Verwechslung weiterhin möglich.
+- Integrierte Anleitung, 13 Motorik- und 15 Methodik-Tutorialschritte aktualisiert. Zwei A6-Spickzettel, zwei A4-Prüferanleitungen und gemeinsamer Prozessflow neu erstellt. Alte PDFs nicht enthalten.
+- Prüfungen/Protokolle getrennte Schlüssel v0937, keine Migration. Gemeinsame Einstellungen, Fachbegriffe, Themen und Regelwerk behalten ihre Schlüssel.
+
+Geprüft mit simuliertem Browserspeicher: Syntax, Motorik-Ex-Ausrichtung 320/390/430 px, Pflichtkommentar-Markierung, Level-1-Standardaufgabe und Abschnittsreihenfolge, Fotoansicht mit Navigation, simulierte Intro-Sprachbefehle und Kommentarzuordnung, zusammengefasste Ex, 30px-Chartbuttons, Notenliste, LP-Exporttext, Aufruf aller Tutorial-Schritte. PDF-Seiten gerendert und visuell kontrolliert.
+Nicht geprüft: echte Spracherkennung, vollständige interaktive Tutorial-Durchläufe, alle Chartaktionen, physische Geräte, Service Worker/Offline, dauerhafte Protokollspeicherung, vollständige Excel-Datei-Regression. Bei sehr kleinen Displays und individuell langen Texten ist Scrollen weiterhin möglich.
