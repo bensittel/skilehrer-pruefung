@@ -1,0 +1,16 @@
+Notenblatt V0.9.36 TEST
+Basis V0.9.35; V0.9.34 bleibt unveränderte Referenz.
+
+Motorik: Bei zwei Abschnitten berühren sich die Teilflächen. Oben gerundet/unten flach für Abschnitt 1, umgekehrt für Abschnitt 2; schmale Trennlinie. Bewertungszeichen und Pfeile in getrennten Layoutspalten; bei kleinen Displays wird das Zeichen im Pfeilfeld etwas kleiner. Getrennte Daten, bündiges Raster, Gruppenkommentare und Pflichtkommentare bleiben erhalten.
+
+Methodik: Ganzheitlicher Ex je Aufgabe/Variation im Raster von Intro/LP-Führung; Bewertung links, zwei Zeilen Kommentarreferenzen (Aufgabe, Organisation, Vermittlung, Demo), gemeinsamer Kommentar rechts. Auf sehr schmalen Displays gilt der vorhandene responsive Umbruch. Kurzreferenzen im Kommentar unverändert: Aufgwahl, Orga, Verm, Demo. Ein Gesamt-Ex im eingeklappten Zustand.
+
+Darstellung: Auf dem Notenblatt ersetzt das Drei-Punkte-Menü die direkte Design-Umschaltung; Hell/Dunkel bleibt dort wählbar. E1–E4 oder ++ / + / − / −−, dauerhaft gespeichert; Standard E1–E4. Interne Daten und Excel weiter E1–E4. Beide Sprachvarianten; „Tempo eins Doppelminus zu schnell“, „Tempo zwei Minus zu langsam“, „Kanten Plus“, „Doppelminus“ als Gesamtbewertung im ausgewählten LP-Teil. Plus/Minus in Bewertungsbefehlen sind jetzt Erfüllungsgrade, Richtung eindeutig als „zu schnell/langsam/breit/schmal“ oder Pfeilrichtung nennen. Echte Spracherkennung nicht getestet.
+
+Prüfungsdetails: Überschrift Prüfungsdaten; Lehrprobenvergabe unmittelbar über Prüfung speichern. App-interne Bestätigungsdialoge statt expliziter Browser-confirm-Abfragen.
+
+Level 1 Lehrprobe: ein grünes und ein blaues Thema je Teilnehmer, je Lernebene gleichmäßig verteilt. Einzel-/Sammelauslosung und manuelle Zuweisung. Auswahl eines der zwei Themen durch den Prüfer am Notenblatt vor dem Start (manuell; kein automatischer 15-Minuten-Timer). Beide Themen auf der Notenliste bis zur Festlegung, anschließend nur das gewählte Thema. Excel enthält gewähltes Thema, beide verlosten Themen und Zeitpunkt der Festlegung. Eine Lehrprobe, eine Note. Level 2/3/Staatlich weiterhin jeweils ein Thema. Vor dem Start kann das festgelegte Thema nochmals gewählt werden, nach dem Start nicht mehr. Die Verlosung eines bereits festgelegten Teilnehmers ist gesperrt.
+
+Keine Prüfungsmigration: notenblatt-v0936-exams, notenblatt-protokoll-v0936, ski-pruefung-v0936. Gemeinsame Einstellungen, Regelwerk, Fachbegriffe und Themenbibliothek bleiben erhalten. Tutorial und PDF-Schulungsunterlagen bewusst auf V0.9.34 belassen. Nicht als Anleitung für die neuen Testfunktionen verwenden.
+
+Tests: Chromium mit simuliertem localStorage; 320/390/430 px Motorik; gemessener Abstand zwischen Doppelminus und Pfeil ca. 3,8–4,5 px; Wechsel der Skala über Menü ohne Bewertungsverlust; LP-Kommentarreferenz und Gesamt-Ex samt Zusammenfassung; 20 Level-1-Teilnehmer mit 40 Themen, Festlegung und Exportdaten; Level-2-Sammelauslosung im App-Dialog; JavaScript-Syntax; ZIP-Integrität. Kein Test mit echtem Mikrofon, Smartphone, Service Worker oder dauerhaftem IndexedDB-Speicher. Weitere Regressionen (u.a. alle Einzel-/Neuauslosungsvarianten, lange Themen, Korrekturmodus und Exportdatei in Excel) stehen aus.
