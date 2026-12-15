@@ -73,3 +73,25 @@ dialog::backdrop{background:#0009}dialog h2,dialog h3{font-size:20px;line-height
 dialog .close67{position:absolute;right:8px;top:8px;width:34px;height:34px;min-height:34px;border:0;background:transparent;font-size:22px;color:var(--fg);padding:0}
 dialog:has(canvas){width:min(calc(100vw - 12px),650px);max-width:calc(100vw - 12px)}
 @media(max-width:350px){#sheet.lpSheet .lpSectionWrap954 .lpSectionTitle937{font-size:16px!important}#listrows .name66{font-size:12px}#listrows .name66 small{font-size:10px}}
+
+/* Specificity reset for legacy light-mode and speech selectors. */
+:root.light #sheet.lpSheet .lp-active929{background:var(--selection67);box-shadow:none}
+:root.light #sheet.lpSheet .lp-active929:has(.dictation-focus),:root.light #sheet.lpSheet .lp-active929:has([data-ready63]){background:transparent;box-shadow:none}
+#sheet .motorSecNums935 button.selected{background:var(--selection67);color:var(--fg);box-shadow:none;border:1px solid var(--line)}
+#sheet .motorSecNums935 button.selected:has(~[data-ready63]),#sheet .motorSecNums935 button.selected[data-ready63]{background:var(--panel)}
+#sheet .motorGroup930:has(.groupComment930[data-ready63]) .motorSecNums935 button.selected{background:var(--panel)}
+#sheet .compactClock67 .qArea961{vector-effect:non-scaling-stroke}
+#sheet.mixed099 .turnRow940:not(.turnOff941){grid-template-columns:100px minmax(0,1fr);min-height:94px;max-height:112px;flex:1 0 94px}
+#sheet .matrix65 .clock65{min-height:94px}
+#sheet .comment099,#sheet .fit099{font-size:14px!important;line-height:1!important;font-weight:400!important;overflow:auto}
+#listview:not(.lpTopics931) .listtable th.nrcol{width:34%}
+#listview:not(.lpTopics931) .listtable th.confcol,#listview:not(.lpTopics931) .listtable th.statecol{width:13%}
+#listview:not(.lpTopics931) #listrows tr td:first-child{display:table-cell;text-align:left;vertical-align:middle;white-space:normal}
+#listview:not(.lpTopics931) #listrows tr td:first-child b{margin-right:5px;vertical-align:middle}
+#listrows .name66{white-space:normal;word-break:normal;overflow-wrap:anywhere}
+#sheet.lpSheet .introEdit67{min-height:34px;margin:4px 3px;align-self:stretch}
+#sheet.lpSheet .topicChoice66 .topicColor930{color:inherit}
+#sheet.lpSheet .topicChoice66 .topicColor930[data-le="Grün"]{color:#55c878}
+#sheet.lpSheet .topicChoice66 .topicColor930[data-le="Blau"]{color:#60a5fa}
+.light #sheet.lpSheet .topicChoice66 .topicColor930[data-le="Grün"]{color:#16733d}
+.light #sheet.lpSheet .topicChoice66 .topicColor930[data-le="Blau"]{color:#235da3}
