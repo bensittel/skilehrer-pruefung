@@ -9,7 +9,7 @@ assert(!c.validRoster71(Array.from({length:21},(_,i)=>i+1),{discipline:'lehrprob
 assert(c.validRoster71([101,102],{discipline:'technik'},[101,102]));
 assert(!c.validRoster71([101,103],{discipline:'technik'},[101,102]));
 assert(!c.validRoster71([0],{discipline:'technik'}));
-assert(html.includes("motorMode65:'sections-plus', requirements"));assert(html.includes("ARCHIVE = 'notenblatt-v0967-exams'"));assert(html.includes('if (p)\n        openDetails(p);'));
+assert(html.includes("motorMode65:'sections-plus', requirements"));assert(html.includes("ARCHIVE = 'notenblatt-v0972-exams'"));assert(html.includes('if (p)\n        openDetails(p);'));
 let starts=0,stops=0,dispatch=[],recovery=[],moves=[],focus=[],valid=false,mode='hybrid',editable=true;
 const m={screen:'eval',session:{id:5,current:2,config:{discipline:'technik'}},document:{hidden:false},engine:{active:false,start(){this.active=true;starts++},stop(){this.active=false;stops++}},inkLocked962:()=>false,mode951:()=>mode,ctx956:()=>({valid956:valid}),canEdit:()=>editable,rec:()=>({}),target956(){},startMic(){m.engine.start()},stopMic(){m.engine.stop()},tutorial:null,resultDraft:null,dictationEpoch:5,lpTarget:'',portraitBlocked:false,$:()=>({open:false}),recover956:s=>recovery.push(s.text),processPhrase:t=>dispatch.push(t),move:n=>moves.push(n),resetContext(){},render(){},renderLP(){},lpFocus:(...a)=>focus.push(a),lpData:()=>({stopped:true,points:[{id:7}]}),lpSelect:(...a)=>focus.push(a),number:x=>Number(x)||1};
 vm.createContext(m);vm.runInContext(js.slice(0,js.indexOf('const oldList71')),m);
