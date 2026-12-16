@@ -10,6 +10,7 @@ assert.deepEqual(plain(p.parseCSV66('Nr,Name\n4,Anna Meyer')),[[4,'Anna','Meyer'
 assert.throws(()=>p.parseCSV66('1\n1'),/Doppelte/);assert.throws(()=>p.parseCSV66('2;"open'),/Anführungszeichen/);
 const terms=run(h.slice(h.indexOf('function modelTerms72'),h.indexOf('function renderWords919')));
 assert.equal(terms.modelTerms72(file('m10-lexicon.txt')).length,208);
+const prepNodes={'level1motor937':{hidden:true},splitopt:{hidden:true},sectionOrder937:{value:'',disabled:false,closest:()=>({hidden:false})}};const prep=run(h.slice(h.indexOf('function setupMotor937'),h.indexOf('\n',h.indexOf('function setupMotor937'))),{config:{level:'1',discipline:'technik',split:true,requirements:{}},$:id=>prepNodes[id]});prep.setupMotor937(false);assert.equal(prep.config.requirements['1:korridor'],'S3–S5');assert.equal(prep.config.requirements['2:korridor'],'M8–M13');assert(!h.includes('testRequirements0914'));
 assert(h.includes("ARCHIVE = 'notenblatt-v0972-exams'"));assert(h.includes('function persistExams(next) { if(practice72)return true;'));assert(h.includes('function save() { if(practice72)return true;'));assert(r.includes('p.records={}'));assert(r.includes("show('help')"));
 const note=run(h.slice(h.indexOf('function inkTarget961'),h.indexOf('function inkKey961')),{session:{id:1,current:2,config:{discipline:'technik'}},screen:'eval',tutorial:null});
 const btn=(a,b)=>({matches:x=>x.includes('general')?a:b,closest:()=>b});
