@@ -65,3 +65,7 @@
 .practiceName72{font-size:11px;padding:1px 3px;white-space:normal;overflow-wrap:anywhere;min-height:28px;min-width:0!important;background:var(--panel);border:1px solid var(--line)}
 #namesHeader66>small{font-size:10px;color:var(--muted)}
 @media(max-height:700px){.speechScroll72{gap:7px}.testComment72{height:72px}.modelCard72{padding:8px}.testHint72{margin:0}}
+/* Rating controls mirror the actual sheet in both color schemes. */
+:root.light .testScale72 button[aria-pressed=false]{background:var(--panel);color:var(--fg)}
+:root.light .testScale72 button[data-testgrade="2"][aria-pressed=false]{background:#e1e1e1}
+#testEnd72{background:#2563eb;color:#fff;border-color:#2563eb}
