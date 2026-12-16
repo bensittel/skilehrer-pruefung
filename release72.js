@@ -22,6 +22,7 @@ function editPracticeName72(){
 }
 function practiceHeader72(){
  if(screen!=='eval')return;
+ if(practice72)$('home').setAttribute('aria-label','Zurück zum Training');
  if(!practice72){$('prev').textContent='‹ Letzter';$('next').hidden=false;return;}
  const name=$('namesHeader66'),n=session.config.names66[session.current]||{},text=[n.first,n.last].filter(Boolean).join(' ');
  name.hidden=false;name.innerHTML='<button class="practiceName72" type="button" aria-label="Name bearbeiten">'+esc(text||'Name +')+'</button><small>Training</small>';
@@ -33,21 +34,22 @@ const prev72=$('prev').onclick;$('prev').onclick=()=>{if(!practice72){if(prev72)
 function openSpeechTest72(){
  if(screen==='speech72')return;
  if(resultDraft||editingDetails){toast('Bitte Bearbeitung zuerst abschließen.');return;}
- speechReturn72=screen;stopMic();show('speech72');if(screen==='speech72')NotenblattSpeech72.render();
+ speechReturn72=screen;stopMic();show('speech72');if(screen==='speech72'){if(window.NotenblattSpeech72)window.NotenblattSpeech72.render();else $('speechTest72').textContent='App-Aktualisierung unvollständig. Bitte online neu laden.';}
 }
 const home72=$('home').onclick;$('home').onclick=()=>{
- if(screen==='speech72'){const dest=speechReturn72;NotenblattSpeech72.stop(false);show(dest);return;}
+ if(screen==='speech72'){const dest=speechReturn72;window.NotenblattSpeech72?.stop(false);show(dest);return;}
  if(practice72){if(resultDraft){toast('Bitte Bearbeitung zuerst abschließen.');return;}exitPractice72();return;}
  home72();
 };
 const theme72=$('theme').onclick;$('theme').onclick=()=>{
- if(screen==='speech72'){NotenblattSpeech72.technical();return;}
+ if(screen==='speech72'){window.NotenblattSpeech72?.technical();return;}
  theme72();
 };
 const oldShow72=show;show=function(s){
  if(practice72&&s==='list'){toast('Training wird nicht in einer Prüfung gespeichert.');return;}
- if(screen==='speech72'&&s!=='speech72'){NotenblattSpeech72.stop(false);applyTheme67(prefs.theme67);$('theme').setAttribute('aria-label','Design wechseln');}
+ if(screen==='speech72'&&s!=='speech72'){window.NotenblattSpeech72?.stop(false);applyTheme67(prefs.theme67);$('theme').setAttribute('aria-label','Design wechseln');}
  oldShow72(s);
+ if(screen!=='eval'&&screen!=='speech72'&&$('theme').getAttribute('aria-label')==='Notenblatt-Menü'){applyTheme67(prefs.theme67);$('theme').setAttribute('aria-label','Design wechseln');}
  if(screen==='speech72'){$('theme').textContent='⋯';$('theme').setAttribute('aria-label','Technische Diagnose');$('home').setAttribute('aria-label','Zurück');}
  if(screen==='eval')practiceHeader72();
 };
