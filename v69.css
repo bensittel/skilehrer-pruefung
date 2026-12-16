@@ -1,0 +1,41 @@
+/* Prüfungsart: eigenständige Raster statt des einzeiligen .seg-Layouts. */
+#setup #prepChoice69 {
+  display:grid; grid-template-columns:minmax(0,1fr); gap:12px;
+  flex:0 0 auto; min-width:0; margin:0; align-content:start;
+}
+#setup .choiceGroup69 { display:grid; gap:7px; min-width:0; align-content:start; }
+#setup #prepChoice69 [hidden] { display:none!important; }
+#setup .choiceHeader69 {
+  display:flex; align-items:center; gap:8px; width:100%; min-height:40px;
+  padding:6px 3px; border:0; border-radius:0; border-bottom:1px solid var(--line);
+  background:transparent; color:var(--fg); text-align:left; font-size:15px; font-weight:700;
+}
+#setup .choiceHeader69 strong { margin-left:auto; font-size:15px; text-align:right; }
+#setup .choiceHeader69 svg { width:20px; height:20px; flex:none; margin-left:auto; }
+#setup .choiceHeader69 strong:not([hidden])+svg { margin-left:3px; }
+#setup .choiceHeader69[aria-expanded=true] svg { transform:rotate(180deg); }
+#setup .choiceGrid69 {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;
+  width:100%; height:auto; min-width:0; min-height:0; overflow:visible; align-items:stretch;
+}
+#setup .choiceGrid69>button {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:7px; width:100%; height:auto; min-height:112px; min-width:0;
+  padding:10px 6px; border-radius:9px; font-size:17px; line-height:1.15; white-space:normal;
+}
+#setup .choiceGrid69>button svg { flex:none; display:block; pointer-events:none; }
+#setup #levelChoices69>button svg { width:94px; height:68px; max-width:100%; }
+#setup #disciplineChoices69>button { min-height:122px; }
+#setup #disciplineChoices69>button svg { width:56px; height:56px; }
+#setup .choiceGrid69 span { text-align:center; pointer-events:none; }
+#setup .choiceGrid69 small { display:block; margin-top:3px; font-size:12px; font-weight:450; line-height:1.2; }
+#setup #levelChoices69>button:disabled:not(.selected) { opacity:.63; cursor:default; }
+#setup .choiceGrid69>button:disabled.selected { opacity:.85; }
+#setup .choiceHeader69:focus-visible,#setup .choiceGrid69>button:focus-visible { outline:2px solid #60a5fa; outline-offset:2px; }
+@media(min-width:650px) {
+  #setup .choiceGrid69>button { min-height:140px; font-size:20px; }
+  #setup #levelChoices69>button svg { width:116px; height:84px; }
+  #setup #disciplineChoices69>button svg { width:68px; height:68px; }
+  #setup #disciplineChoices69>button { min-height:144px; }
+  #setup .choiceGrid69 small { font-size:14px; }
+}
