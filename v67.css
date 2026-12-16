@@ -56,7 +56,8 @@
 .app[data-mic-state950="ready"] #sheet .compactClock67 .active .qArea961,.app[data-mic-state950="speech"] #sheet .compactClock67 .active .qArea961{fill:var(--panel);stroke:var(--target67);stroke-width:2;stroke-dasharray:4 2}
 #sheet.lpSheet .lp-active929{background:var(--selection67);box-shadow:none;border-color:var(--line)}
 #sheet.lpSheet .lp-active929:has(.dictation-focus),#sheet.lpSheet .lp-active929:has([data-ready63]){background:transparent;box-shadow:none}
-#sheet .dictation-focus,#sheet [data-ready63],#sheet .areaComment65:has([data-ready63]),#sheet .lp-titleentry931 .lp-title931.dictation-focus{outline:none!important;box-shadow:none!important}
+/* Reset the default outline only; the title uses the same ready marker as other dictation targets. */
+#sheet .dictation-focus,#sheet [data-ready63],#sheet .areaComment65:has([data-ready63]){outline:none!important;box-shadow:none!important}
 #sheet .lp-titleentry931 .lp-title931.dictation-focus{border:1px solid transparent!important}
 #sheet .lpShared930[data-ready63],#sheet .lp-title931[data-ready63],#sheet .groupComment930[data-ready63],#sheet .generaltext[data-ready63],#sheet .sectionText65[data-ready63],#sheet .comment[data-ready63]{outline:2px dashed var(--target67)!important;outline-offset:-2px!important;box-shadow:none!important;background:var(--panel)!important;border-color:transparent!important}
 #sheet .areaComment65:has([data-ready63]){outline:2px dashed var(--target67)!important;outline-offset:-2px!important}

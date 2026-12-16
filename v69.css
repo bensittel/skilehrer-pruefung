@@ -39,3 +39,16 @@
   #setup #disciplineChoices69>button { min-height:144px; }
   #setup .choiceGrid69 small { font-size:14px; }
 }
+/* The selected summary stays visibly tappable; the panel moves in normal flow. */
+#setup .choiceGroup69 { gap:0; }
+#setup .choicePanel69 { display:flow-root; min-width:0; min-height:0; overflow:visible; box-sizing:border-box; }
+#setup .choicePanel69>.choiceGrid69 { margin-top:7px; }
+#setup .choicePanel69[data-transition69=closing],#setup .choicePanel69[data-transition69=opening]{overflow:hidden;}
+#setup .choicePanel69[data-transition69] { pointer-events:none; }
+#setup .choiceHeader69 { min-height:44px; }
+#setup .choiceHeader69[data-selected69=true] { padding:8px; border:1px solid var(--line);border-radius:8px;background:var(--panel); }
+#setup .choiceHeader69 strong:not([hidden]) { display:flex;align-items:center;gap:6px; }
+#setup .choiceHeader69[data-selected69=true] strong::before { content:'✓';display:grid;place-items:center;flex:none;width:17px;height:17px;border-radius:50%;border:1.5px solid var(--accent);font-size:12px;line-height:1;color:var(--accent); }
+#setup .choiceHeader69 svg { transition:transform 350ms cubic-bezier(.2,.7,.25,1); }
+#setup .choicePanel69[data-transition69=hold] .choiceGrid69>button[aria-pressed=true] { box-shadow:inset 0 0 0 3px #16803c; }
+@media(prefers-reduced-motion:reduce){#setup .choiceHeader69 svg{transition:none}}

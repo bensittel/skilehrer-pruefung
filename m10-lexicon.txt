@@ -161,3 +161,69 @@ rtl|RTL
 schritt wechsel|Schrittwechsel
 technik struktur|Technikstruktur
 timing richtung umfang|Timing-Richtung-Umfang
+s kurven|S-Kurven
+ess kurven|S-Kurven
+m kurven|M-Kurven
+em kurven|M-Kurven
+l kurven|L-Kurven
+ell kurven|L-Kurven
+s 3|S3
+s drei|S3
+ess 3|S3
+ess drei|S3
+s 5|S5
+s fünf|S5
+ess 5|S5
+ess fünf|S5
+m 8|M8
+m acht|M8
+em 8|M8
+em acht|M8
+m 13|M13
+m dreizehn|M13
+em 13|M13
+em dreizehn|M13
+l 21|L21
+l einundzwanzig|L21
+ell 21|L21
+ell einundzwanzig|L21
+treppen schritt|Treppenschritt|exact
+gräten schritt|Grätenschritt|exact
+pflug|Pflug|exact
+pflug kurve|Pflugkurve|exact
+pflug phase|Pflugphase|exact
+schräg fahren|Schrägfahren|noun
+seit rutschen|Seitrutschen|exact
+kurven steuern|Kurvensteuern|noun
+kurven richtung|Kurvenrichtung|exact
+um kanten|Umkanten|noun
+innen außen belastung|Innen-Außen-Belastung|exact
+körper drehung|Körperdrehung|exact
+körper drehungen|Körperdrehungen|exact
+haupt bewegungen|Hauptbewegungen|exact
+wechsel bewegungen|Wechselbewegungen|exact
+kant bewegungen|Kantbewegungen|exact
+rückwärts fahren|Rückwärtsfahren|noun
+bewegungs erfahrungen|Bewegungserfahrungen|exact
+bewegungs erfahrung|Bewegungserfahrung|exact
+pisten trick|Pistentrick|exact
+pisten tricks|Pistentricks|exact
+easy fun park|Easy-Fun-Park|exact
+schanze|Schanze|exact
+wellen|Wellen|exact
+mulden|Mulden|exact
+buckel|Buckel|exact
+tief schnee|Tiefschnee|exact
+lern ebene|Lernebene|exact
+lern ziel|Lernziel|exact
+aufgaben variation|Aufgabenvariation|exact
+aufgaben variationen|Aufgabenvariationen|exact
+aufgaben typ|Aufgabentyp|exact
+aufgaben typen|Aufgabentypen|exact
+schema 20+|Schema 20+|exact
+schema 20 plus|Schema 20+|exact
+schema zwanzig plus|Schema 20+|exact
+ski schüler|Skischüler|exact
+ski schüler gruppe|Skischülergruppe|exact
+schüler gruppe|Schülergruppe|exact
+ausarbeitungs bogen|Ausarbeitungsbogen|exact
