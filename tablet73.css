@@ -1,0 +1,429 @@
+/* Fixed-font tablet adaptations; smartphone sizes untouched. */
+@media(min-width:600px){
+input,textarea,select{font-size:calc(16px * var(--ui73));}
+label,.muted{font-size:calc(11px * var(--ui73));}
+h1{font-size:calc(19px * var(--ui73));}
+h2{font-size:calc(15px * var(--ui73));}
+.option b{font-size:calc(11px * var(--ui73));}
+.seg button{font-size:calc(11px * var(--ui73));}
+.grouphead{font-size:calc(10px * var(--ui73));}
+.grade small{font-size:calc(11px * var(--ui73));}
+.grade strong{font-size:calc(25px * var(--ui73));}
+.general b{font-size:calc(11px * var(--ui73));}
+.general span{font-size:calc(12px * var(--ui73));}
+.status{font-size:calc(11px * var(--ui73));}
+.tablehead button{font-size:calc(11px * var(--ui73));}
+.participant{font-size:calc(11px * var(--ui73));}
+.participant strong{font-size:calc(22px * var(--ui73));}
+.nav button{font-size:calc(12px * var(--ui73));}
+.heard{font-size:calc(11px * var(--ui73));}
+.warn{font-size:calc(11px * var(--ui73));}
+.listtools button{font-size:calc(11px * var(--ui73));}
+.listtable{font-size:calc(13px * var(--ui73));}
+.listtable th{font-size:calc(11px * var(--ui73));}
+.listtable .u{font-size:calc(13px * var(--ui73));}
+.notecell{font-size:calc(14px * var(--ui73));}
+.toast{font-size:calc(13px * var(--ui73));}
+.preview .code{font-size:calc(13px * var(--ui73));}
+.preview .cname{font-size:calc(12px * var(--ui73));}
+.preview .grade strong{font-size:calc(15px * var(--ui73));}
+.preview .tablehead{font-size:calc(11px * var(--ui73));}
+.preview .general span{font-size:calc(10px * var(--ui73));}
+.setupnote{font-size:calc(11px * var(--ui73));}
+.endrow button{font-size:calc(11px * var(--ui73));}
+.setup .titleline{font-size:calc(12px * var(--ui73));}
+.preview .tablehead .participant strong{font-size:calc(15px * var(--ui73));}
+@media(max-width:370px){.option b{font-size:calc(10px * var(--ui73));}
+.seg button{font-size:calc(10px * var(--ui73));}
+.comment{font-size:calc(10px * var(--ui73));}}
+@media(max-height:720px){.setupgrid label{font-size:calc(10px * var(--ui73));}
+.preview .grouphead{font-size:calc(9px * var(--ui73));}
+.grade strong{font-size:calc(21px * var(--ui73));}
+.head h1{font-size:calc(17px * var(--ui73));}}
+.setup .seg button{font-size:calc(12px * var(--ui73));}
+.setup .checkopt{font-size:calc(12px * var(--ui73));}
+.setup .preview .grouphead{font-size:calc(11px * var(--ui73));}
+.setup .preview .code{font-size:calc(14px * var(--ui73));}
+.setup .preview .cname{font-size:calc(13px * var(--ui73));}
+.setup .previewsection{font-size:calc(11px * var(--ui73));}
+.setup .preview .grade{font-size:calc(11px * var(--ui73));}
+.setup .setupnote{font-size:calc(11px * var(--ui73));}
+@media(max-width:370px){.setup .checkopt{font-size:calc(11px * var(--ui73));}
+.setup .seg button{font-size:calc(11px * var(--ui73));}}
+@media(max-height:720px){.setup .preview .grouphead{font-size:calc(10px * var(--ui73));}}
+@media(max-height:590px){.setup .preview .grouphead{font-size:calc(9px * var(--ui73));}
+.setup .preview .cname{font-size:calc(11px * var(--ui73));}}
+.schematicsection{font-size:calc(11px * var(--ui73));}
+.schematiclabel strong{font-size:calc(13px * var(--ui73));}
+.schematiclabel span{font-size:calc(11px * var(--ui73));}
+.schematicgrades{font-size:calc(12px * var(--ui73));}
+@media(max-width:370px){.schematicsection{font-size:calc(10px * var(--ui73));}
+.schematiclabel strong{font-size:calc(12px * var(--ui73));}
+.schematiclabel span{font-size:calc(10px * var(--ui73));}}
+@media(max-height:590px){.schematicgrades{font-size:calc(11px * var(--ui73));}}
+.head.live h1{font-size:calc(14px * var(--ui73));}
+.participant.xlong strong{font-size:calc(18px * var(--ui73));}
+.listtable .notecell{font-size:calc(13px * var(--ui73));}
+.listtable .state{font-size:calc(17px * var(--ui73));}
+@media(max-width:370px){.participant strong{font-size:calc(29px * var(--ui73));}
+.participant.long strong{font-size:calc(20px * var(--ui73));}
+.participant.xlong strong{font-size:calc(16px * var(--ui73));}}
+@media(max-height:590px){.participant strong{font-size:calc(28px * var(--ui73));}}
+.examcard .examtype{font-size:calc(15px * var(--ui73));}
+.examcard .task{font-size:calc(13px * var(--ui73));}
+.examcard .meta{font-size:calc(11px * var(--ui73));}
+.examcard .exstatus{font-size:calc(11px * var(--ui73));}
+.head #home{font-size:calc(12px * var(--ui73));}
+.archive-info{font-size:calc(11px * var(--ui73));}
+.version{font-size:calc(11px * var(--ui73));}
+.detailhint{font-size:calc(11px * var(--ui73));}
+.saveerror{font-size:calc(12px * var(--ui73));}
+.state.absent{font-size:calc(13px * var(--ui73));}
+.absent-note{font-size:calc(12px * var(--ui73));}
+#mic .speech-alert{font-size:calc(17px * var(--ui73));}
+#editBanner{font-size:calc(11px * var(--ui73));}
+.exam-tabs button{font-size:calc(12px * var(--ui73));}
+#examActions{font-size:calc(18px * var(--ui73));}
+.head.exam-head .exam-tabs button{font-size:calc(12px * var(--ui73));}
+@media(max-width:350px){.head.exam-head .exam-tabs button{font-size:calc(11px * var(--ui73));}}
+@media(max-width:350px){.listfooter button{font-size:calc(10px * var(--ui73));}}
+.state.absent{font-size:calc(11px * var(--ui73));}
+#mic .speech-alert{font-size:calc(14px * var(--ui73));}
+#editDetails,#editResult,#examActions{font-size:calc(24px * var(--ui73));}
+.examcard .cardmenu{font-size:calc(24px * var(--ui73));}
+.listtable .state.absent{font-size:calc(12px * var(--ui73));}
+#modalBody .delete-ack{font-size:calc(14px * var(--ui73));}
+.ruleSetup{font-size:calc(12px * var(--ui73));}
+.rulecard .rmenu{font-size:calc(20px * var(--ui73));}
+.rulefilters select,.ruleform select,.ruleform input{font-size:calc(13px * var(--ui73));}
+#tutorialToggle{font-size:calc(12px * var(--ui73));}
+#tutorialText{font-size:calc(12px * var(--ui73));}
+.brand-head #version{font-size:calc(10px * var(--ui73));}
+.managementheading h2{font-size:calc(17px * var(--ui73));}
+.examcard .examtype{font-size:calc(12px * var(--ui73));}
+.examcard .task{font-size:calc(12px * var(--ui73));}
+.examcard .examstatus{font-size:calc(11px * var(--ui73));}
+.examcard .examstatus small{font-size:calc(10px * var(--ui73));}
+.welcomeinner h1{font-size:calc(26px * var(--ui73));}
+.welcomeactions button{font-size:calc(17px * var(--ui73));}
+.welcomeinner label{font-size:calc(13px * var(--ui73));}
+.examcard .meta{font-size:calc(13px * var(--ui73));}
+.examcard .examtype{font-size:calc(14px * var(--ui73));}
+.examcard .task{font-size:calc(13px * var(--ui73));}
+.setup .titleline>span:first-child{font-size:calc(18px * var(--ui73));}
+#principles h2{font-size:calc(16px * var(--ui73));}
+#principles p{font-size:calc(13px * var(--ui73));}
+#principles .tablehead button{font-size:calc(11px * var(--ui73));}
+#tutorialComplete h2{font-size:calc(24px * var(--ui73));}
+#sheet .direction-cell .direction{font-size:calc(22px * var(--ui73));}
+@media(max-width:390px){#sheet .direction-cell .code{font-size:calc(13px * var(--ui73));}
+#sheet .direction-cell .direction{font-size:calc(20px * var(--ui73));}}
+.scopeheads099 button{font-size:calc(13px * var(--ui73));}
+.scale099btn{font-size:calc(12px * var(--ui73));}
+.scopefull099{font-size:calc(13px * var(--ui73));}
+.taskrow099 .cname,.movementrow099 .cname{font-size:calc(14px * var(--ui73));}
+.mixed099 .comment099{font-size:calc(12px * var(--ui73));}
+#sheet.mixed099 .general099 b{font-size:calc(13px * var(--ui73));}
+#sheet.mixed099 .general099 .generaltext{font-size:calc(12px * var(--ui73));}
+#sheet.mixed099 .grade strong{font-size:calc(26px * var(--ui73));}
+#sheet.mixed099 .grade small{font-size:calc(11px * var(--ui73));}
+@media(max-width:370px){.taskrow099 .cname,.movementrow099 .cname{font-size:calc(12px * var(--ui73));}
+.scale099btn{font-size:calc(11px * var(--ui73));}
+.scopeheads099 button{font-size:calc(12px * var(--ui73));}}
+.head.exam-head #title{font-size:calc(19px * var(--ui73));}
+.head.live #headerNumber{font-size:calc(32px * var(--ui73));}
+.head.live #attendanceStatus{font-size:calc(14px * var(--ui73));}
+.mixed099 .taskrow099 .cname,.mixed099 .movementrow099 .cname{font-size:calc(11px * var(--ui73));}
+.mixed099 .scopeheads099 button{font-size:calc(10px * var(--ui73));}
+.mixed099 .grouphead{font-size:calc(11px * var(--ui73));}
+.mixed099 .scale099btn{font-size:calc(12px * var(--ui73));}
+#sheet.mixed099 .general099 b{font-size:calc(11px * var(--ui73));}
+@media(max-width:350px){.head.live #attendanceStatus{font-size:calc(12px * var(--ui73));}
+.head.live #headerNumber{font-size:calc(28px * var(--ui73));}
+.mixed099 .scale099btn{font-size:calc(11px * var(--ui73));}}
+.heard{font-size:calc(12px * var(--ui73));}
+.setup .meta912{font-size:calc(11px * var(--ui73));}
+.setup .meta912 input:not([type=checkbox]),.setup .meta912 .seg{font-size:calc(12px * var(--ui73));}
+.setup .meta912 .seg button{font-size:calc(11px * var(--ui73));}
+.setup .checkopt{font-size:calc(11px * var(--ui73));}
+.setup .titleline>span:first-child{font-size:calc(17px * var(--ui73));}
+.req912-row>label{font-size:calc(11px * var(--ui73));}
+.req912-head{font-size:calc(11px * var(--ui73));}
+.req912-group{font-size:calc(11px * var(--ui73));}
+.req912-field{font-size:calc(12px * var(--ui73));}
+.setup #rangeinfo,.setup #detailhint{font-size:calc(10px * var(--ui73));}
+@media(min-width:600px) and (max-height:759px){.app .scale099btn{font-size:calc(14px * var(--ui73));}
+.app .req912-field{font-size:calc(14px * var(--ui73));}}
+.wordtop919 label{font-size:calc(13px * var(--ui73));}
+.wordform919 input,.wordform919 textarea{font-size:calc(16px * var(--ui73));}
+#portraitGuard h2{font-size:calc(21px * var(--ui73));}
+#portraitGuard p{font-size:calc(14px * var(--ui73));}
+.setup .field921 span,.setup .date921 span{font-size:calc(10px * var(--ui73));}
+.setup .meta921 input:not([type=checkbox]){font-size:calc(16px * var(--ui73));}
+.setup .type921 h2{font-size:calc(14px * var(--ui73));}
+.setup .type921 .seg button{font-size:calc(12px * var(--ui73));}
+.setup .description921 #description{font-size:calc(16px * var(--ui73));}
+.setup .req912-field{font-size:calc(16px * var(--ui73));}
+.lpHead #headerNumber{font-size:calc(32px * var(--ui73));}
+.lp-time strong{font-size:calc(32px * var(--ui73));}
+.lp-time small{font-size:calc(11px * var(--ui73));}
+.lp-actions button,.lp-tabs button,.lp-pts button{font-size:calc(12px * var(--ui73))!important;}
+.lp-card h3{font-size:calc(14px * var(--ui73));}
+.lp-field small{font-size:calc(11px * var(--ui73));}
+.lp-note strong{font-size:calc(24px * var(--ui73));}
+.lpSheet .lp-legend{font-size:calc(10px * var(--ui73));}
+.lpSheet .lp-hint{font-size:calc(11px * var(--ui73));}
+.lpSheet .lp-headerline button{font-size:calc(11px * var(--ui73))!important;}
+.lpSheet .lp-timernum{font-size:calc(27px * var(--ui73));}
+#lpHeaderTimer small{font-size:calc(10px * var(--ui73));}
+#lpHeaderTimer strong{font-size:calc(28px * var(--ui73));}
+.head.lpHead #attendanceStatus{font-size:calc(11px * var(--ui73));}
+.lpSheet .lp-time strong{font-size:calc(22px * var(--ui73));}
+.lpSheet .lp-legend{font-size:calc(10px * var(--ui73));}
+#lpClockControls button{font-size:calc(23px * var(--ui73));}
+.head.lpHead #attendanceStatus{font-size:calc(10px * var(--ui73));}
+.head.lpHead #headerNumber{font-size:calc(30px * var(--ui73));}
+.lpSheet .lp-card h3{font-size:calc(15px * var(--ui73));}
+.lpSheet .lp-headerline .lp-icon{font-size:calc(19px * var(--ui73))!important;}
+.lpSheet .lp-headerline #lpIntroClock{font-size:calc(23px * var(--ui73));}
+.lpSheet .lp-name{font-size:calc(12px * var(--ui73));}
+.lpSheet .lp-scale924 .scale099btn{font-size:calc(12px * var(--ui73));}
+.lpSheet .lp-comment924{font-size:calc(12px * var(--ui73));}
+.lpSheet .lp-mini{font-size:calc(12px * var(--ui73));}
+.lpSheet .lp-pill{font-size:calc(11px * var(--ui73));}
+.lpSheet .lp-field{font-size:calc(12px * var(--ui73));}
+.lpSheet .lp-card>.primary{font-size:calc(12px * var(--ui73));}
+@media(max-width:350px){.head.lpHead #headerNumber{font-size:calc(25px * var(--ui73));}}
+.head.lpHead #lpTopic925{font-size:calc(12px * var(--ui73));}
+.head.lpHead #lpClock{font-size:calc(23px * var(--ui73));}
+.head.lpHead #attendanceStatus{font-size:calc(12px * var(--ui73));}
+.head.lpHead #headerNumber{font-size:calc(32px * var(--ui73));}
+.lp-listrows925 button{font-size:calc(12px * var(--ui73));}
+.lp-listrows925 .lp-time925{font-size:calc(10px * var(--ui73));}
+@media(max-width:350px){.head.lpHead #headerNumber{font-size:calc(25px * var(--ui73));}
+.head.lpHead #lpClock{font-size:calc(20px * var(--ui73));}
+.head.lpHead #lpTopic925{font-size:calc(10px * var(--ui73));}
+.head.lpHead #attendanceStatus{font-size:calc(10px * var(--ui73));}}
+.topic926-draw strong{font-size:calc(22px * var(--ui73));}
+#topicScreen927 .topic927-nr{font-size:calc(20px * var(--ui73));}
+#topicScreen927 .topic927-largeNr{font-size:calc(46px * var(--ui73));}
+.lp-divider928{font-size:calc(11px * var(--ui73));}
+.lpSheet #lpFinalCard>.lp-mini,.lpSheet .lp-list925>.lp-mini{font-size:calc(11px * var(--ui73));}
+#sheet.lpSheet .lp-name{font-size:calc(11px * var(--ui73));}
+#sheet.lpSheet .lp-entry929{font-size:calc(11px * var(--ui73));}
+#sheet.lpSheet .lp-symbol929{font-size:calc(13px * var(--ui73));}
+#sheet.lpSheet .lp-time925{font-size:calc(10px * var(--ui73));}
+#sheet.lpSheet .lp-pill{font-size:calc(10px * var(--ui73));}
+#sheet.lpSheet .lp-finalhead929,#sheet.lpSheet .lp-listhead929{font-size:calc(11px * var(--ui73));}
+#sheet.lpSheet .lp-detail929>.primary{font-size:calc(12px * var(--ui73));}
+.motorSection930{font-size:calc(11px * var(--ui73))!important;}
+.groupComment930,.lpShared930{font-size:calc(12px * var(--ui73))!important;}
+#sheet.lpSheet .lpGroup930 .lp-scale924 button{font-size:calc(12px * var(--ui73));}
+#sheet.lpSheet .lpGroup930 .lp-name{font-size:calc(12px * var(--ui73));}
+.topicLong930{font-size:calc(16px * var(--ui73));}
+.head.lpHead #lpTopic925{font-size:calc(12px * var(--ui73));}
+@media(max-width:350px){.head.lpHead #lpTopic925{font-size:calc(11px * var(--ui73));}}
+.lpTopics931 .listtable tr.lpTopicRow931 td{font-size:calc(12px * var(--ui73));}
+#sheet.lpSheet .lp-titleentry931 .lp-title931{font-size:calc(12px * var(--ui73));}
+#sheet.lpSheet .lp-titleentry931 .lp-collapse931{font-size:calc(14px * var(--ui73));}
+#numberMode927.numberTabs932 button{font-size:calc(12px * var(--ui73));}
+#sheet.lpSheet .lpStop932,#sheet.lpSheet .lpConfirm932{font-size:calc(12px * var(--ui73));}
+#lpNotes932 .grade strong{font-size:calc(26px * var(--ui73));}
+@media(max-width:350px){#sheet.lpSheet .lp-finalhead929 .lp-pill{font-size:calc(9px * var(--ui73));}}
+.motorSecNums935 button{font-size:calc(10px * var(--ui73));}
+#sheet.lpSheet .lp-list925 .lp-summary .lp-pill{font-size:calc(13px * var(--ui73));}
+#sheet.lpSheet .lpRefs936 button{font-size:calc(11px * var(--ui73));}
+#sheet.lpSheet .lp-pill,#sheet.lpSheet .lp-list925 .lp-summary .lp-pill,#sheet.lpSheet .lp-finalhead929 .lp-pill{font-size:calc(10px * var(--ui73));}
+#sheet.lpSheet .lpSection937{font-size:calc(16px * var(--ui73));}
+.flowPill937 small{font-size:calc(10px * var(--ui73));}
+.introDuration937{font-size:calc(11px * var(--ui73));}
+#sheet.lpSheet .chartActions937 button{font-size:calc(13px * var(--ui73));}
+.photo937{font-size:calc(13px * var(--ui73));}
+.photo937 .topicLong930,.choose937 .topicLong930{font-size:calc(13px * var(--ui73));}
+.photoNr937 strong{font-size:calc(30px * var(--ui73));}
+#level1motor937{font-size:calc(13px * var(--ui73));}
+.choose937 .topicLong930{font-size:calc(13px * var(--ui73))!important;}
+.photo937 .topicLong930{font-size:calc(13px * var(--ui73))!important;}
+#prepTabs938 button{font-size:calc(11px * var(--ui73));}
+#swap938{font-size:calc(20px * var(--ui73));}
+#prepTest938{font-size:calc(11px * var(--ui73));}
+#listview.lpTopics931 .listtable th,#listview.lpTopics931 .listtable td{font-size:calc(11px * var(--ui73));}
+#setup #preview .req912-field,#setup #preview .req912-row>label,#setup #description{font-size:calc(13px * var(--ui73));}
+#prepTopics938 #topicBody927 [data-pool-edit],#prepTopics938 #topicBody927 .topicPool936 input,#prepTopics938 #topicBody927 #topicAddText926,#prepTopics938 #topicBody927 #addPair936{font-size:calc(13px * var(--ui73));}
+#prepTopics938 #topicBody927 .topic927-rowText,#prepTopics938 #topicBody927 .topic927-rowText .topicColor930{font-size:calc(13px * var(--ui73));}
+#listview #filters button{font-size:calc(12px * var(--ui73));}
+@media(max-width:350px){#listview #filters button{font-size:calc(11px * var(--ui73));}}
+.head.live.motorHead940 #attendanceStatus{font-size:calc(26px * var(--ui73))!important;}
+.head.live.motorHead940 #motorInfo940 b{font-size:calc(13px * var(--ui73));}
+.head.live.motorHead940 #motorInfo940 span{font-size:calc(11px * var(--ui73));}
+.head.live.motorHead940 #theme{font-size:calc(24px * var(--ui73));}
+#sheet .turnLabel940{font-size:calc(12px * var(--ui73));}
+#sheet .turnRow940 .generaltext{font-size:calc(12px * var(--ui73));}
+#readDetails940 .readHead940 button{font-size:calc(22px * var(--ui73));}
+#readBody940{font-size:calc(14px * var(--ui73));}
+.choose937 .topicColor930{font-size:calc(14px * var(--ui73));}
+#setup #swap938{font-size:calc(23px * var(--ui73));}
+#modalBody .choose937 .topicColor930{font-size:calc(13px * var(--ui73));}
+#sheet .turnLabel940{font-size:calc(11px * var(--ui73));}
+#modalBody .turnPref941{font-size:calc(14px * var(--ui73));}
+#sheet.mixed099.fitMotor941-tiny .grouphead{font-size:calc(10px * var(--ui73));}
+#listview.lpTopics931 .listtable tr:not(.lpTopicRow931) td:first-child{font-size:calc(20px * var(--ui73))!important;}
+#setup:not(.lpSetup926)[data-prep-active941=criteria] #preview .req912-row>label,#setup:not(.lpSetup926)[data-prep-active941=criteria] #preview .req912-field{font-size:calc(12px * var(--ui73))!important;}
+#sheet.mixed099 .motorRow930 .cname{font-size:calc(20px * var(--ui73))!important;}
+#sheet.mixed099 .motorRow930 .scale099btn:has(.exarrow919 svg) .exlabel919,#sheet.mixed099 .motorRow930 .exlabel919{font-size:calc(12px * var(--ui73));}
+.double951{font-size:calc(13px * var(--ui73));}
+#sheet.lpSheet .lpRefs936.point951 button{font-size:calc(13px * var(--ui73));}
+#sheet.lpSheet .lp-pill.pointPill951{font-size:calc(15px * var(--ui73));}
+#sheet.lpSheet .point951 .mark951{font-size:calc(17px * var(--ui73));}
+#sheet.lpSheet .pointLabel952{font-size:calc(20px * var(--ui73));}
+#sheet.lpSheet .chartActions937 button{font-size:calc(18px * var(--ui73))!important;}
+#sheet .reviewOpen952{font-size:calc(15px * var(--ui73));}
+#reviewDialog952 header strong{font-size:calc(25px * var(--ui73));}
+#reviewDialog952 h2{font-size:calc(16px * var(--ui73));}
+#reviewDialog952 h3{font-size:calc(14px * var(--ui73));}
+#reviewDialog952 p{font-size:calc(13px * var(--ui73));}
+#reviewDialog952 .reviewLine952{font-size:calc(13px * var(--ui73));}
+#sheet.lpSheet .lpSectionTitle937{font-size:calc(15px * var(--ui73));}
+#sheet.lpSheet .lpSectionSummary937 .pointPill952{font-size:calc(10px * var(--ui73));}
+#sheet.lpSheet .lpSectionSummary937 .double951{font-size:calc(10px * var(--ui73));}
+#sheet.lpSheet .pointLabel952.swz953{font-size:calc(18px * var(--ui73));}
+#sheet.lpSheet .lpSectionWrap954 .reviewOpen952{font-size:calc(11px * var(--ui73));}
+#sheet.lpSheet .lpSectionWrap954 .reviewOpen952 span{font-size:calc(15px * var(--ui73));}
+@media(max-width:350px){#sheet.lpSheet .lpSectionWrap954 .lpSectionTitle937{font-size:calc(14px * var(--ui73));}}
+#mic[data-pending956]:not([data-pending956="0"])::after{font-size:calc(10px * var(--ui73));}
+#diag956 pre{font-size:calc(11px * var(--ui73));}
+#diag956 p{font-size:calc(13px * var(--ui73));}
+#sheet .turnQuarter961 text{font-size:calc(10px * var(--ui73));}
+#sheet .turnMark940 .turnLabel940{font-size:calc(10px * var(--ui73));}
+#sheet [data-ink961]::before{font-size:calc(11px * var(--ui73));}
+#inkDialog961 header strong{font-size:calc(18px * var(--ui73));}
+#inkRef961{font-size:calc(13px * var(--ui73));}
+#inkStatus961{font-size:calc(12px * var(--ui73));}
+#speech63 p{font-size:calc(13px * var(--ui73));}
+.modelStatus64{font-size:calc(12px * var(--ui73));}
+#mic[data-model64]::before{font-size:calc(9px * var(--ui73));}
+#sheet.lpSheet .chartWrap937 .lpPause70{font-size:calc(12px * var(--ui73));}
+#motorMode65Wrap{font-size:calc(12px * var(--ui73));}
+#motorMode65Wrap select{font-size:calc(13px * var(--ui73));}
+.matrix65 .head65 b{font-size:calc(12px * var(--ui73));}
+.matrix65 .grouphead{font-size:calc(10px * var(--ui73));}
+.matrix65 .scale099btn{font-size:calc(15px * var(--ui73))!important;}
+.matrix65 .scale099btn .exlabel919{font-size:calc(14px * var(--ui73));}
+.matrix65 .areaComment65{font-size:calc(12px * var(--ui73));}
+.matrix65 .areaComment65 span{font-size:calc(12px * var(--ui73));}
+.clock65 text{font-size:calc(10px * var(--ui73));}
+.matrix65 .areaNote65{font-size:calc(12px * var(--ui73));}
+.areaNote65 span{font-size:calc(19px * var(--ui73));}
+.brand-head #title{font-size:calc(21px * var(--ui73));}
+.brand-head #version{font-size:calc(10px * var(--ui73));}
+#management .examtype66{font-size:calc(19px * var(--ui73));}
+#management .meta66{font-size:calc(13px * var(--ui73));}
+#management .task66{font-size:calc(12px * var(--ui73));}
+#management .status66{font-size:calc(12px * var(--ui73));}
+.name66{font-size:calc(12px * var(--ui73));}
+.name66 small{font-size:calc(10px * var(--ui73));}
+.head #namesHeader66 .name66{font-size:calc(14px * var(--ui73));}
+#sheet.lpSheet .introActions66 button{font-size:calc(14px * var(--ui73));}
+#confirm.stop66{font-size:calc(11px * var(--ui73));}
+#sheet.lpSheet .topicChoice66{font-size:calc(17px * var(--ui73));}
+#sheet.lpSheet .startLP66{font-size:calc(16px * var(--ui73));}
+#sheet.lpSheet .preTime66{font-size:calc(34px * var(--ui73));}
+#topicFoot927 .drawActions66 button{font-size:calc(12px * var(--ui73));}
+.photoName66{font-size:calc(15px * var(--ui73));}
+#listview #rosterEditList66{font-size:calc(12px * var(--ui73));}
+#topicBody927 .photoName66 .name66{font-size:calc(14px * var(--ui73));}
+#topicBody927 .photoName66 .name66 small{font-size:calc(11px * var(--ui73));}
+#management .modelStatus64{font-size:calc(11px * var(--ui73));}
+.brand-head #title{font-size:calc(20px * var(--ui73));}
+.name66 small{font-size:calc(12px * var(--ui73));}
+.name66{font-size:calc(14px * var(--ui73));}
+#listrows tr:not(.lpTopicRow931) td:first-child b{font-size:calc(25px * var(--ui73));}
+#topicBody927 .topic926-list .topic927-nr{font-size:calc(24px * var(--ui73));}
+#topicBody927 .topic926-list .topicColor930{font-size:calc(14px * var(--ui73));}
+#confirm.stop66{font-size:calc(12px * var(--ui73));}
+#sheet.lpSheet .lp-line929 .lp-taskname925,#sheet.lpSheet .lp-titleentry931 .lp-title931{font-size:calc(16px * var(--ui73))!important;}
+#sheet.lpSheet .lpSectionWrap954 .lpSectionTitle937,#sheet.lpSheet .collapsedFlow66 b{font-size:calc(18px * var(--ui73))!important;}
+#sheet.lpSheet .lpShared930,#sheet .groupComment930,#sheet .comment,#sheet .generaltext,#sheet .sectionText65,#sheet .areaComment65,#sheet .areaComment65 span,#sheet.lpSheet .pointComment951{font-size:calc(14px * var(--ui73))!important;}
+#sheet .compactClock67 text{font-size:calc(13px * var(--ui73));}
+#sheet .compactClock67 .done .qDone67{font-size:calc(9px * var(--ui73));}
+dialog h2,dialog h3{font-size:calc(20px * var(--ui73));}
+dialog .dialogbuttons button{font-size:calc(14px * var(--ui73));}
+dialog .close67{font-size:calc(22px * var(--ui73));}
+@media(max-width:350px){#sheet.lpSheet .lpSectionWrap954 .lpSectionTitle937{font-size:calc(16px * var(--ui73))!important;}
+#listrows .name66{font-size:calc(12px * var(--ui73));}
+#listrows .name66 small{font-size:calc(10px * var(--ui73));}}
+#sheet .comment099,#sheet .fit099{font-size:calc(14px * var(--ui73))!important;}
+#splitWarning68{font-size:calc(11px * var(--ui73));}
+#namesSetup66:not(.import68) #namesEdit66{font-size:calc(12px * var(--ui73));}
+.plus68 .head68 .grouphead{font-size:calc(9px * var(--ui73));}
+.sectionNumber68{font-size:calc(12px * var(--ui73));}
+.plus68 .areaComment65 span{font-size:calc(12px * var(--ui73));}
+.hour68 span{font-size:calc(14px * var(--ui73));}
+#modelStatus64-welcome{font-size:calc(15px * var(--ui73))!important;}
+#modelStatus64-welcome[data-model-state=ready]{font-size:calc(13px * var(--ui73))!important;}
+.emptyBody68 h2{font-size:calc(20px * var(--ui73));}
+@media(max-width:350px){.plus68 .head68 .grouphead{font-size:calc(8px * var(--ui73));}}
+.head.brand-head #version{font-size:calc(10px * var(--ui73));}
+.head.brand-head #modelStatus64-management{font-size:calc(13px * var(--ui73));}
+.head.brand-head #modelStatus64-management[data-model-state=ready]{font-size:calc(11px * var(--ui73));}
+@media(max-width:350px){.head.brand-head #modelStatus64-management[data-model-state=ready]{font-size:calc(10px * var(--ui73));}
+.head.brand-head #title{font-size:calc(15px * var(--ui73));}}
+#helpcontent .help70action{font-size:calc(16px * var(--ui73));}
+#helpcontent .help70play{font-size:calc(15px * var(--ui73));}
+#helpcontent .help70chevron{font-size:calc(23px * var(--ui73));}
+#helpcontent h2{font-size:calc(17px * var(--ui73));}
+#helpcontent .help70heading small{font-size:calc(11px * var(--ui73));}
+#helpcontent .help70docs>b{font-size:calc(14px * var(--ui73));}
+#helpcontent .help70doc,#helpcontent .help70process{font-size:calc(13px * var(--ui73));}
+#helpcontent .help70gestures{font-size:calc(13px * var(--ui73));}
+#helpcontent .help70usage p{font-size:calc(13px * var(--ui73));}
+#helpcontent .help70discipline h3{font-size:calc(14px * var(--ui73));}
+#helpcontent .help70model{font-size:calc(14px * var(--ui73));}
+#helpcontent .help70changes{font-size:calc(12px * var(--ui73));}
+#helpcontent .help70changes h2{font-size:calc(14px * var(--ui73));}
+@media(max-width:350px){#helpcontent .help70doc{font-size:calc(12px * var(--ui73));}
+#helpcontent .help70docs>b{font-size:calc(13px * var(--ui73));}}
+#setup .choiceHeader69{font-size:calc(15px * var(--ui73));}
+#setup .choiceHeader69 strong{font-size:calc(15px * var(--ui73));}
+#setup .choiceGrid69>button{font-size:calc(17px * var(--ui73));}
+#setup .choiceGrid69 small{font-size:calc(12px * var(--ui73));}
+@media(min-width:650px){#setup .choiceGrid69>button{font-size:calc(20px * var(--ui73));}
+#setup .choiceGrid69 small{font-size:calc(14px * var(--ui73));}}
+#setup .choiceHeader69[data-selected69=true] strong::before{font-size:calc(12px * var(--ui73));}
+#setup .choiceHeader69[data-selected69=true] strong::before{font-size:calc(13px * var(--ui73));}
+#setup .meta921 label.float71>span{font-size:calc(14px * var(--ui73));}
+#setup .meta921 label.float71.filled71>span,#setup .meta921 label.float71:focus-within>span{font-size:calc(10px * var(--ui73));}
+#setup .meta921 label.float71 input,#setup .meta921 label.float71 input.required943{font-size:calc(16px * var(--ui73))!important;}
+#sheet .plus68 .head68 .sectionNumber68{font-size:calc(11px * var(--ui73));}
+.menu71 h3{font-size:calc(13px * var(--ui73));}
+.menu71 .mode71 small{font-size:calc(12px * var(--ui73));}
+.menu71 .menuSelect71{font-size:calc(13px * var(--ui73));}
+.matrix65 .head65 b{font-size:calc(11px * var(--ui73));}
+#setup #levelChoices69>button small{font-size:calc(11px * var(--ui73));}
+.modeSummary72{font-size:calc(12px * var(--ui73));}
+#rulehead h2{font-size:calc(18px * var(--ui73));}
+.lexTerm72{font-size:calc(14px * var(--ui73));}
+#rosterPasteText72{font-size:calc(16px * var(--ui73));}
+.modelTitle72{font-size:calc(15px * var(--ui73));}
+.modelCard72 p{font-size:calc(13px * var(--ui73));}
+#testModelStatus72{font-size:calc(11px * var(--ui73));}
+.check72{font-size:calc(13px * var(--ui73));}
+.device72{font-size:calc(12px * var(--ui73));}
+.device72 select{font-size:calc(16px * var(--ui73));}
+.testHint72{font-size:calc(13px * var(--ui73));}
+.testRow72>b{font-size:calc(17px * var(--ui73));}
+.testScale72 button{font-size:calc(13px * var(--ui73));}
+.testComment72{font-size:calc(12px * var(--ui73));}
+#inkHint72{font-size:calc(12px * var(--ui73));}
+.practiceName72{font-size:calc(11px * var(--ui73));}
+#namesHeader66>small{font-size:calc(10px * var(--ui73));}
+}
+@media(min-width:600px){
+ .head #home,.head #theme,.head #editResult,.head #editDetails,.head #motorCriteria940{min-width:calc(44px * var(--ui73));min-height:calc(44px * var(--ui73))}
+ .head #home svg,.head #theme svg,.head #editResult svg,.head #editDetails svg,.head #motorCriteria940 svg{width:calc(24px * var(--ui73));height:calc(24px * var(--ui73))}
+ #management .managefoot button,#listview .evalfooter button,.prepFooter950 button,.importActions72 button,.importFile72{min-height:calc(44px * var(--ui73))}
+ #setup .meta921 label.float71{height:calc(44px * var(--ui73));min-height:calc(44px * var(--ui73))}
+ #setup .meta921 label.float71.filled71>span,#setup .meta921 label.float71:focus-within>span{line-height:calc(11px * var(--ui73))}
+ #setup .meta921 label.float71 input{padding-top:calc(15px * var(--ui73))!important}
+}
+@media(min-width:600px){body{font-size:calc(14px * var(--ui73))}}

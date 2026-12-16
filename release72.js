@@ -22,7 +22,7 @@ function editPracticeName72(){
 }
 function practiceHeader72(){
  if(screen!=='eval')return;
- if(practice72)$('home').setAttribute('aria-label','Zurück zum Training');
+ if(practice72){$('home').setAttribute('aria-label','Zurück zum Training');$('attendanceStatus').textContent='T';$('headerNumber').textContent='T';}
  if(!practice72){$('prev').textContent='‹ Letzter';$('next').hidden=false;return;}
  const name=$('namesHeader66'),n=session.config.names66[session.current]||{},text=[n.first,n.last].filter(Boolean).join(' ');
  name.hidden=false;name.innerHTML='<button class="practiceName72" type="button" aria-label="Name bearbeiten">'+esc(text||'Name +')+'</button><small>Training</small>';
@@ -54,18 +54,7 @@ const oldShow72=show;show=function(s){
  if(screen==='eval')practiceHeader72();
 };
 // One pen icon; no persistent microphone lock or grade reference.
-inkMarkers961=function(){
- if(!session)return;const all=inkEntries961(),list=$('inkList961');list.hidden=!all.length;list.textContent='Handschrift ('+all.length+')';
- if(screen==='list'){for(const tr of $('listrows').querySelectorAll('tr[data-n]:not(.lpTopicRow931)')){const note=all.find(e=>e.target.n===Number(tr.dataset.n));if(!note||tr.querySelector('.inkParticipant72'))continue;const b=document.createElement('button');b.type='button';b.className='inkParticipant72';b.innerHTML=inkIcon962;b.setAttribute('aria-label','Offene Handschriftnotiz');b.onclick=e=>{e.stopPropagation();inkOpen961(note.target,true);};tr.cells[0].append(b);}return;}
- if(screen!=='eval')return;
- for(const b of $('sheet').querySelectorAll('button.general[data-action="general"], .assessment button.lpShared930')){
-  const t=inkTarget961(b);if(!t)continue;const note=inkFind961(t),parent=b.parentElement;
-  let icon=parent.querySelector(':scope > .inkButton72');b.classList.add('inkField72');parent.classList.add('inkHost72');
-  if(!icon){icon=document.createElement('button');icon.type='button';icon.className='inkButton72';icon.innerHTML=inkIcon962;parent.append(icon);}
-  icon.hidden=rec().absent||(!canEdit(rec())&&!note);icon.classList.toggle('hasInk72',!!note);icon.setAttribute('aria-label',note?'Handschriftliche Notiz öffnen':'Handschriftliche Notiz hinzufügen');
-  icon.onclick=e=>{e.preventDefault();e.stopPropagation();if(rec().absent||!canEdit(rec())&&!note)return;inkOpen961(t,!canEdit(rec())&&!!note);};
- }
-};
+// Handwriting markers are rendered by handwriting73.js.
 const inkOpen72=inkOpen961;inkOpen961=function(t,transfer=false){
  if(!inkRecord961(t))return;inkOpen72(t,transfer);
  if(inkDialog961.open){if(inkResume961)inkResume961.active=false;resetContext();$('inkHint72').hidden=!!transfer;}

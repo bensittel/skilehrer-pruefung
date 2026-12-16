@@ -1,5 +1,5 @@
-# Notenblatt App V0.9.72
-Stand: 16.12.2026. Basis: V0.9.71, Commit 2131bf9f06f0507419a210125144cb30faffbdf1. **Eigenes Prüfungsarchiv `notenblatt-v0972-exams`; keine Datenmigration.** Frühere Archive bleiben unverändert. Abschnittsbezogen Plus ist der Standard für neue Motorik-Prüfungen. Methodik wie V67, keine neue Benotungslogik, Level 2/3/Staatlich bleiben in der Vorbereitung wie bisher gesperrt.
+# Notenblatt App V0.9.73
+Stand: 16.12.2026. Basis: veröffentlichte V0.9.72. **Prüfungsarchiv `notenblatt-v0972-exams` bleibt erhalten; keine Datenmigration.** Frühere Archive bleiben unverändert. Abschnittsbezogen Plus ist der Standard für neue Motorik-Prüfungen. Methodik wie V67, keine neue Benotungslogik, Level 2/3/Staatlich bleiben in der Vorbereitung wie bisher gesperrt.
 
 ## Inbetriebnahme
 Dateien in das bestehende GitHub-Pages-Webroot übernehmen (nicht per file:// öffnen). HTTPS, Service Worker und Mikrofonberechtigung sind nötig. Vor dem ersten Außeneinsatz auf dem Zielgerät online starten, DSLV-Sprachmodell vollständig laden und Decoderprüfung abwarten. Danach im Flugmodus App wirklich schließen und neu starten, Diktat testen. Speicherung hängt vom Browser/OS und verfügbarem Gerätespeicher ab. Bei fehlendem Modell Internet und Einrichtung erneut wählen; kein automatischer Wechsel zu Browser-Erkennung. Browser-Erkennung bleibt nur explizite Diagnoseoption. Die PWA lädt nur das fest definierte M10-Modell DSLV-50 (46.390.812 Byte) und die Vosk-Laufzeit (5.804.767 Byte), zusätzlich entpackte lokale Decoderdaten. Fachwortkorrektur P1 ist standardmäßig aktiv und separat abwählbar. Mikrofon- und Prüfungsdaten werden lokal verarbeitet; bei expliziter Wahl der Browser-Diagnose kann die Browser-Erkennung anders arbeiten. Keine Audiodateien gespeichert.
@@ -35,3 +35,16 @@ Live-Bereitstellung erfolgt wie bisher aus dem öffentlich erreichbaren Ski-Spra
 - Notfall-Handschrift: Motorik allgemeiner Kommentar, Methodik Unterrichtsführung; ein Stift-Symbol, eine Notiz pro Feld, später als Text übernehmen.
 - Adaptives allgemeines Kommentarfeld, kompakter Moduswechsel, Level-Hinweise. Fünf aktualisierte PDFs.
 - Testabnahme: JavaScript-Syntax; Node-Regressionsprüfungen einschließlich Startlisten, Datenisolation, Lexikon und Notizzielen. Reale iOS/Android-, Offline-Kaltstart- und Mikrofonabnahme weiterhin offen.
+
+
+## V0.9.73 – Vollversion (zur Freigabe vorbereitet)
+- Prüfungsliste: stabile Fußleiste; Import aus Zwischenablage oder Datei mit Vorschau und getrennten Eingabeentwürfen.
+- Teilnehmerliste: 20 px fett, rechtsbündig und einzeilig; Namen linksbündig. Filter Alle / Nicht konform / Nicht bestätigt / Nicht bestanden (ab Gesamtnote 5,0; 4,5 bestanden, DNS ausgeschlossen).
+- Methodik: Themenpool mit Farbfleck und mehrzeiligem 15-px-Thema; Level-/Disziplinblöcke nur auf Prüfungsdaten; zentraler orangefarbener Pausenhinweis, Plausibilitätswarnung ohne Bewertungsänderung. Kompaktes Intro-Bearbeiten-Symbol, Bewertungsfarben im Hellmodus.
+- Handschrift: gemeinsames, chronologisches Notizblatt je Teilnehmer; Stift links am allgemeinen Motorik-Kommentar und bei Methodik-Intro/Unterrichtsführung. Dritter Bedienmodus unter … ermöglicht Zugriff aus jedem Kommentarfeld, ohne automatische Mikrofonaktivierung. Schrift abschnittsweise als Text übertragen; Original erst nach erfolgreichem Speichern entfernen. Rückgängig, Wiederholen, Radierer und eigene Scrollleiste.
+- Training: T statt Teilnehmernummer; aktualisierte in-App-Anleitung und fünf PDFs. Keine Erwähnung des alternativen Sprachmodus in Tutorials oder PDFs.
+- Tablet: 20/30 % Skalierung der festen Schriftgrößen und ausgewählter Bedienelemente, vorhandene adaptive Bewertungslayouts beibehalten.
+- Archiv und Modellcache der produktiven V0.9.72 bleiben erhalten. Keine Veröffentlichung ohne Freigabe.
+
+### Abnahme
+Syntax, Modul- und Regressionstests sowie Assetreferenzen geprüft. Browser-/iOS-/Android-Layout, echte Hand- und Stifteingabe, Mikrofon und Offline-Kaltstart **noch nicht auf physischen Geräten abgenommen**. Lokales Chromium-Binary fehlt; Vosk-WASM-Ressourcen liegen nicht lokal vor. Die fünf PDF-Ausgaben wurden gerendert und auf Layout geprüft.

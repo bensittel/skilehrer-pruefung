@@ -5,13 +5,13 @@ function hasDictation71(){
  const c=ctx956();return !!c?.valid956;
 }
 function micGate71(){
- if(mode951()==='hybrid'&&engine.active&&!hasDictation71())engine.stop();
+ if(engine.active&&(mode951()==='ink'||mode951()==='hybrid'&&!hasDictation71()))engine.stop();
 }
 const baseTarget71=target956;
 target956=function(){baseTarget71();micGate71();};
 const baseStart71=startMic;
 startMic=function(force=false){
- if(screen!=='eval'||!session||session.ended||document.hidden||inkLocked962())return;
+ if(mode951()==='ink'||screen!=='eval'||!session||session.ended||document.hidden||inkLocked962())return;
  if(mode951()==='voice'){if(engine.active)return;if(portraitBlocked){resumeMicAfterRotation=true;return;}if($('modal').open||$('readDetails940').open||$('reviewDialog952').open||$('diag956').open)return;return engine.start();}
  if(!canEdit(rec())||rec().absent)return;
  if(mode951()==='hybrid'&&!hasDictation71())return;
@@ -91,7 +91,7 @@ $('theme').onclick=()=>{
  if(screen!=='eval'){menuOld71();return;}
  const mode=mode951();
  if(engine.active)stopMic();
- ask('Notenblatt', '<div class="menu71"><h3>Bedienmodus</h3><label class="mode71"><input type="radio" name="mode71" value="hybrid" '+(mode==='hybrid'?'checked':'')+'><span><b>Hybrid (Standard)</b><small>Diktierziel über Bewertung auswählen, dann sprechen.</small></span></label><label class="mode71"><input type="radio" name="mode71" value="voice" '+(mode==='voice'?'checked':'')+'><span><b>Sprachmodus (Alternative)</b><small>Bewertung, Diktierziel und Navigation per Sprache steuern.</small></span></label><h3>Einstellungen</h3><button type="button" class="menuAction71" id="speechMenu71"><span>Spracherkennung</span><span>›</span></button><label class="menuSelect71">Darstellung<select id="theme71"><option value="auto" '+((prefs.theme67||'auto')==='auto'?'selected':'')+'>Automatisch</option><option value="dark" '+(prefs.theme67==='dark'?'selected':'')+'>Dunkel</option><option value="light" '+(prefs.theme67==='light'?'selected':'')+'>Hell</option></select></label><button type="button" class="menuAction71" id="openDiag71" '+(hybrid956.pending.some(x=>x.exam===session?.id)?'':'hidden')+'><span>Offene Diktate</span><span>›</span></button><button type="button" class="menuAction71" id="commands71"><span>Sprachbefehle</span><span>›</span></button></div>',()=>{applyTheme67($('theme71').value);applyMode71(document.querySelector('input[name=mode71]:checked').value);},'Übernehmen','other',true);
+ ask('Notenblatt', '<div class="menu71"><h3>Bedienmodus</h3><label class="mode71"><input type="radio" name="mode71" value="hybrid" '+(mode==='hybrid'?'checked':'')+'><span><b>Hybrid (Standard)</b><small>Diktierziel über Bewertung auswählen, dann sprechen.</small></span></label><label class="mode71"><input type="radio" name="mode71" value="voice" '+(mode==='voice'?'checked':'')+'><span><b>Sprachmodus (Alternative)</b><small>Bewertung, Diktierziel und Navigation per Sprache steuern.</small></span></label><label class="mode71"><input type="radio" name="mode71" value="ink" '+(mode==='ink'?'checked':'')+'><span><b>Handschrift</b><small>Notfallmodus · gemeinsames Notizblatt.</small></span></label><h3>Einstellungen</h3><button type="button" class="menuAction71" id="speechMenu71"><span>Spracherkennung</span><span>›</span></button><label class="menuSelect71">Darstellung<select id="theme71"><option value="auto" '+((prefs.theme67||'auto')==='auto'?'selected':'')+'>Automatisch</option><option value="dark" '+(prefs.theme67==='dark'?'selected':'')+'>Dunkel</option><option value="light" '+(prefs.theme67==='light'?'selected':'')+'>Hell</option></select></label><button type="button" class="menuAction71" id="openDiag71" '+(hybrid956.pending.some(x=>x.exam===session?.id)?'':'hidden')+'><span>Offene Diktate</span><span>›</span></button><button type="button" class="menuAction71" id="commands71"><span>Sprachbefehle</span><span>›</span></button></div>',()=>{applyTheme67($('theme71').value);applyMode71(document.querySelector('input[name=mode71]:checked').value);},'Übernehmen','other',true);
  const d=$('modal');d.classList.add('bottom71');d.addEventListener('close',()=>d.classList.remove('bottom71'),{once:true});
  $('speechMenu71').onclick=()=>{closeModal();openSpeechTest72();};
  $('openDiag71').onclick=()=>{closeModal();openDiag956();};
