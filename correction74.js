@@ -1,0 +1,149 @@
+'use strict';
+// V0.9.74 TEST: gesture, dictation and participant-scoped corrections.
+// Deletion and delayed recognizer results share the *visible* comment-field identity.
+const deleted74=new WeakMap();
+function visibleMotorId74(c,d){
+ if(d.id==='general')return 'general';
+ if(d.id.startsWith('section:')||d.id.startsWith('group:'))return d.id;
+ if(sectionPlus68(c))return 'section:'+d.section+'-'+(taskCriterion(d.key)?'task':'move');
+ if(sectionMode65(c))return 'section:'+d.section;
+ if(mixed(c))return 'group:'+groupFor930(d.key);
+ return d.id;
+}
+function fieldKey74(t){return t.kind==='lp'?'lp:'+t.view+':'+(t.point??''):'motor:'+t.id;}
+function fieldContext74(c){
+ if(!c||!c.record956||!session)return null;
+ if(c.lp956){if(c.lpTarget==='title'||c.lpView==='topic')return null;return fieldKey74({kind:'lp',view:c.lpView,point:c.lpView==='points'?c.lpId:null});}
+ return c.target?.id?fieldKey74({kind:'motor',id:visibleMotorId74(session.config,c.target)}):null;
+}
+function isDeleted74(c){
+ const k=fieldContext74(c),epoch=k&&deleted74.get(c?.record956)?.get(k);
+ return typeof epoch==='number'&&Number(c.epoch)<=epoch;
+}
+function targetObject74(r,t){return t.view==='intro'?r.lp?.intro:t.view==='assessment'?r.lp?.assessment:r.lp?.points?.find(x=>x.id===t.point);}
+function eraseComment74(r,c,t){
+ if(t.kind==='lp'){const o=targetObject74(r,t);if(!o)return false;o.comment='';o.comments={};return true;}
+ const id=t.id;
+ if(id==='general'){r.general='';r.generalFree65='';r.generalRefs65={};return true;}
+ if(id.startsWith('section:')){
+  const area=id.slice(8),[sec,kind]=area.split('-');
+  if(r.sectionComments65)delete r.sectionComments65[area];
+  for(const k of keys(c))if((!kind||taskCriterion(k)===(kind==='task'))&&r.cells[sec+':'+k])r.cells[sec+':'+k].comment='';
+  return true;
+ }
+ if(id.startsWith('group:')){const i=Number(id.slice(6));if(r.groupComments930)delete r.groupComments930[i];
+  for(const [sec,k] of groupSlots930(c,i))if(r.cells[sec+':'+k])r.cells[sec+':'+k].comment='';return true;}
+ if(r.cells[id])r.cells[id].comment='';return true;
+}
+let tap74=null;
+function validGesture74(t,r,draft){return screen==='eval'&&session?.id===t.exam&&session.current===t.n&&resultDraft===draft&&rec()===r&&canEdit(r)&&!r.absent&&!$('modal').open;}
+function deleteDialog74(t,r,draft){
+ if(!validGesture74(t,r,draft))return;
+ const was=engine.active, cutoff=dictationEpoch;
+ // Close recognition boundary before showing the confirmation. The capture stays warm.
+ ask('Kommentar löschen?','Nur der Kommentar dieses Feldes wird gelöscht. Bewertungen, Noten und handschriftliche Notizen bleiben erhalten.',()=>{
+  if(screen!=='eval'||session?.id!==t.exam||session.current!==t.n||resultDraft!==draft||rec()!==r||!canEdit(r)||r.absent)return;
+  const before=clone(r);if(!eraseComment74(r,session.config,t))return;
+  if(!save()){for(const k of Object.keys(r))delete r[k];Object.assign(r,before);toast('Kommentar konnte nicht gelöscht werden');return;}
+  let map=deleted74.get(r);if(!map)deleted74.set(r,map=new Map());map.set(fieldKey74(t),cutoff);
+  // Discard interim results and unresolved fragments explicitly belonging to the deleted field.
+  for(const [id,s] of hybrid956.previews)if(isDeleted74(s.ctx))hybrid956.previews.delete(id);
+  const old=hybrid956.pending.length;
+  hybrid956.pending=hybrid956.pending.filter(s=>!(s.exam===t.exam&&s.participant===t.n&&s.candidates?.length&&s.candidates.every(x=>fieldContext74({...x,record956:r})===fieldKey74(t))));
+  if(old!==hybrid956.pending.length)persistPending956();
+  resetContext();lpTarget='';target956();render();toast('Kommentar gelöscht');
+ },'Löschen');
+ $('okModal').classList.add('delete-confirm');
+ if(session.config.discipline==='lehrprobe')lpTarget='';
+ target956();
+ $('modal').addEventListener('close',()=>{if(was&&micAllowed74()&&!engine.active)startMic(true);if(screen==='eval')render();},{once:true});
+}
+inkTap961=function(b,single){
+ const t=inkTarget961(b);if(!t||!session||!canEdit(rec())||rec().absent||b.disabled)return;
+ const r=rec(),draft=resultDraft,k=fieldKey74(t),now=performance.now();
+ if(tap74&&tap74.r===r&&tap74.draft===draft&&tap74.key===k&&now-tap74.at<=340&&tap74.epoch===dictationEpoch){
+  clearTimeout(tap74.timer);tap74=null;deleteDialog74(t,r,draft);return;
+ }
+ if(tap74?.timer){clearTimeout(tap74.timer);tap74=null;}
+ // Normal hybrid input is immediate; only handwriting opening waits for a second tap.
+ if(mode951()==='ink'){
+  const p={r,draft,key:k,at:now,epoch:dictationEpoch,timer:null};tap74=p;
+  p.timer=setTimeout(()=>{if(tap74===p){tap74=null;if(validGesture74(t,r,draft))openSheet73(t);}},340);
+ }else{single();tap74={r,draft,key:k,at:now,epoch:dictationEpoch};}
+};
+// Ink mode still supports the same deletion gesture and a deliberate long tap to keyboard.
+let inkPress74=null;
+document.addEventListener('pointerdown',e=>{
+ const b=inkField73(e);if(mode951()!=='ink'||!b||b.disabled||!e.isPrimary||e.button!==0)return;
+ e.stopPropagation();inkPress74={b,id:e.pointerId,x:e.clientX,y:e.clientY,at:performance.now()};
+},true);
+document.addEventListener('pointercancel',()=>inkPress74=null,true);
+document.addEventListener('pointerup',e=>{
+ const p=inkPress74;inkPress74=null;if(!p||p.id!==e.pointerId||mode951()!=='ink')return;
+ e.stopPropagation();if(Math.hypot(e.clientX-p.x,e.clientY-p.y)>10||!p.b.isConnected)return;
+ if(performance.now()-p.at>=500){if(tap74?.timer)clearTimeout(tap74.timer);tap74=null;
+  const t=inkTarget961(p.b);if(!t)return;
+  if(t.kind==='lp')lpCommentTap951(t.view,true);else keyboard951(()=>t.id==='general'?editGeneral():editCell(t.id));
+ }else inkTap961(p.b,()=>{});
+},true);
+document.addEventListener('click',e=>{if(mode951()==='ink'&&inkField73(e)){e.preventDefault();e.stopImmediatePropagation();}},true);
+// Invalidate pending context for a deleted field, and ignore speech without a target.
+const recoverBase74=recover956;
+recover956=function(s,reason){if(isDeleted74(s.ctx)||(!s.ctx?.valid956&&!s.candidates?.some(c=>c?.valid956)))return;return recoverBase74(s,reason);};
+const commitBase74=commit956;
+commit956=function(s){
+ const c=s.ctx;if(isDeleted74(c))return true;
+ if(!c?.valid956)return true;
+ // An unequivocal late result belongs to the original participant, never to the new one.
+ if(session&&screen==='eval'&&session.id===c.exam&&session.current!==c.participant&&tutorial===c.tutorial&&!c.draft&&!resultDraft&&!session.ended){
+  const r=session.records[c.participant],t=s.m10?s.text.trim():correctWords919(s.text.trim());
+  if(!r||r!==c.record956||r.confirmed||r.absent||!t)return recover956(s,'Ursprünglicher Teilnehmer nicht mehr bearbeitbar'),false;
+  const before=clone(r),join=(a,b)=>[a,b].filter(Boolean).join('; ');
+  if(c.lp956){
+   if(c.lpView==='topic')r.topic=t;
+   else{const o=targetObject74(r,{view:c.lpView,point:c.lpId});if(!o||o!==c.lpObject955)return recover956(s,'Ursprüngliche Aufgabe nicht mehr vorhanden'),false;
+    if(c.lpTarget==='title')o.title=[o.title,t].filter(Boolean).join(' ');
+    else if(c.lpTarget==='comment')o.comment=join(o.comment,t);
+    else if(c.lpTarget?.startsWith('criterion:')){o.comments??={};const k=c.lpTarget.slice(10);o.comments[k]=join(o.comments[k],t);}
+    else return false;o.done=false;}
+  }else{
+   const d=c.target;if(!d?.id)return false;
+   if(d.id==='general'){if(sectionMode65(session.config)&&!sectionPlus68(session.config))appendGeneral65(r,t,d.hour);else r.general=join(normalizeGeneral950(r.general),d.hour?clockRef961(d.hour)+': '+t:t)+';';}
+   else if(d.id.startsWith('group:')){r.groupComments930??={};const i=d.id.slice(6);r.groupComments930[i]=join(r.groupComments930[i],t);}
+   else if(d.id.startsWith('section:')){r.sectionComments65??={};const i=d.id.slice(8);r.sectionComments65[i]=join(r.sectionComments65[i],(sectionPlus68(session.config)?reference68(d):'')+t);}
+   else if(d.key){r.cells[d.id]??={grade:null,auto:false,comment:''};r.cells[d.id].comment=join(r.cells[d.id].comment,(sectionPlus68(session.config)?reference68(d):'')+t);}
+   else return false;
+  }
+  if(!save()){for(const k of Object.keys(r))delete r[k];Object.assign(r,before);recover956(s,'Speichern fehlgeschlagen');return false;}return true;
+ }
+ return commitBase74(s);
+};
+// Merge old repeated notes with identical source identity, keeping every stroke and first tag order.
+function mergeNoteBlocks74(list){
+ const result=[],byKey=new Map();
+ for(const entry of list){
+  const k=source73(entry.target),existing=byKey.get(k);
+  if(!existing){byKey.set(k,entry);result.push(entry);continue;}
+  const oldH=height73(existing),incomingH=height73(entry),offset=Math.max(100,Math.ceil((maxY73(existing)+70)/100)*100);
+  resize73(existing,offset+incomingH);
+  for(const stroke of entry.strokes){const st=clone(stroke);for(const p of st.p)p[1]=(offset+p[1]*incomingH)/height73(existing);existing.strokes.push(st);}
+ }
+ return result;
+}
+// Leave level catalogue unchanged. Existing saved exam snapshots are not migrated.
+const marker74=inkMarkers961;
+inkMarkers961=function(){
+ marker74();
+ if(screen!=='eval'||!session)return;
+ for(const group of $('sheet').querySelectorAll('.lpGroup930.inkHost73')){
+  const field=group.querySelector('.lpShared930'),icon=group.querySelector(':scope > .inkButton73');
+  if(!field||!icon)continue;
+  const host=document.createElement('div');host.className='commentHost74';field.before(host);host.append(icon,field);group.classList.remove('inkHost73');
+ }
+ // Outside the classic general comment: put the icon beside the field rather than over it.
+ for(const row of $('sheet').querySelectorAll('.turnRow940.inkHost73')){
+  const field=row.querySelector('button.general'),icon=row.querySelector(':scope > .inkButton73');if(!field||!icon)continue;
+  const host=document.createElement('div');host.className='classicHost74';field.before(host);host.append(icon,field);row.classList.remove('inkHost73');
+ }
+ if(practice72)$('attendanceStatus').setAttribute('aria-label','Training T');
+};

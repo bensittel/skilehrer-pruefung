@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.resolve(__dirname,'..'), html=fs.readFileSync(path.join(root,'index.html'),'utf8'), speech=fs.readFileSync(path.join(root,'speech63.js'),'utf8'), css=fs.readFileSync(path.join(root,'v67.css'),'utf8');
 const take=(s,a,b)=>{const i=s.indexOf(a),j=s.indexOf(b,i);assert(i>=0&&j>i);return s.slice(i,j);};
-const el=()=>({dataset:{}});
+const el=()=>({dataset:{},closest(){return this;}});
 function entry(id){const title=el(),comment=el(),grade=el();grade.dataset.lpGrade='Organisation';grade.closest=()=>grade;return {dataset:{entry929:String(id)},title,comment,grade,querySelector:s=>s==='.lp-title931'?title:comment,querySelectorAll:s=>s==='[data-lp-grade]'?[grade]:[]};}
 let rows=[entry(1),entry(2)],mic=el(),ctx={lp956:true,valid956:true,lpView:'points',lpTarget:'title',lpId:1};
 const sheet={querySelectorAll:()=>rows};
@@ -14,10 +14,10 @@ const marked=()=>nodes().filter(n=>'ready63'in n.dataset);
 c.paint();assert.deepEqual(marked(),[rows[0].title]);assert.equal(rows[0].title.dataset.ready63,'ready');
 ctx.lpTarget='comment';c.paint();assert.deepEqual(marked(),[rows[0].comment]);
 ctx.lpTarget='title';ctx.lpId=2;c.paint();assert.deepEqual(marked(),[rows[1].title]);
-c.ready=false;c.paint();assert.equal(rows[1].title.dataset.ready63,'wait');
+c.ready=false;c.paint();assert.deepEqual(marked(),[]);assert.equal(mic.dataset.ready63,'wait');
 c.ready=true;c.paint();assert.equal(rows[1].title.dataset.ready63,'ready');
 const old=rows[1];rows[1]=entry(2);c.paint();assert.deepEqual(marked(),[rows[1].title]);assert.notEqual(rows[1].title,old.title);
-ctx.lpTarget='criterion:Organisation';c.paint();assert.deepEqual(marked(),[rows[1].comment,rows[1].grade]);
+ctx.lpTarget='criterion:Organisation';c.paint();assert.deepEqual(marked(),[rows[1].comment]);
 engine.active=false;c.paint();assert.deepEqual(marked(),[]);assert.equal(mic.dataset.ready63,undefined);
 engine.active=true;ctx.valid956=false;c.paint();assert.deepEqual(marked(),[]);
 // The higher-specificity legacy title selector used to defeat the common ready marker.

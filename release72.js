@@ -22,7 +22,7 @@ function editPracticeName72(){
 }
 function practiceHeader72(){
  if(screen!=='eval')return;
- if(practice72){$('home').setAttribute('aria-label','Zurück zum Training');$('attendanceStatus').textContent='T';$('headerNumber').textContent='T';}
+ if(practice72){$('home').setAttribute('aria-label','Zurück zum Training');$('attendanceStatus').textContent='T';$('attendanceStatus').setAttribute('aria-label','Training T');$('headerNumber').textContent='T';}
  if(!practice72){$('prev').textContent='‹ Letzter';$('next').hidden=false;return;}
  const name=$('namesHeader66'),n=session.config.names66[session.current]||{},text=[n.first,n.last].filter(Boolean).join(' ');
  name.hidden=false;name.innerHTML='<button class="practiceName72" type="button" aria-label="Name bearbeiten">'+esc(text||'Name +')+'</button><small>Training</small>';
@@ -65,10 +65,10 @@ const inkTransfer72=inkTransferOpen961;inkTransferOpen961=function(){inkTransfer
 function fitGeneral72(){
  cancelAnimationFrame(layoutFrame72);layoutFrame72=requestAnimationFrame(()=>{
   const sheet=$('sheet'),plus=sheet.querySelector(':scope > .plus68');if(screen!=='eval'||!plus)return;
-  plus.style.setProperty('--general72','60px');
+  const factor=Number(getComputedStyle(document.documentElement).getPropertyValue('--ui73'))||1,base=60*factor;plus.style.setProperty('--general72',base+'px');
   // Force layout at normal size, then use the measured overflow, not a phone model or width.
   const overflow=Math.max(0,sheet.scrollHeight-sheet.clientHeight);
-  if(overflow>1)plus.style.setProperty('--general72',Math.max(30,60-Math.ceil(overflow))+'px');
+  if(overflow>1)plus.style.setProperty('--general72',Math.max(30,base-Math.ceil(overflow))+'px');
  });
 }
 const r72=render;render=function(){r72();if(screen==='eval'){practiceHeader72();fitGeneral72();}if(screen==='list')inkMarkers961();};

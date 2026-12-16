@@ -1,5 +1,5 @@
-# Notenblatt App V0.9.73
-Stand: 16.12.2026. Basis: veröffentlichte V0.9.72. **Prüfungsarchiv `notenblatt-v0972-exams` bleibt erhalten; keine Datenmigration.** Frühere Archive bleiben unverändert. Abschnittsbezogen Plus ist der Standard für neue Motorik-Prüfungen. Methodik wie V67, keine neue Benotungslogik, Level 2/3/Staatlich bleiben in der Vorbereitung wie bisher gesperrt.
+# Notenblatt App V0.9.74 TEST
+Stand: 17.12.2026. Basis: veröffentlichte V0.9.73. Dieser Stand ist eine Testversion, keine Vollversion. **Prüfungsarchiv `notenblatt-v0972-exams` bleibt erhalten; keine Datenmigration.** Frühere Archive bleiben unverändert. Abschnittsbezogen Plus ist der Standard für neue Motorik-Prüfungen. Methodik wie V67, keine neue Benotungslogik, Level 2/3/Staatlich bleiben in der Vorbereitung wie bisher gesperrt.
 
 ## Inbetriebnahme
 Dateien in das bestehende GitHub-Pages-Webroot übernehmen (nicht per file:// öffnen). HTTPS, Service Worker und Mikrofonberechtigung sind nötig. Vor dem ersten Außeneinsatz auf dem Zielgerät online starten, DSLV-Sprachmodell vollständig laden und Decoderprüfung abwarten. Danach im Flugmodus App wirklich schließen und neu starten, Diktat testen. Speicherung hängt vom Browser/OS und verfügbarem Gerätespeicher ab. Bei fehlendem Modell Internet und Einrichtung erneut wählen; kein automatischer Wechsel zu Browser-Erkennung. Browser-Erkennung bleibt nur explizite Diagnoseoption. Die PWA lädt nur das fest definierte M10-Modell DSLV-50 (46.390.812 Byte) und die Vosk-Laufzeit (5.804.767 Byte), zusätzlich entpackte lokale Decoderdaten. Fachwortkorrektur P1 ist standardmäßig aktiv und separat abwählbar. Mikrofon- und Prüfungsdaten werden lokal verarbeitet; bei expliziter Wahl der Browser-Diagnose kann die Browser-Erkennung anders arbeiten. Keine Audiodateien gespeichert.
@@ -48,3 +48,12 @@ Live-Bereitstellung erfolgt wie bisher aus dem öffentlich erreichbaren Ski-Spra
 
 ### Abnahme
 Syntax, Modul- und Regressionstests sowie Assetreferenzen geprüft. Browser-/iOS-/Android-Layout, echte Hand- und Stifteingabe, Mikrofon und Offline-Kaltstart **noch nicht auf physischen Geräten abgenommen**. Lokales Chromium-Binary fehlt; Vosk-WASM-Ressourcen liegen nicht lokal vor. Die fünf PDF-Ausgaben wurden gerendert und auf Layout geprüft.
+
+## V0.9.74 TEST
+- Gezielter Abgleich der Anforderungen: siehe [ANFORDERUNGEN.md](ANFORDERUNGEN.md).
+- Doppeltippen auf Kommentar: Löschen mit Bestätigung, isolierte Datenänderung und Sperre alter Diktate.
+- Grüner Rahmen am tatsächlichen aufnahmebereiten Diktierziel. Mikrofonsitzung bleibt bei Bedarf bereit; explizit ausgeschaltet bleibt aus. Verspätete eindeutig zuordenbare Diktate bleiben beim ursprünglichen Teilnehmer.
+- Methodik: einheitliche Bewertungshöhen, kompakter minimierter Verlauf, Intro-Pause, unveränderlicher Standardthemenpool in Grundlagen.
+- Handschrift: je sichtbarem Quellfeld ein Block; bestehende Blöcke zusammenführen, Strokes bewahren.
+- Keine PDF-Aktualisierung im Teststand. Archiv und Modellcache bleiben erhalten.
+- Node-Regressionsprüfungen einschließlich neuer tests/correction74.cjs; echte Geräteabnahme bleibt offen.

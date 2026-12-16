@@ -1,0 +1,55 @@
+/* One outline for the actual field, not the text inline or the surrounding controls. */
+#sheet [data-ready63="ready"].comment,#sheet button.general[data-ready63="ready"],#sheet.lpSheet .lpShared930[data-ready63="ready"],#sheet.lpSheet .lp-title931[data-ready63="ready"]{outline:2px dashed var(--target67)!important;outline-offset:-2px!important;box-shadow:none!important;border-color:transparent!important}
+#sheet [data-ready63="wait"]{outline:none!important;box-shadow:none!important}
+#sheet .commentHost74{display:flex;flex-direction:column;align-items:stretch;min-width:0;gap:2px}
+#sheet .commentHost74 .inkButton73,#sheet .classicHost74 .inkButton73{position:static;flex:none;align-self:flex-end}
+#sheet .commentHost74 .lpShared930{flex:1;min-height:64px;height:auto;max-height:none;contain:none;padding:5px!important}
+#sheet .classicHost74{display:flex;min-width:0;flex:1;gap:2px}
+#sheet .classicHost74 .inkButton73{align-self:flex-start}
+#sheet .classicHost74 button.general{flex:1;min-width:0;width:auto}
+#sheet .generalRow65 .area65.inkHost73 .inkButton73{left:calc(-1 * 36px * var(--ui73));top:0}
+#sheet .generalRow65 .area65.inkHost73 .general{padding-left:6px!important}
+#sheet.lpSheet{position:relative}
+#sheet.lpSheet .introPause74{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:4;display:flex;align-items:center;gap:8px;white-space:nowrap;border-radius:6px;background:rgba(239,163,27,.83);color:#172c3c;font-size:clamp(18px,5vw,25px);font-weight:800;padding:8px 18px}
+#sheet.lpSheet .collapsedFlow66{display:flex;align-items:center;justify-content:space-between}
+#sheet.lpSheet .lpSectionWrap954:not(:has(.lpSectionSummary937)):not(:has(.reviewOpen952)){grid-template-columns:minmax(0,1fr) 24px}
+#listview .rosterHeading71{width:auto;text-align:left;letter-spacing:0;overflow-wrap:normal}
+#listrows .roster71>b{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+#sheet.lpSheet .lpGroup930{--point-label74:calc(44px * var(--ui73));--scale-w74:calc(174px * var(--ui73));--grade-h74:calc(31px * var(--ui73));--assessment-label74:calc(114px * var(--ui73));min-width:0}
+#sheet.lpSheet .lpGroup930.point952{grid-template-columns:minmax(0,calc(var(--point-label74) + var(--scale-w74) + 5px)) minmax(0,1fr);gap:5px}
+#sheet.lpSheet .pointRow952{grid-template-columns:var(--point-label74) minmax(0,1fr);height:var(--grade-h74);min-height:var(--grade-h74);gap:5px}
+#sheet.lpSheet .pointLabel952.swz953{font-size:calc(16px * var(--ui73));letter-spacing:-.3px}
+#sheet.lpSheet .pointLabel952:has(.warn73){gap:1px;min-height:var(--grade-h74)}
+#sheet.lpSheet .warn73{flex:1;min-width:0;min-height:var(--grade-h74);font-size:calc(15px * var(--ui73))}
+#sheet.lpSheet .lpGroup930.assessment{grid-template-columns:minmax(0,calc(var(--assessment-label74) + var(--scale-w74) + 5px)) minmax(0,1fr)}
+#sheet.lpSheet .lpGroup930.assessment .lp-row924{grid-template-columns:var(--assessment-label74) minmax(0,1fr);gap:5px;height:var(--grade-h74);min-height:var(--grade-h74)}
+#sheet.lpSheet .lpGroup930.assessment .lp-name{white-space:normal;overflow:visible;font-size:calc(12px * var(--ui73));line-height:1.04}
+#sheet.lpSheet .lpGroup930 .lp-cell924,#sheet.lpSheet .lpGroup930 .lp-scale924{display:flex;width:100%;height:var(--grade-h74);min-height:var(--grade-h74);max-height:none;flex-basis:auto;gap:2px;padding:0;background:transparent}
+#sheet.lpSheet .lpGroup930 .scale099btn{flex:1 1 0;min-width:0;width:auto;min-height:var(--grade-h74);height:var(--grade-h74);max-height:none;border-radius:4px;padding:0;font-size:calc(13px * var(--ui73))!important}
+#sheet.lpSheet .lpGroup930 .scale099btn:not(.sel){background:var(--panel);color:var(--fg);border:1px solid var(--line)}
+#sheet.lpSheet .lpGroup930 .lpShared930{height:auto;max-height:none;min-height:70px;overflow:auto;align-self:stretch}
+@media(max-width:390px){#sheet.lpSheet .lpGroup930.assessment{--assessment-label74:104px;--scale-w74:145px}}
+@media(max-width:350px){#sheet.lpSheet .lpGroup930.point952,#sheet.lpSheet .lpGroup930.assessment{grid-template-columns:minmax(0,1fr);--scale-w74:100%}#sheet.lpSheet .pointRow952,#sheet.lpSheet .lpGroup930.assessment .lp-row924{grid-template-columns:var(--point-label74) minmax(0,1fr)}#sheet.lpSheet .lpGroup930.assessment .lp-row924{grid-template-columns:var(--assessment-label74) minmax(0,1fr)}#sheet.lpSheet .lpGroup930 .lpShared930{min-height:76px}}
+/* Tablet geometry scales with labels; ensure at least 44px interactive area for main controls. */
+@media(min-width:600px){
+ #sheet.lpSheet .lpGroup930{--assessment-label74:calc(136px * var(--ui73));--grade-h74:calc(34px * var(--ui73));--point-label74:calc(48px * var(--ui73))}
+ #sheet.lpSheet .pointLabel952{font-size:calc(20px * var(--ui73))}
+ #sheet.lpSheet .lpGroup930.assessment .lp-name{font-size:calc(13px * var(--ui73))}
+ #sheet .matrix65{--lab65:calc(42px * var(--ui73))}
+ #sheet .clock68{min-width:calc(44px * var(--ui73));min-height:calc(44px * var(--ui73))}
+ .nav button,.listfooter button,.setupfooter button{min-height:calc(44px * var(--ui73))}
+ #note73 button{min-height:calc(44px * var(--ui73));height:calc(44px * var(--ui73))}
+ #note73 .noteTag73,#note73 .noteHint73,#note73 #noteTransfer73{font-size:calc(12px * var(--ui73))}
+}
+#rulebody .standardTopic74{display:block;width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere;min-height:44px;padding:8px;font-size:calc(15px * var(--ui73));font-weight:550}
+#speechTest72 .speechScroll72{gap:15px}
+#speechTest72 .modelCard72{gap:8px}
+@media(min-width:600px){
+ #sheet .plus68 .scale099{height:calc(36px * var(--ui73))!important}
+ #sheet .plus68 .task68 .area65{height:calc(40px * var(--ui73))}
+ #sheet .plus68 .move68,#sheet .plus68 .move68 .area65{min-height:calc(83px * var(--ui73))}
+ #sheet .plus68 .clock68{width:calc(45px * var(--ui73));height:calc(45px * var(--ui73))}
+ #sheet .plus68 .clock68 svg{width:calc(25.5px * var(--ui73));height:calc(25.5px * var(--ui73))}
+ #sheet .plus68 .move68 .areaComment65{padding-right:calc(40px * var(--ui73))!important}
+ #sheet .plus68 .areaComment65 span{line-height:calc(15px * var(--ui73))}
+}

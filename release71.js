@@ -1,24 +1,26 @@
 /* V0.9.71 – release policy, responsive interface and mode selection. */
 'use strict';
-function hasDictation71(){
- if(screen!=='eval'||!session||session.ended||document.hidden||inkLocked962())return false;
- const c=ctx956();return !!c?.valid956;
+function micAllowed74(){
+ return screen==='eval'&&!!session&&!session.ended&&!document.hidden&&!inkLocked962()&&mode951()!=='ink'&&!prefs.micManualOff74;
 }
-function micGate71(){
- if(engine.active&&(mode951()==='ink'||mode951()==='hybrid'&&!hasDictation71()))engine.stop();
-}
+function hasDictation71(){return micAllowed74()&&!!ctx956()?.valid956;}
+function micGate71(){if(engine.active&&!micAllowed74())engine.stop();}
 const baseTarget71=target956;
 target956=function(){baseTarget71();micGate71();};
 const baseStart71=startMic;
 startMic=function(force=false){
- if(mode951()==='ink'||screen!=='eval'||!session||session.ended||document.hidden||inkLocked962())return;
- if(mode951()==='voice'){if(engine.active)return;if(portraitBlocked){resumeMicAfterRotation=true;return;}if($('modal').open||$('readDetails940').open||$('reviewDialog952').open||$('diag956').open)return;return engine.start();}
- if(!canEdit(rec())||rec().absent)return;
- if(mode951()==='hybrid'&&!hasDictation71())return;
- return baseStart71(true);
+ if(!micAllowed74()||$('modal').open||$('readDetails940').open||$('reviewDialog952').open||$('diag956').open)return;
+ if(portraitBlocked){resumeMicAfterRotation=true;return;}
+ if(mode951()==='hybrid'&&!force&&!hasDictation71())return;
+ target956();if(engine.active)return true;return engine.start();
 };
 const baseStop71=stopMic;
 stopMic=function(){if(session?.config.discipline==='lehrprobe')lpTarget='';baseStop71();};
+function manualMic74(off){prefs.micManualOff74=off;try{localStorage.setItem(PREF,JSON.stringify(prefs));}catch{}}
+$('mic').onclick=()=>{
+ if(engine.active){manualMic74(true);stopMic();render();}
+ else{manualMic74(false);startMic(true);}
+};
 function dispatchVoice71(text,c){
  if(mode951()!=='voice'||!c?.voice71||!c.valid956||screen!=='eval'||!session||session.id!==c.exam||session.current!==c.participant||tutorial!==c.tutorial||resultDraft!==c.draft||$('modal').open||$('readDetails940').open||$('reviewDialog952').open||$('diag956').open)return false;
  if(c.epoch!==dictationEpoch){if(text.trim())recover956({ctx:c,candidates:[],text},'Sprachbefehl nach Zielwechsel nicht ausgeführt');return false;}
@@ -46,7 +48,7 @@ renderList=function(){
    const group=document.createElement('span');group.className='roster71';
    group.append(b); if(name)group.append(name);cell.replaceChildren(group);
  }
- const th=$('listview').querySelector('th');if(th)th.innerHTML='<span class="rosterHeading71">Nr.</span>';
+ const th=$('listview').querySelector('th');if(th)th.innerHTML='<span class="rosterHeading71">Teilnehmer</span>';
 };
 const prepBase71=setupRender;
 setupRender=function(){
@@ -91,7 +93,7 @@ $('theme').onclick=()=>{
  if(screen!=='eval'){menuOld71();return;}
  const mode=mode951();
  if(engine.active)stopMic();
- ask('Notenblatt', '<div class="menu71"><h3>Bedienmodus</h3><label class="mode71"><input type="radio" name="mode71" value="hybrid" '+(mode==='hybrid'?'checked':'')+'><span><b>Hybrid (Standard)</b><small>Diktierziel über Bewertung auswählen, dann sprechen.</small></span></label><label class="mode71"><input type="radio" name="mode71" value="voice" '+(mode==='voice'?'checked':'')+'><span><b>Sprachmodus (Alternative)</b><small>Bewertung, Diktierziel und Navigation per Sprache steuern.</small></span></label><label class="mode71"><input type="radio" name="mode71" value="ink" '+(mode==='ink'?'checked':'')+'><span><b>Handschrift</b><small>Notfallmodus · gemeinsames Notizblatt.</small></span></label><h3>Einstellungen</h3><button type="button" class="menuAction71" id="speechMenu71"><span>Spracherkennung</span><span>›</span></button><label class="menuSelect71">Darstellung<select id="theme71"><option value="auto" '+((prefs.theme67||'auto')==='auto'?'selected':'')+'>Automatisch</option><option value="dark" '+(prefs.theme67==='dark'?'selected':'')+'>Dunkel</option><option value="light" '+(prefs.theme67==='light'?'selected':'')+'>Hell</option></select></label><button type="button" class="menuAction71" id="openDiag71" '+(hybrid956.pending.some(x=>x.exam===session?.id)?'':'hidden')+'><span>Offene Diktate</span><span>›</span></button><button type="button" class="menuAction71" id="commands71"><span>Sprachbefehle</span><span>›</span></button></div>',()=>{applyTheme67($('theme71').value);applyMode71(document.querySelector('input[name=mode71]:checked').value);},'Übernehmen','other',true);
+ ask('Notenblatt', '<div class="menu71"><h3>Bedienmodus</h3><label class="mode71"><input type="radio" name="mode71" value="hybrid" '+(mode==='hybrid'?'checked':'')+'><span><b>Hybrid (Standard)</b><small>Antippen = Diktierziel über Bewertung auswählen, dann sprechen</small></span></label><label class="mode71"><input type="radio" name="mode71" value="voice" '+(mode==='voice'?'checked':'')+'><span><b>Sprachmodus (Alternative)</b><small>Bewertung, Diktierziel und Navigation per Sprache steuern.</small></span></label><label class="mode71"><input type="radio" name="mode71" value="ink" '+(mode==='ink'?'checked':'')+'><span><b>Handschrift</b><small>Notfallmodus · gemeinsames Notizblatt.</small></span></label><h3>Einstellungen</h3><button type="button" class="menuAction71" id="speechMenu71"><span>Spracherkennung</span><span>›</span></button><label class="menuSelect71">Darstellung<select id="theme71"><option value="auto" '+((prefs.theme67||'auto')==='auto'?'selected':'')+'>Automatisch</option><option value="dark" '+(prefs.theme67==='dark'?'selected':'')+'>Dunkel</option><option value="light" '+(prefs.theme67==='light'?'selected':'')+'>Hell</option></select></label><button type="button" class="menuAction71" id="openDiag71" '+(hybrid956.pending.some(x=>x.exam===session?.id)?'':'hidden')+'><span>Offene Diktate</span><span>›</span></button><button type="button" class="menuAction71" id="commands71"><span>Sprachbefehle</span><span>›</span></button></div>',()=>{applyTheme67($('theme71').value);applyMode71(document.querySelector('input[name=mode71]:checked').value);},'Übernehmen','other',true);
  const d=$('modal');d.classList.add('bottom71');d.addEventListener('close',()=>d.classList.remove('bottom71'),{once:true});
  $('speechMenu71').onclick=()=>{closeModal();openSpeechTest72();};
  $('openDiag71').onclick=()=>{closeModal();openDiag956();};
