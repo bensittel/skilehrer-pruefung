@@ -1,12 +1,12 @@
-# Notenblatt App V0.9.68 – Release Candidate
-Stand: 15.12.2026. Basis: veröffentlichte V0.9.67 TEST, Commit 52e5574369864ea12c872121382f7d326870a2bf. Rücksprungpunkt bleibt unverändert. **Keine Datenmigration.** Version 0.9.68 enthält drei Motorik-Layouts; Plus ausdrücklich TEST. Methodik wie V67, keine neue Benotungslogik, Level 2/3/Staatlich bleiben in der Vorbereitung wie bisher gesperrt.
+# Notenblatt App V0.9.71
+Stand: 16.12.2026. Basis: V0.9.70 TEST, Commit 9eb1646f8a4b767e390e22e6d087aa28b250a5bf. **Keine Datenmigration.** Abschnittsbezogen Plus ist der Standard für neue Motorik-Prüfungen. Methodik wie V67, keine neue Benotungslogik, Level 2/3/Staatlich bleiben in der Vorbereitung wie bisher gesperrt.
 
 ## Inbetriebnahme
 Dateien in das bestehende GitHub-Pages-Webroot übernehmen (nicht per file:// öffnen). HTTPS, Service Worker und Mikrofonberechtigung sind nötig. Vor dem ersten Außeneinsatz auf dem Zielgerät online starten, DSLV-Sprachmodell vollständig laden und Decoderprüfung abwarten. Danach im Flugmodus App wirklich schließen und neu starten, Diktat testen. Speicherung hängt vom Browser/OS und verfügbarem Gerätespeicher ab. Bei fehlendem Modell Internet und Einrichtung erneut wählen; kein automatischer Wechsel zu Browser-Erkennung. Browser-Erkennung bleibt nur explizite Diagnoseoption. Die PWA lädt nur das fest definierte M10-Modell DSLV-50 (46.390.812 Byte) und die Vosk-Laufzeit (5.804.767 Byte), zusätzlich entpackte lokale Decoderdaten. Fachwortkorrektur P1 ist standardmäßig aktiv und separat abwählbar. Mikrofon- und Prüfungsdaten werden lokal verarbeitet; bei expliziter Wahl der Browser-Diagnose kann die Browser-Erkennung anders arbeiten. Keine Audiodateien gespeichert.
 
 ## Änderungsschwerpunkte
 - Kompakter Motorik-Header mit Kriterienzugang; Startnummer bleibt Anwesenheitsschalter.
-- Klassisch, Abschnittsbezogen, Abschnittsbezogen Plus (TEST); keine Vererbung A1→A2.
+- Klassisch, Abschnittsbezogen, Abschnittsbezogen Plus; keine Vererbung A1→A2.
 - Plus: 2-/5-Zeilen-Kommentare pro Abschnitt, gemeinsames Feld, Uhrreferenzen wie KW-/3h:, 0h:, eigene Notizbereiche.
 - Sprachmodellstatus im Verwaltungsheader und unten im Startbildschirm; Warnstatus bei fehlendem Modell.
 - Level-1-Abschnittwechsel abwählbar, roter Abweichungshinweis; drei Startnummerntabs; keine Beispieldaten in realen neuen Prüfungen.
@@ -17,4 +17,11 @@ Dateien in das bestehende GitHub-Pages-Webroot übernehmen (nicht per file:// ö
 Live-Bereitstellung erfolgt wie bisher aus dem öffentlich erreichbaren Ski-Sprachtest der App. Die 52 MB Modell/Laufzeit sind nicht im schlanken App-ZIP enthalten. Wer eine selbst gehostete Modellkopie braucht, führt online `python prepare_m10.py` aus und veröffentlicht optional `m10-dist/` im selben Webroot. Hashes sind in Installer und Bereitstellungsskript fixiert. Der Service Worker lädt das Modell nicht bei Installation des App-Shell-Caches; das Einrichtungsmodul lädt und prüft es getrennt. Bei Update bleibt der bestehende Model-Cache erhalten.
 
 ## Tests und offene Abnahme
-`node tests/regression.cjs` prüft unabhängige Bewertungen, Feldbezüge, Stundenreferenz 0/3 und Decoder-Fassade mit Mock. Nach `python prepare_m10.py` läuft `node tests/wasm-smoke.cjs` mit der originalen WASM-Laufzeit im Node-Testadapter ohne persistentes IndexedDB. Browser-/OS-spezifische Offline-Speicherung, reale Mikrofonqualität und das Layout auf echten Geräten sind **noch nicht end-to-end abgenommen**. Siehe Prüfprotokoll. Kein Produktiv-Rollout ohne bewusste Freigabe.
+`node tests/regression.cjs` prüft unabhängige Bewertungen, Feldbezüge, Stundenreferenz 0/3 und Decoder-Fassade mit Mock. Nach `python prepare_m10.py` läuft `node tests/wasm-smoke.cjs` mit der originalen WASM-Laufzeit im Node-Testadapter ohne persistentes IndexedDB. Browser-/OS-spezifische Offline-Speicherung, reale Mikrofonqualität und das Layout auf echten Geräten sind **noch nicht end-to-end abgenommen**. Siehe Prüfprotokoll. Veröffentlichung V0.9.71 auf ausdrückliche Freigabe. Sprachmodus ist Alternative; Hardware-/Mobilgeräteabnahme bleibt offen.
+
+## V0.9.71
+- Maximal 99 Motorik-Starter bzw. 20 Methodik-Starter; Startnummern 1–99, alte Prüfungen unverändert, Namenspflege in Teilnehmerliste.
+- Hybrid: Aufnahme mit aktivem Diktierziel; Sprachmodus unter … als Alternative, M10 und Diagnose unterstützt; tatsächliche Sprachqualität auf Endgeräten noch zu testen.
+- Teilnehmerliste ↔ Prüfungsdetails ↔ Prüfungsliste; einheitliche Floating Labels und Statushaken; Safe Area und kompakte Abschnittslabels.
+- Fünf PDF-Dokumente und Anleitungs-/Tutorialtexte aktualisiert.
+- Tests: bisherige Node-Tests (außer Browser/WASM) und neue release71.cjs bestanden. Chromium-Binary fehlt; kein realer Layout-/Mikrofontest.
