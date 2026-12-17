@@ -1,5 +1,5 @@
-# Notenblatt – vereinbarte Anforderungen / V0.9.74 TEST
-Stand 17.12.2026. Abgleich V0.9.73 → V0.9.74 TEST. Dies ist ein Teststand, keine Freigabe zur Vollversion. Prüfungsdaten und Modellcache bleiben unverändert.
+# Notenblatt – vereinbarte Anforderungen / V0.9.74
+Stand 17.12.2026. Abgleich V0.9.73 → V0.9.74. Freigabe zur Vollversion erteilt am 17.12.2026. Die Funktionsbasis entspricht V0.9.74 TEST. Prüfungsdaten und Modellcache bleiben unverändert.
 
 ## Funktionsumfang und Abnahme
 | Bereich | Vereinbarung | Prüfstatus |
@@ -21,7 +21,7 @@ Stand 17.12.2026. Abgleich V0.9.73 → V0.9.74 TEST. Dies ist ein Teststand, kei
 | Training | Zwei Übungsnotenblätter, optional Name, Kennzeichnung T, kein Archiv-/Prüfungseintrag | Datenisolation automatisiert |
 | Grundlagen | Inhalt DSLV Sprachmodell basierend auf DSLV Literatur, fachlich optimierte kurze Äußerungen; kein frei editierbares Regelwerk der Fachbegriffe; Spracherkennung Test mit zwei Feldern Bewertung/Kommentar, Mikrofonwahl, 15 px Abstand, technische Details separat | Quellcode + Regression; reales Mikrofon offen |
 | Responsivität | Smartphone-Schriftgrößen als Basis, Tablet-Skalierung je Displaygröße; möglichst kompakt, nutzbare Touchflächen; Safe Areas, Hell-/Dunkelmodus | CSS geprüft; SE3/iPad/Android physische Abnahme offen |
-| Versionierung | V0.9.74 TEST, separate App-Cache-Version, bestehendes Archiv/Modellcache bleibt; V0.9.73 als Rücksprungpunkt; keine aktualisierten PDF-Dokumente im Teststand | Statische Quellcode-/Assetprüfung |
+| Versionierung | V0.9.74, separate App-Cache-Version, bestehendes Archiv/Modellcache bleibt; V0.9.73 als Rücksprungpunkt; fünf aktualisierte PDF-Dokumente | Statische Quellcode-/Assetprüfung |
  
 ## Prüfnachweis
-15 ältere Node-Testdateien und neue correction74.cjs (isolierte Löschung, Abbruch, Speicherfehler, verspätete Erkennung, Notizblock-Zusammenführung, Standardthemen) werden vor Veröffentlichung ausgeführt. Die Unit-/Regressionstests simulieren UI- und Sprachzustände. Chromium fehlt lokal; WASM-Ressourcen liegen nicht lokal vor. Reale iOS-, Android-, iPad-, Hand- und Stifteingabe, Mikrofonqualität, Modellinstallation und Offline-Kaltstart bleiben separat abzunehmen. PDF-Anleitungen entsprechen weiterhin V0.9.73.
+15 ältere Node-Testdateien und neue correction74.cjs (isolierte Löschung, Abbruch, Speicherfehler, verspätete Erkennung, Notizblock-Zusammenführung, Standardthemen) werden vor Veröffentlichung ausgeführt. Die Unit-/Regressionstests simulieren UI- und Sprachzustände. Chromium fehlt lokal; WASM-Ressourcen liegen nicht lokal vor. Reale iOS-, Android-, iPad-, Hand- und Stifteingabe, Mikrofonqualität, Modellinstallation und Offline-Kaltstart bleiben separat abzunehmen. Die fünf PDF-Anleitungen sind auf V0.9.74 aktualisiert. Im zuvor veröffentlichten Teststand wurden Doppeltippen, Abbruch und Löschen in Motorik und Methodik über den Browser-Trainingsmodus nachgewiesen.
