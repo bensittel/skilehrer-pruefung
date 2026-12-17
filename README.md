@@ -1,5 +1,5 @@
-# Notenblatt App V0.9.74
-Stand: 17.12.2026. Basis: veröffentlichte V0.9.73. Vollversion auf ausdrückliche Freigabe am 17.12.2026. **Prüfungsarchiv `notenblatt-v0972-exams` bleibt erhalten; keine Datenmigration.** Frühere Archive bleiben unverändert. Abschnittsbezogen Plus ist der Standard für neue Motorik-Prüfungen. Methodik wie V67, keine neue Benotungslogik, Level 2/3/Staatlich bleiben in der Vorbereitung wie bisher gesperrt.
+# Notenblatt App V0.9.75
+Stand: 17.12.2026. Basis: V0.9.74. Vollversion zur Freigabe vorbereitet; noch nicht veröffentlicht. **Prüfungsarchiv `notenblatt-v0972-exams` bleibt erhalten; keine Datenmigration.** Frühere Archive bleiben unverändert. Abschnittsbezogen Plus ist der Standard für neue Motorik-Prüfungen. Methodik wie V67, keine neue Benotungslogik, Level 2/3/Staatlich bleiben in der Vorbereitung wie bisher gesperrt.
 
 ## Inbetriebnahme
 Dateien in das bestehende GitHub-Pages-Webroot übernehmen (nicht per file:// öffnen). HTTPS, Service Worker und Mikrofonberechtigung sind nötig. Vor dem ersten Außeneinsatz auf dem Zielgerät online starten, DSLV-Sprachmodell vollständig laden und Decoderprüfung abwarten. Danach im Flugmodus App wirklich schließen und neu starten, Diktat testen. Speicherung hängt vom Browser/OS und verfügbarem Gerätespeicher ab. Bei fehlendem Modell Internet und Einrichtung erneut wählen; kein automatischer Wechsel zu Browser-Erkennung. Browser-Erkennung bleibt nur explizite Diagnoseoption. Die PWA lädt nur das fest definierte M10-Modell DSLV-50 (46.390.812 Byte) und die Vosk-Laufzeit (5.804.767 Byte), zusätzlich entpackte lokale Decoderdaten. Fachwortkorrektur P1 ist standardmäßig aktiv und separat abwählbar. Mikrofon- und Prüfungsdaten werden lokal verarbeitet; bei expliziter Wahl der Browser-Diagnose kann die Browser-Erkennung anders arbeiten. Keine Audiodateien gespeichert.
@@ -57,3 +57,10 @@ Syntax, Modul- und Regressionstests sowie Assetreferenzen geprüft. Browser-/iOS
 - Handschrift: je sichtbarem Quellfeld ein Block; bestehende Blöcke zusammenführen, Strokes bewahren.
 - Fünf PDF-Anleitungen und die In-App-Tutorialtexte aktualisiert. Funktionsbasis unverändert gegenüber V0.9.74 TEST; Archiv und Modellcache bleiben erhalten.
 - Node-Regressionsprüfungen einschließlich neuer tests/correction74.cjs; echte Geräteabnahme bleibt offen.
+
+## V0.9.75 – Vollversion (zur Freigabe vorbereitet)
+
+- Handschrift nur im Notenblatt-Menü „…“ als Notfall-Bedienmodus auswählen. Keine zusätzlichen Stift-Symbole am Notenblatt; vorhandene Notizen können dort über „Offene Handschriftnotizen“ übertragen werden. Die Teilnehmerliste zeigt offene Notizen weiterhin an.
+
+- Details aller fünf Änderungspakete und Abnahme: [AENDERUNGEN-V0.9.75.md](AENDERUNGEN-V0.9.75.md). Teilnehmerliste NOTE, Sortierung ausschließlich nach Startnummer, neue Zeit- und Bestätigungsstatus; Import inline, Prozessübersicht mit Rücknavigation und neutrale Trainingsbeispiele.
+- Fünf aktualisierte PDFs, gleiche Archiv- und Modellcache-Schlüssel. 21 lokale Node-Regressionstests; reale Browser-/Endgeräte- und Vosk-WASM-Abnahme noch offen.

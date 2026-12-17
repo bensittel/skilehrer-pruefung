@@ -124,16 +124,9 @@ inkMarkers961=function(){
  const ink=mode951()==='ink';document.documentElement.classList.toggle('inkMode73',ink);
  for(const b of $('sheet').querySelectorAll('button.comment[data-cell],button.general[data-action="general"],[data-lp-action="target:comment"]')){
   const t=inkTarget961(b);if(!t)continue;
-  const has=all.some(x=>source73(x.target)===source73(t)),parent=b.parentElement;
+  const has=all.some(x=>source73(x.target)===source73(t));
   b.classList.toggle('inkField73',ink);b.classList.toggle('inkStored73',has);
-  // One explicit access point in Motorik, two in Methodik, without per-task icons.
-  const allowed=t.kind==='motor'?t.id==='general':t.view==='intro'||t.view==='assessment';
-  if(!allowed)continue;
-  let icon=parent.querySelector(':scope > .inkButton73');
-  if(!icon){icon=document.createElement('button');icon.type='button';icon.className='inkButton73';icon.innerHTML=inkIcon962;icon.setAttribute('aria-label','Gemeinsames Notizblatt öffnen');parent.append(icon);parent.classList.add('inkHost73');}
-  const some=all.some(e=>e.target.n===t.n);
-  icon.classList.toggle('hasInk73',some);icon.hidden=ink||rec().absent||(!canEdit(rec())&&!some);
-  icon.onclick=e=>{e.preventDefault();e.stopPropagation();if(canEdit(rec()))openSheet73(t);else showTransferList73(t.n);};
+  // Handwriting is selected exclusively via the Notenblatt menu. No inline pen buttons.
  }
  $('mic').disabled=ink||$('mic').disabled;
 };

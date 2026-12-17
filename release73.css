@@ -28,7 +28,6 @@
 #topicBody927 .topicSwatch73 select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .topicSwatch73:focus-within{outline:2px solid #2563eb}
 #topicBody927 #addPair936{font-size:calc(15px * var(--ui73))}
-#setup #namesSetup66.import68 #namesCount66{display:block;margin-top:3px}
 .importActions72{grid-template-columns:1fr}
 #listview.lpTopics931 .listtable th.nrcol{width:34%}
 #topicBody927 .topicPool936 textarea{box-sizing:border-box}

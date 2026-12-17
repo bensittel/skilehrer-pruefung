@@ -354,7 +354,6 @@ dialog .close67{font-size:calc(22px * var(--ui73));}
 #listrows .name66 small{font-size:calc(10px * var(--ui73));}}
 #sheet .comment099,#sheet .fit099{font-size:calc(14px * var(--ui73))!important;}
 #splitWarning68{font-size:calc(11px * var(--ui73));}
-#namesSetup66:not(.import68) #namesEdit66{font-size:calc(12px * var(--ui73));}
 .plus68 .head68 .grouphead{font-size:calc(9px * var(--ui73));}
 .sectionNumber68{font-size:calc(12px * var(--ui73));}
 .plus68 .areaComment65 span{font-size:calc(12px * var(--ui73));}
@@ -403,7 +402,6 @@ dialog .close67{font-size:calc(22px * var(--ui73));}
 .modeSummary72{font-size:calc(12px * var(--ui73));}
 #rulehead h2{font-size:calc(18px * var(--ui73));}
 .lexTerm72{font-size:calc(14px * var(--ui73));}
-#rosterPasteText72{font-size:calc(16px * var(--ui73));}
 .modelTitle72{font-size:calc(15px * var(--ui73));}
 .modelCard72 p{font-size:calc(13px * var(--ui73));}
 #testModelStatus72{font-size:calc(11px * var(--ui73));}
@@ -421,7 +419,7 @@ dialog .close67{font-size:calc(22px * var(--ui73));}
 @media(min-width:600px){
  .head #home,.head #theme,.head #editResult,.head #editDetails,.head #motorCriteria940{min-width:calc(44px * var(--ui73));min-height:calc(44px * var(--ui73))}
  .head #home svg,.head #theme svg,.head #editResult svg,.head #editDetails svg,.head #motorCriteria940 svg{width:calc(24px * var(--ui73));height:calc(24px * var(--ui73))}
- #management .managefoot button,#listview .evalfooter button,.prepFooter950 button,.importActions72 button,.importFile72{min-height:calc(44px * var(--ui73))}
+ #management .managefoot button,#listview .evalfooter button,.prepFooter950 button,.importActions72 button{min-height:calc(44px * var(--ui73))}
  #setup .meta921 label.float71{height:calc(44px * var(--ui73));min-height:calc(44px * var(--ui73))}
  #setup .meta921 label.float71.filled71>span,#setup .meta921 label.float71:focus-within>span{line-height:calc(11px * var(--ui73))}
  #setup .meta921 label.float71 input{padding-top:calc(15px * var(--ui73))!important}

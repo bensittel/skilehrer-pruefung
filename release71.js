@@ -48,15 +48,12 @@ renderList=function(){
    const group=document.createElement('span');group.className='roster71';
    group.append(b); if(name)group.append(name);cell.replaceChildren(group);
  }
- const th=$('listview').querySelector('th');if(th)th.innerHTML='<span class="rosterHeading71">Teilnehmer</span>';
+ const th=$('listview').querySelector('th');if(th)renderSortHeading75(th,session);
 };
 const prepBase71=setupRender;
 setupRender=function(){
  prepBase71();
  if(screen!=='setup')return;
- const imp=config.numberTab68==='import'&&config.participantMode==='individual';
- $('namesSetup66').hidden=!(imp&&prepTab938==='data'&&configReady(config)&&(!detailsExam||editingDetails));
- if(imp)$('namesEdit66').textContent='Startliste importieren';
  if(!detailsExam||editingDetails){
   for(const id of ['first','last'])$(id).max='99';
  }
@@ -93,8 +90,9 @@ $('theme').onclick=()=>{
  if(screen!=='eval'){menuOld71();return;}
  const mode=mode951();
  if(engine.active)stopMic();
- ask('Notenblatt', '<div class="menu71"><h3>Bedienmodus</h3><label class="mode71"><input type="radio" name="mode71" value="hybrid" '+(mode==='hybrid'?'checked':'')+'><span><b>Hybrid (Standard)</b><small>Antippen = Diktierziel über Bewertung auswählen, dann sprechen</small></span></label><label class="mode71"><input type="radio" name="mode71" value="voice" '+(mode==='voice'?'checked':'')+'><span><b>Sprachmodus (Alternative)</b><small>Bewertung, Diktierziel und Navigation per Sprache steuern.</small></span></label><label class="mode71"><input type="radio" name="mode71" value="ink" '+(mode==='ink'?'checked':'')+'><span><b>Handschrift</b><small>Notfallmodus · gemeinsames Notizblatt.</small></span></label><h3>Einstellungen</h3><button type="button" class="menuAction71" id="speechMenu71"><span>Spracherkennung</span><span>›</span></button><label class="menuSelect71">Darstellung<select id="theme71"><option value="auto" '+((prefs.theme67||'auto')==='auto'?'selected':'')+'>Automatisch</option><option value="dark" '+(prefs.theme67==='dark'?'selected':'')+'>Dunkel</option><option value="light" '+(prefs.theme67==='light'?'selected':'')+'>Hell</option></select></label><button type="button" class="menuAction71" id="openDiag71" '+(hybrid956.pending.some(x=>x.exam===session?.id)?'':'hidden')+'><span>Offene Diktate</span><span>›</span></button><button type="button" class="menuAction71" id="commands71"><span>Sprachbefehle</span><span>›</span></button></div>',()=>{applyTheme67($('theme71').value);applyMode71(document.querySelector('input[name=mode71]:checked').value);},'Übernehmen','other',true);
+ ask('Notenblatt', '<div class="menu71"><h3>Bedienmodus</h3><label class="mode71"><input type="radio" name="mode71" value="hybrid" '+(mode==='hybrid'?'checked':'')+'><span><b>Hybrid (Standard)</b><small>Antippen = Diktierziel über Bewertung auswählen, dann sprechen</small></span></label><label class="mode71"><input type="radio" name="mode71" value="voice" '+(mode==='voice'?'checked':'')+'><span><b>Sprachmodus (Alternative)</b><small>Bewertung, Diktierziel und Navigation per Sprache steuern.</small></span></label><label class="mode71"><input type="radio" name="mode71" value="ink" '+(mode==='ink'?'checked':'')+'><span><b>Handschrift (Notfall)</b><small>Kommentarfeld antippen, dann schreiben.</small></span></label><button type="button" class="menuAction71" id="notesMenu75" '+(inkEntries961().some(x=>x.target.n===session?.current)?'':'hidden')+'><span>Offene Handschriftnotizen</span><span>›</span></button><h3>Einstellungen</h3><button type="button" class="menuAction71" id="speechMenu71"><span>Spracherkennung</span><span>›</span></button><label class="menuSelect71">Darstellung<select id="theme71"><option value="auto" '+((prefs.theme67||'auto')==='auto'?'selected':'')+'>Automatisch</option><option value="dark" '+(prefs.theme67==='dark'?'selected':'')+'>Dunkel</option><option value="light" '+(prefs.theme67==='light'?'selected':'')+'>Hell</option></select></label><button type="button" class="menuAction71" id="openDiag71" '+(hybrid956.pending.some(x=>x.exam===session?.id)?'':'hidden')+'><span>Offene Diktate</span><span>›</span></button><button type="button" class="menuAction71" id="commands71"><span>Sprachbefehle</span><span>›</span></button></div>',()=>{applyTheme67($('theme71').value);applyMode71(document.querySelector('input[name=mode71]:checked').value);},'Übernehmen','other',true);
  const d=$('modal');d.classList.add('bottom71');d.addEventListener('close',()=>d.classList.remove('bottom71'),{once:true});
+ $('notesMenu75').onclick=()=>{const n=session.current;closeModal();showTransferList73(n);};
  $('speechMenu71').onclick=()=>{closeModal();openSpeechTest72();};
  $('openDiag71').onclick=()=>{closeModal();openDiag956();};
  $('commands71').onclick=()=>{closeModal();ask('Sprachbefehle', '<p><b>Motorik:</b> „Tempo eins minus“, „Kanten zwei plus“, „Note A 2“, „Note B 2“, „Bestätigen“, „Nächster“, „Letzter“.</p><p><b>Methodik:</b> „Intro“, „Aufgabe eins“, „Unterrichtsführung“, „Kommentar“, „Note 2“, „Aufgabe bestätigen“, „Bestätigen“, „Nächster“.</p><p>„Diktierziel verlassen“ beendet das Kommentieren. Kurze Befehle mit kurzer Pause sprechen. Manuelle Bedienung bleibt jederzeit möglich.</p>',()=>{},'Schließen','other',true);};

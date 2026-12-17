@@ -6,7 +6,12 @@ function startPractice72(kind){
  stopMic();if($('modal').open)closeModal();
  practice72=true;practiceKind72=kind;const p=kind==='methodik'?demoMethod928():demoExam();
  p.id=-7200000-(++practiceSerial72);p.current=p.config.first=p.config.last=1;p.config.participantNumbers=[1];p.config.names66={};p.config.ort='Training';p.config.special=false;p.config.motorMode65='sections-plus';p.records={};
- if(kind==='methodik'){p.config.topicPairs936={1:{'Grün':'Erste Pflugkurve(n)','Blau':'Schrägfahren und Seitrutschen'}};p.config.topics={};}
+ if(kind==='methodik'){
+  const pair={'Grün':'Beispielthema Grün','Blau':'Beispielthema Blau'};
+  p.config.topicPool=Object.values(pair);
+  p.config.topicMeta930=Object.fromEntries(Object.entries(pair).map(([le,topic])=>[topic,{le}]));
+  p.config.topicPairs936={1:pair};p.config.topics={};
+ }
  else{p.config.sectionOrder937='SM';p.config.description=LEVEL1_TASK937;p.config.requirements={'1:tempo':'Gleichbleibend, mittel oder sportlich kontrolliert','2:tempo':'Gleichbleibend, mittel oder sportlich kontrolliert','1:korridor':'S3–S5','2:korridor':'M8–M13','1:kanten':'Situationsangepasst dominante Kant- oder Drehbewegungen erkennbar','1:drehen':'Situationsangepasst dominante Dreh- oder Kantbewegungen erkennbar','1:wechsel':'Belastungsregulation weich, harmonisch und fließend','1:steuerung':'Belastungsregulation weich, harmonisch und fließend'};}
  p.ruleSnapshot={version:rulebook.version,rules:clone(rulebook.rules.filter(r=>r.active))};
  config=p.config;session=null;resultDraft=null;detailsExam=null;editingDetails=false;
@@ -53,7 +58,7 @@ const oldShow72=show;show=function(s){
  if(screen==='speech72'){$('theme').textContent='⋯';$('theme').setAttribute('aria-label','Technische Diagnose');$('home').setAttribute('aria-label','Zurück');}
  if(screen==='eval')practiceHeader72();
 };
-// One pen icon; no persistent microphone lock or grade reference.
+// Handwriting mode is selected through the Notenblatt menu; no inline pen icon.
 // Handwriting markers are rendered by handwriting73.js.
 const inkOpen72=inkOpen961;inkOpen961=function(t,transfer=false){
  if(!inkRecord961(t))return;inkOpen72(t,transfer);

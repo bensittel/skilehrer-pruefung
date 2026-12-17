@@ -135,15 +135,5 @@ const marker74=inkMarkers961;
 inkMarkers961=function(){
  marker74();
  if(screen!=='eval'||!session)return;
- for(const group of $('sheet').querySelectorAll('.lpGroup930.inkHost73')){
-  const field=group.querySelector('.lpShared930'),icon=group.querySelector(':scope > .inkButton73');
-  if(!field||!icon)continue;
-  const host=document.createElement('div');host.className='commentHost74';field.before(host);host.append(icon,field);group.classList.remove('inkHost73');
- }
- // Outside the classic general comment: put the icon beside the field rather than over it.
- for(const row of $('sheet').querySelectorAll('.turnRow940.inkHost73')){
-  const field=row.querySelector('button.general'),icon=row.querySelector(':scope > .inkButton73');if(!field||!icon)continue;
-  const host=document.createElement('div');host.className='classicHost74';field.before(host);host.append(icon,field);row.classList.remove('inkHost73');
- }
  if(practice72)$('attendanceStatus').setAttribute('aria-label','Training T');
 };
