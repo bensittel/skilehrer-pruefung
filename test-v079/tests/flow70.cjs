@@ -1,0 +1,28 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const root=path.resolve(__dirname,'..'), html=fs.readFileSync(path.join(root,'index.html'),'utf8'), ext=fs.readFileSync(path.join(root,'v66.js'),'utf8');
+const take=(s,a,b,start=0)=>{const i=s.indexOf(a,start),j=s.indexOf(b,i);assert(i>=0&&j>i);return s.slice(i,j);};
+const assessment={grades:{Sicherheit:2},comment:'gut',done:false}, points=[{id:1,title:'Aufgabe',time:100,done:true,grades:{A:1}},{id:2,title:'Variation',time:200,variation:true,done:false,grades:{O:2}}],intro={grades:{},done:true};
+const l={assessment,points,intro,stopped:true};
+const before=JSON.stringify(points),saved=[];
+const ctx={l,LP_POINT:['A'],LP_INTRO:['SWZ'],LP_FINAL:['Sicherheit','Feedback'],LP_OVERALL935:'Gesamt',lpGradeNames935:(o,n)=>n,lpFlowOpen937:false,lpFinalOpen:true,lpOpen:true,lpIntroOpen:true,lpMode:'task',lpTarget:'comment',dictationEpoch:10,lpSave:t=>saved.push(t),lpSection937:(title,open)=>'<h2>'+title+' '+open+'</h2>',lpSummary:()=>'',lpFmt:String,lpDemand928:()=>'',lpReview951:()=>'',lpRow929:(a,b,title,summary,action,color,open)=>'<button data-lp-action="'+action+'">'+title+'</button>',lpBtn:()=>'',lpGrades:()=>'<div>DETAIL</div>',p:points[1],lpSelection:2};
+vm.createContext(ctx);
+vm.runInContext(take(html,'function lpIntroColor929(l)','\n'),ctx);
+vm.runInContext(take(html,'function lpConfirmPart','function lpScope'),ctx);
+ctx.lpConfirmAssessment70(l);
+assert.equal(assessment.done,true);assert.equal(assessment.grades.Sicherheit,2);assert.equal(assessment.comment,'gut');
+assert.equal(ctx.lpFinalOpen,false);assert.equal(ctx.lpFlowOpen937,true);assert.equal(ctx.lpOpen,false);assert.equal(ctx.lpIntroOpen,false);assert.equal(ctx.lpMode,'');assert.equal(ctx.lpTarget,'');assert.equal(ctx.dictationEpoch,11);assert.deepEqual(saved,['Unterrichtsführung bestätigt']);
+assert.equal(JSON.stringify(points),before);assert.equal(points[1].done,false);
+const code=take(html,'const pts=[...l.points].sort((a,b)=>b.time-a.time','sheet.innerHTML=r.absent?');
+ctx.intro='<div>Intro</div>';
+const list=vm.runInContext(code+'list',ctx);
+assert(list.includes('Unterrichtsverlauf true'));assert(list.includes('Aufgabe</button>'));assert(list.includes('Variation</button>'));assert(list.includes('select:1'));assert(list.includes('select:2'));assert(!list.includes('lp-detail929'));assert(!list.includes('DETAIL'));
+assert(html.includes("if(a==='confirm:assessment'){lpConfirmAssessment70(l);return;}"));
+assert(html.includes("führung bestätigen$/i.test(plain)){lpConfirmAssessment70(l);return [];}"));
+const firstView=take(ext,'if(!tutorial&&key!==finalViewKey&&l.stopped)','baseLP();updateHeader();');
+Object.assign(ctx,{tutorial:false,key:'exam:2:true',finalViewKey:'exam:1:true',r:{confirmed:false},lpFlowOpen937:true,lpFinalOpen:false,lpOpen:true});
+assessment.done=false;vm.runInContext(firstView,ctx);assert.equal(ctx.lpFinalOpen,true);assert.equal(ctx.lpFlowOpen937,false);assert.equal(ctx.lpOpen,false);
+ctx.lpConfirmAssessment70(l);vm.runInContext(firstView,ctx);assert(ctx.lpFlowOpen937);assert(!ctx.lpFinalOpen);
+// A manual collapse is retained in the same completed participant; return from another one opens the overview.
+ctx.lpFlowOpen937=false;vm.runInContext(firstView,ctx);assert(!ctx.lpFlowOpen937);
+ctx.key='exam:2:true';ctx.finalViewKey='exam:3:true';ctx.lpOpen=true;vm.runInContext(firstView,ctx);assert(ctx.lpFlowOpen937);assert(!ctx.lpOpen);assert(!ctx.lpFinalOpen);
+console.log('PASS assessment confirmation (tap + command), all tasks and variations visible collapsed, existing evaluations unchanged, unfinished task kept unfinished, manual collapse retained, completed participant reopens overview.');

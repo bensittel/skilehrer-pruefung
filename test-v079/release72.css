@@ -1,0 +1,82 @@
+/* V0.9.72 – current UI. Legacy printed rules and grading remain unchanged. */
+#setup #levelChoices69>button span{min-height:43px;display:grid;align-content:start}
+#setup #levelChoices69>button small{font-size:11px;color:inherit;font-weight:450}
+.levelSpacer72{visibility:hidden}
+.modeSummary72{min-height:33px;text-align:left;background:transparent;color:var(--muted);font-size:12px;border:0;padding:4px 0}
+#rulehead h2{margin:0;font-size:18px}
+#rulehead #lexSearch72{min-height:40px;width:100%;margin:4px 0}
+.lexTerm72{padding:9px 3px;border-bottom:1px solid var(--line);font-size:14px}
+.importActions72{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}
+.importActions72 button{display:grid;place-items:center;min-height:44px;background:var(--panel);border:1px solid var(--line);border-radius:6px;text-align:center;padding:6px;font-weight:650;cursor:pointer}
+#speechTest72{overflow:hidden;gap:8px}
+.speechScroll72{overflow-y:auto;flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding-bottom:8px}
+.speechScroll72>*{flex:none}
+.modelCard72{padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:7px;display:grid;gap:8px}
+.modelTitle72{display:flex;align-items:center;justify-content:space-between;gap:7px;font-size:15px;flex-wrap:wrap}
+.modelCard72 p{margin:0;line-height:1.35;font-size:13px;color:var(--muted)}
+#testModelStatus72{font-size:11px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:5px}
+#testModelStatus72[data-ready=true]{color:var(--accent)}
+.check72{border:1.5px solid currentColor;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:13px;line-height:1}
+.device72{display:flex;flex-direction:column;gap:3px;margin-top:5px;font-size:12px;color:var(--muted);padding:0}
+.device72 select{height:44px;font-size:16px;color:var(--fg);width:100%;background:var(--panel);border:1px solid var(--line);border-radius:5px}
+.testHint72{line-height:1.35;font-size:13px;margin:3px 0}
+.testRow72{display:grid;grid-template-columns:25px minmax(0,1.1fr) minmax(0,1fr);gap:4px;align-items:start}
+.testRow72>b{font-size:17px;line-height:36px}
+.testScale72{display:flex;gap:1px}
+.testScale72 button{padding:0;height:36px;min-width:0;flex:1;font-size:13px;letter-spacing:-.4px;font-weight:750;color:var(--fg);background:var(--bar);border:1px solid var(--line);border-radius:4px}
+.testScale72 button:nth-child(3){background:var(--panel)}
+.testScale72 button[aria-pressed=true]{background:#496779;color:white;outline:2px solid var(--fg);outline-offset:-2px}
+.testScale72 button[data-testgrade="0"][aria-pressed=true]{background:#16803c}
+.testScale72 button[data-testgrade="1"][aria-pressed=true]{background:#8fbe56;color:#102b3f}
+.testScale72 button[data-testgrade="3"][aria-pressed=true]{background:#e99b19;color:#102b3f}
+.testScale72 button[data-testgrade="4"][aria-pressed=true]{background:#dc3838}
+.testComment72{height:88px;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap;padding:5px;border:1px solid var(--line);border-radius:5px;background:var(--panel);font-size:12px}
+.testComment72[data-state=ready]{border-color:var(--target67);border-style:dashed}
+.testComment72[data-state=wait]{border-color:var(--line)}
+#testEnd72{min-height:44px;flex:none}
+#speech63{display:block;max-height:calc(100dvh - 40px);overflow:auto}
+#speech63:not([open]){display:none}
+#speech63>button{width:100%;min-height:42px}
+#speech63 label.diagCheck72{display:flex;align-items:center;gap:8px}
+#speech63 label.diagCheck72 input{width:20px;height:20px;flex:none;accent-color:#16803c}
+#speech63 h3{margin:0 0 8px}
+.inkHost72{position:relative}
+#sheet .inkField72{padding-right:43px!important}
+#sheet .inkButton72{position:absolute;z-index:3;top:0;right:0;width:44px;height:44px;min-width:44px;min-height:44px;display:grid;place-items:center;background:transparent;border:0;color:var(--muted);padding:7px}
+#sheet .inkButton72 svg{width:25px;height:25px}
+#sheet .inkButton72.hasInk72{color:#e99b19}
+#sheet .inkButton72[hidden]{display:none!important}
+#sheet .assessment>.inkButton72{right:0}
+#sheet .turnRow940.inkHost72 .inkButton72{right:0}
+.inkParticipant72{display:inline-grid;place-items:center;color:#e99b19;border:0;background:transparent;width:30px;height:28px;min-width:28px;padding:3px}
+.inkParticipant72 svg{width:22px;height:22px}
+#inkHint72{margin:2px 0;font-size:12px;color:var(--muted);line-height:1.3}
+#inkHint72[hidden]{display:none}
+#sheet>.plus68 .generalRow65{height:var(--general72,60px)!important;min-height:var(--general72,60px)!important}
+#sheet>.plus68 .generalRow65 .inkButton72{height:min(44px,var(--general72,60px));min-height:0}
+#sheet>.plus68 .generalRow65 .area65{overflow:hidden}
+.practice72 .evalfooter{grid-template-columns:repeat(3,minmax(0,1fr))}
+.practice72 #next{display:none!important}
+.practice72 #namesHeader66{max-width:90px;display:grid;gap:1px}
+.practiceName72{font-size:11px;padding:1px 3px;white-space:normal;overflow-wrap:anywhere;min-height:28px;min-width:0!important;background:var(--panel);border:1px solid var(--line)}
+#namesHeader66>small{font-size:10px;color:var(--muted)}
+@media(max-height:700px){.speechScroll72{gap:7px}.testComment72{height:72px}.modelCard72{padding:8px}.testHint72{margin:0}}
+/* Rating controls mirror the actual sheet in both color schemes. */
+:root.light .testScale72 button[aria-pressed=false]{background:var(--panel);color:var(--fg)}
+:root.light .testScale72 button[data-testgrade="2"][aria-pressed=false]{background:#e1e1e1}
+#testEnd72{background:#2563eb;color:#fff;border-color:#2563eb}
+
+/* Training uses two standalone example labels, not real examination topics. */
+.practice72 #sheet.lpSheet .topicChoice66{justify-content:center}
+
+/* Compact Motorik training header only; standard Motorik and Methodik remain unchanged. */
+.practice72 .head.live.motorHead940 #namesHeader66{max-width:none;display:block;flex:1;min-width:0}
+.practice72 .head.live.motorHead940 .practiceName72{font-size:calc(14px * var(--ui73,1));width:100%;max-width:100%;text-align:left;overflow-wrap:anywhere}
+
+/* Methodik training: full name width, selected topic reduced to a colored dot. */
+.practice72 .head.live.lpHead #participantHeader{flex:1 1 0;min-width:0;gap:4px}
+.practice72 .head.live.lpHead #namesHeader66{max-width:none;display:block;flex:1 1 0;min-width:0}
+.practice72 .head.live.lpHead .practiceName72{font-size:calc(12px * var(--ui73,1));width:100%;max-width:100%;text-align:left;overflow-wrap:anywhere;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.practice72 .head.live.lpHead #lpTopic925{flex:0 0 calc(24px * var(--ui73,1));width:calc(24px * var(--ui73,1));min-width:calc(24px * var(--ui73,1));max-width:calc(24px * var(--ui73,1));padding:0;justify-content:center;align-items:center}
+.practice72 .head.live.lpHead #lpTopic925[hidden]{display:none}
+.practice72 .head.live.lpHead #lpTopic925>.practiceTopicDot79{display:block;width:calc(14px * var(--ui73,1));height:calc(14px * var(--ui73,1));flex:none;border-radius:50%;background:currentColor}

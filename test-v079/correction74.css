@@ -1,0 +1,124 @@
+/* One outline for the actual field, not the text inline or the surrounding controls. */
+#sheet .area65[data-ready63="ready"],#sheet [data-ready63="ready"].comment,#sheet button.general[data-ready63="ready"],#sheet.lpSheet .lpShared930[data-ready63="ready"],#sheet.lpSheet .lp-title931[data-ready63="ready"]{outline:none!important;box-shadow:none!important;border:2px solid var(--target67)!important;background-color:var(--targetFill77)!important}
+#sheet [data-ready63="wait"]{outline:none!important;box-shadow:none!important}
+#sheet.lpSheet{position:relative}
+#sheet.lpSheet .introPause74{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:4;display:flex;align-items:center;gap:8px;white-space:nowrap;border-radius:6px;background:rgba(239,163,27,.83);color:#172c3c;font-size:clamp(18px,5vw,25px);font-weight:800;padding:8px 18px}
+#sheet.lpSheet .collapsedFlow66{display:flex;align-items:center;justify-content:space-between}
+#sheet.lpSheet .lpSectionWrap954:not(:has(.lpSectionSummary937)):not(:has(.reviewOpen952)){grid-template-columns:minmax(0,1fr) 24px}
+#listview .rosterHeading71{width:auto;text-align:left;letter-spacing:0;overflow-wrap:normal}
+#listrows .roster71>b{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+#sheet.lpSheet .lpGroup930{--point-label74:calc(44px * var(--ui73));--scale-w74:calc(174px * var(--ui73));--grade-h74:calc(31px * var(--ui73));--assessment-label74:calc(114px * var(--ui73));min-width:0}
+#sheet.lpSheet .lpGroup930.point952{grid-template-columns:minmax(0,calc(var(--point-label74) + var(--scale-w74) + 5px)) minmax(0,1fr);gap:5px}
+#sheet.lpSheet .pointRow952{grid-template-columns:var(--point-label74) minmax(0,1fr);height:var(--grade-h74);min-height:var(--grade-h74);gap:5px}
+#sheet.lpSheet .pointLabel952.swz953{font-size:calc(16px * var(--ui73));letter-spacing:-.3px}
+#sheet.lpSheet .pointLabel952:has(.warn73){gap:1px;min-height:var(--grade-h74)}
+#sheet.lpSheet .warn73{flex:1;min-width:0;min-height:var(--grade-h74);font-size:calc(15px * var(--ui73))}
+#sheet.lpSheet .lpGroup930.assessment{grid-template-columns:minmax(0,calc(var(--assessment-label74) + var(--scale-w74) + 5px)) minmax(0,1fr)}
+#sheet.lpSheet .lpGroup930.assessment .lp-row924{grid-template-columns:var(--assessment-label74) minmax(0,1fr);gap:5px;height:var(--grade-h74);min-height:var(--grade-h74)}
+#sheet.lpSheet .lpGroup930.assessment .lp-name{white-space:normal;overflow:visible;font-size:calc(12px * var(--ui73));line-height:1.04}
+#sheet.lpSheet .lpGroup930 .lp-cell924,#sheet.lpSheet .lpGroup930 .lp-scale924{display:flex;width:100%;height:var(--grade-h74);min-height:var(--grade-h74);max-height:none;flex-basis:auto;gap:2px;padding:0;background:transparent}
+#sheet.lpSheet .lpGroup930 .scale099btn{flex:1 1 0;min-width:0;width:auto;min-height:var(--grade-h74);height:var(--grade-h74);max-height:none;border-radius:4px;padding:0;font-size:calc(13px * var(--ui73))!important}
+#sheet.lpSheet .lpGroup930 .scale099btn:not(.sel){background:var(--panel);color:var(--fg);border:1px solid var(--line)}
+#sheet.lpSheet .lpGroup930 .lpShared930{height:auto;max-height:none;min-height:70px;overflow:auto;align-self:stretch}
+@media(max-width:390px){#sheet.lpSheet .lpGroup930.assessment{--assessment-label74:104px;--scale-w74:145px}}
+@media(max-width:350px){#sheet.lpSheet .lpGroup930.point952,#sheet.lpSheet .lpGroup930.assessment{grid-template-columns:minmax(0,1fr);--scale-w74:100%}#sheet.lpSheet .pointRow952,#sheet.lpSheet .lpGroup930.assessment .lp-row924{grid-template-columns:var(--point-label74) minmax(0,1fr)}#sheet.lpSheet .lpGroup930.assessment .lp-row924{grid-template-columns:var(--assessment-label74) minmax(0,1fr)}#sheet.lpSheet .lpGroup930 .lpShared930{min-height:76px}}
+/* Tablet geometry scales with labels; ensure at least 44px interactive area for main controls. */
+@media(min-width:600px){
+ #sheet.lpSheet .lpGroup930{--assessment-label74:calc(136px * var(--ui73));--grade-h74:calc(34px * var(--ui73));--point-label74:calc(48px * var(--ui73))}
+ #sheet.lpSheet .pointLabel952{font-size:calc(20px * var(--ui73))}
+ #sheet.lpSheet .lpGroup930.assessment .lp-name{font-size:calc(13px * var(--ui73))}
+ #sheet .matrix65{--lab65:calc(42px * var(--ui73))}
+ #sheet .clock68{min-width:calc(44px * var(--ui73));min-height:calc(44px * var(--ui73))}
+ .nav button,.listfooter button,.setupfooter button{min-height:calc(44px * var(--ui73))}
+ #note73 button{min-height:calc(44px * var(--ui73));height:calc(44px * var(--ui73))}
+ #note73 .noteTag73,#note73 .noteHint73,#note73 #noteTransfer73{font-size:calc(12px * var(--ui73))}
+}
+#rulebody .standardTopic74{display:block;width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere;min-height:44px;padding:8px;font-size:calc(15px * var(--ui73));font-weight:550}
+#speechTest72 .speechScroll72{gap:15px}
+#speechTest72 .modelCard72{gap:8px}
+@media(min-width:600px){
+ #sheet .plus68 .scale099{height:calc(36px * var(--ui73))!important}
+ #sheet .plus68 .task68 .area65{height:calc(40px * var(--ui73))}
+ #sheet .plus68 .move68,#sheet .plus68 .move68 .area65{min-height:calc(83px * var(--ui73))}
+ #sheet .plus68 .clock68{width:calc(45px * var(--ui73));height:calc(45px * var(--ui73))}
+ #sheet .plus68 .clock68 svg{width:calc(25.5px * var(--ui73));height:calc(25.5px * var(--ui73))}
+ #sheet .plus68 .move68 .areaComment65{padding-right:calc(40px * var(--ui73))!important}
+ #sheet .plus68 .areaComment65 span{line-height:calc(15px * var(--ui73))}
+}
+
+/* V0.9.75: native, offline process overview; the usual app header stays visible. */
+#processView75{overflow:hidden}
+#processFlow75{display:flex;flex-direction:column;align-items:stretch;gap:0;min-width:0;min-height:0;padding:4px 1px 12px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+#processFlow75>*{flex:none}
+#processFlow75 .processNode75{min-width:0;padding:calc(10px * var(--ui73));border:1px solid var(--line);border-radius:8px;background:var(--panel);overflow-wrap:anywhere;line-height:1.35}
+#processFlow75 h2,#processFlow75 h3{margin:0 0 5px;font-weight:750;line-height:1.22}
+#processFlow75 h2{font-size:calc(16px * var(--ui73))}
+#processFlow75 h3{font-size:calc(14px * var(--ui73))}
+#processFlow75 p,#processFlow75 ol{margin:0;font-size:calc(13px * var(--ui73));line-height:1.35;color:var(--muted)}
+#processFlow75 ol{padding-left:1.25em}
+#processFlow75 li+li{margin-top:3px}
+#processFlow75 .processArrow75{width:0;height:22px;border-left:2px solid var(--line);margin:0 auto;position:relative}
+#processFlow75 .processArrow75:after{content:'';position:absolute;bottom:2px;left:-5px;width:7px;height:7px;border-right:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg)}
+#processFlow75 .processSplit75,#processFlow75 .processJoin75{height:24px;position:relative;flex:none}
+#processFlow75 .processSplit75:before,#processFlow75 .processJoin75:before{content:'';position:absolute;left:25%;right:25%;height:12px;border:2px solid var(--line);box-sizing:border-box}
+#processFlow75 .processSplit75:before{bottom:0;border-bottom:0;border-radius:4px 4px 0 0}
+#processFlow75 .processJoin75:before{top:0;border-top:0;border-radius:0 0 4px 4px}
+#processFlow75 .processSplit75:after,#processFlow75 .processJoin75:after{content:'';position:absolute;left:50%;height:12px;border-left:2px solid var(--line)}
+#processFlow75 .processSplit75:after{top:0}#processFlow75 .processJoin75:after{bottom:0}
+#processFlow75 .processBranches75{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
+#processFlow75 .processBranch75{min-width:0;display:grid;grid-template-rows:auto auto 22px 1fr;gap:0;border:1px solid var(--line);border-radius:8px;padding:5px}
+#processFlow75 .processBranch75>h2{text-align:center;background:var(--bg);margin:0;padding:5px 0 8px}
+#processFlow75 .processFinish75{border-color:var(--accent)}
+#processFlow75 .processNote75{margin:12px 0 8px}
+#processFlow75 .processPdf75{min-height:44px;display:grid;place-items:center;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--fg);font-size:calc(14px * var(--ui73));font-weight:650;text-align:center;text-decoration:none}
+
+/* V0.9.75 – start list import inside the Import tab. */
+#setup #namesSetup66{grid-column:1/-1;grid-row:4;min-width:0}
+#setup #rosterOptions75{margin:0 0 5px;gap:6px;grid-template-columns:1fr}
+#setup #rosterOptions75 button{font-size:calc(15px * var(--ui73));min-height:calc(44px * var(--ui73));height:auto;padding:7px;line-height:1.2}
+#setup #rosterLimit75,#setup #namesCount66,#setup #rosterMessage75{margin:4px 0;font-size:calc(12px * var(--ui73));line-height:1.35}
+#setup #rosterPending75{display:grid;gap:5px;margin:6px 0}
+#setup #rosterPasteArea75{display:grid;gap:3px}
+#setup #rosterPasteArea75 label{font-size:calc(12px * var(--ui73));height:auto;min-height:0;line-height:1.3}
+#setup #rosterPasteText75{width:100%;min-height:80px;font-size:calc(16px * var(--ui73));resize:vertical}
+#setup #rosterMessage75.importError75{color:var(--e6);font-weight:650}
+#setup #rosterPreview75{max-height:30dvh;overflow:auto;border:1px solid var(--line);border-radius:6px;min-width:0}
+#setup #rosterPreview75 table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:calc(13px * var(--ui73));text-align:left}
+#setup #rosterPreview75 th,#setup #rosterPreview75 td{padding:5px 6px;border-bottom:1px solid var(--line);overflow-wrap:anywhere;vertical-align:top}
+#setup #rosterPreview75 th{position:sticky;top:0;background:var(--panel)}
+#setup #rosterPreview75 th:first-child,#setup #rosterPreview75 td:first-child{width:4ch;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+#setup .rosterConfirm75{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:5px}
+#setup .rosterConfirm75 button{min-height:calc(44px * var(--ui73));height:auto;font-size:calc(13px * var(--ui73));white-space:normal;line-height:1.2}
+
+#setup #rosterApply75{background:#2563eb;color:#fff;border-color:#2563eb}
+/* Participant list V0.9.75: compact sorting and consistent status symbols. */
+#listview .sortHeading75{display:inline-flex;align-items:center;gap:3px;max-width:100%;padding:0;min-height:28px;height:auto;min-width:0;border:0;background:transparent;color:inherit;font:inherit;font-weight:inherit;white-space:nowrap;line-height:1}
+#listview .sortHeading75 svg{flex:none;width:calc(10px * var(--ui73));height:calc(14px * var(--ui73));fill:none;stroke:var(--muted);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+#listview .sortHeading75 svg .active75{stroke:var(--fg);stroke-width:2.6;opacity:1}
+#listview .listStatus75{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}
+#listview button.listStatus75{border:0;background:transparent;padding:0;min-width:28px;min-height:32px;height:auto}
+#listview .listStatus75 svg{width:calc(20px * var(--ui73));height:calc(20px * var(--ui73));stroke-width:2.4}
+#listview .listStatus75.confirmed{color:var(--accent)}
+#listview .listStatus75.unconfirmed{color:#78909c;opacity:.65}
+.light #listview .listStatus75.unconfirmed{color:#7b8790;opacity:.65}
+#listview .listStatus75.blank{color:var(--muted)}
+#listview .listStatus75.running{color:#60a5fa}
+.light #listview .listStatus75.running{color:#2563eb}
+#listview .listStatus75.paused{color:#ef9c22}
+.light #listview .listStatus75.paused{color:#b36b00}
+
+#sheet.lpSheet .lp-titleentry931 .lp-title931{border:1px solid transparent}
+#sheet.lpSheet .lp-titleentry931 .lp-title931[data-ready63="ready"]{border:2px solid var(--target67)!important;background-color:var(--targetFill77)!important}
+
+/* V0.9.77 – Variante G, both themes, only when actually ready. */
+:root{--targetFill77:#254F7D;--target67:#65B3FF;--mic-ready:#65B3FF}
+:root.light{--targetFill77:#B4D8FF;--target67:#0878E5;--mic-ready:#0878E5}
+#mic[data-ready63="ready"]{outline-color:var(--target67)}
+#sheet.lpSheet .introActions66 .introResume77:not(:disabled){background:var(--panel);color:var(--fg);border:2px solid var(--target67)}
+#prepTopics938 #topicBody927 .topic926-list{max-height:none;overflow:visible}
+/* Reserve the 2px border on comment boxes so ready transitions do not shift their contents. */
+#sheet .area65,#sheet button.comment,#sheet button.general,#sheet.lpSheet .lpShared930,#sheet.lpSheet .lp-titleentry931 .lp-title931{box-sizing:border-box;border-width:2px}
+#sheet .area65 button.areaComment65{border-width:0}
+#sheet.lpSheet .lp-titleentry931 .lp-title931:not([data-ready63="ready"]){border:2px solid transparent}
+.testComment72{border-width:2px;display:block;text-align:left;width:100%;font-weight:400;color:var(--fg)}
+.testComment72[data-state="ready"]{border:2px solid var(--target67);background:var(--targetFill77)}

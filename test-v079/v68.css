@@ -1,0 +1,53 @@
+/* Release UI. The older layout variants and methodical clock are not restyled. */
+.head.live.motorHead940 #motorInfo940{flex:0 1 auto;text-align:right;margin-left:auto;margin-right:20px;cursor:pointer;min-height:38px;justify-content:center;align-content:center;border:0;background:transparent}
+.head.live.motorHead940 #motorCriteria940{display:none!important}.head.live.motorHead940 #participantHeader{flex:1;min-width:0}.head.live.motorHead940 .rightbuttons{gap:4px;margin-left:0}.head.live.motorHead940 #motorScope940{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.head.live.motorHead940 #motorInfo940:focus-visible{outline:2px solid #60a5fa;outline-offset:3px}
+#splitWarning68{color:#df3434;font-size:11px;font-weight:650}#namesSetup66[hidden]{display:none!important}
+#sheet:has(>.plus68){gap:3px;overflow-y:auto}#sheet>.plus68{flex:0 0 auto;gap:2px}.plus68 .head68{min-height:20px}.plus68 .head68 .grouphead{font-size:9px;white-space:nowrap;z-index:1;overflow:visible}.sectionNumber68{height:20px;width:20px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:650;justify-self:center}
+#sheet .plus68 .comments65{flex:none;min-height:0}.plus68 .area65{position:relative}.plus68 .comments65 .area65{min-height:0}.plus68 .task68 .area65{height:40px}.plus68 .move68 .area65{height:83px}.plus68 .move68 .areaComment65{padding-right:25px!important}.plus68 .areaComment65 span{font-size:12px;line-height:15px}.plus68 .generalRow65{display:grid!important;grid-template-columns:1fr!important;height:60px!important;min-height:60px!important}.plus68 .scale099{height:30px!important}.plus68 .grouphead{padding:1px 3px}.plus68 .area65:has(.areaNote65){height:auto;min-height:40px}.plus68 .areaNote65{min-height:21px;height:21px}.clock68{position:absolute;right:0;top:0;width:30px;height:30px;min-height:30px;min-width:30px;border:0;background:transparent;color:var(--muted);padding:4px;display:grid;place-items:center;z-index:2}.clockOverlay68{position:fixed;inset:0;z-index:999;background:#0002}.clockPopup68{position:absolute;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 18px #0006;isolation:isolate;color:var(--fg)}.clockPopup68 svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:var(--muted)}.hour68{position:absolute;transform:translate(-50%,-50%);padding:0!important;border:0!important;border-radius:50%;background:transparent!important;min-height:0!important;min-width:0!important;display:grid;place-items:center}.hour68 span{display:grid;place-items:center;width:var(--hour-d);height:var(--hour-d);border-radius:50%;background:var(--panel);border:1.5px solid var(--line);font-size:14px;font-weight:650}.hour68:focus-visible span{outline:2px solid #60a5fa}
+#modelStatus64-welcome{margin-top:auto!important;flex:none;align-self:center;max-width:100%;min-height:36px;font-size:15px!important;white-space:normal!important}#modelStatus64-welcome[data-model-state=ready]{border:0!important;background:transparent!important;color:#15803d!important;font-size:13px!important;font-weight:600;min-height:30px}.welcomeinner{min-height:100%;padding-bottom:max(8px,env(safe-area-inset-bottom))}.welcomeinner img{object-fit:contain}
+.managementheading{flex-wrap:wrap}.modelStatus64[data-model-state=error],.modelStatus64[data-model-state=offline]{border-color:#d97706!important;color:#b45309!important;background:#fff2db!important}.modelStatus64[data-model-state=ready]{color:#15803d!important}.empty68 #examrows{flex:1;display:grid;place-items:center}.emptyBody68{text-align:center;padding:20px;max-width:360px}.emptyBody68 svg{width:64px;height:64px;color:var(--muted)}.emptyBody68 h2{font-size:20px;margin:12px 0 6px}.emptyBody68 p{color:var(--muted);margin:0 0 18px}.emptyBody68 button{width:100%;min-height:44px}.empty68 #newExam{display:none}
+@media(max-width:350px){.head.live.motorHead940 #motorInfo940{margin-right:12px}.plus68 .head68 .grouphead{font-size:8px}.plus68 .sectionNumber68{transform:translateX(10px)}}
+/* Management header: never position model status over the title/version. */
+.head.brand-head{grid-template-columns:44px minmax(0,1fr) max-content 40px;grid-template-rows:auto auto;column-gap:8px;row-gap:2px;min-height:56px;align-items:center}
+.head.brand-head #brandLogo{grid-column:1;grid-row:1 / 3;align-self:center}
+.head.brand-head #title{grid-column:2;grid-row:1;align-self:end;min-width:0;padding:0;font-size:clamp(15px,4.6vw,20px);line-height:1.15;white-space:normal;overflow-wrap:normal}
+.head.brand-head #version{position:static;grid-column:2;grid-row:2;align-self:start;justify-self:start;transform:none;font-size:10px;line-height:1.15;white-space:nowrap}
+.head.brand-head .rightbuttons{grid-column:4;grid-row:1 / 3;align-self:center;justify-self:end}
+.head.brand-head #theme{width:40px;min-width:40px;height:40px;min-height:40px}
+.head #modelStatus64-management[hidden]{display:none!important}
+.head.brand-head #modelStatus64-management{position:static;grid-column:1 / -1;grid-row:3;justify-self:stretch;width:100%;max-width:none;min-height:38px;margin:6px 0 0;padding:6px 8px;font-size:13px;font-weight:650;line-height:1.2;white-space:normal;overflow-wrap:anywhere;text-align:center}
+.head.brand-head #modelStatus64-management[data-model-state=ready]{grid-column:3;grid-row:1 / 3;align-self:center;justify-self:end;width:auto;min-height:40px;margin:0;padding:2px 0;border:0!important;background:transparent!important;color:var(--accent)!important;font-size:11px;line-height:1.25;white-space:pre-line;text-align:right;font-weight:650}
+.head.brand-head:has(#modelStatus64-management:not([data-model-state=ready]):not([hidden])) #title,.head.brand-head:has(#modelStatus64-management:not([data-model-state=ready]):not([hidden])) #version{grid-column:2 / 4}
+.head.brand-head #modelStatus64-management[data-model-state=error],.head.brand-head #modelStatus64-management[data-model-state=offline]{border-color:#d97706!important;color:#ffd08a!important;background:#3b3022!important}
+.light .head.brand-head #modelStatus64-management[data-model-state=error],.light .head.brand-head #modelStatus64-management[data-model-state=offline]{color:#92400e!important;background:#fff2db!important}
+@media(max-width:350px){.head.brand-head{grid-template-columns:40px minmax(0,1fr) max-content 36px;column-gap:6px}.head.brand-head #brandLogo{width:40px;height:36px}.head.brand-head #theme{width:36px;min-width:36px}.head.brand-head #modelStatus64-management[data-model-state=ready]{font-size:10px}.head.brand-head #title{font-size:15px}}
+.light #splitWarning68{color:#b91c1c}
+.welcome{justify-content:flex-start}.welcomeinner{min-height:100%;height:auto;padding-top:clamp(16px,12dvh,100px);box-sizing:border-box}.welcomeinner img{border-radius:0}
+/* Help menu: distinct touch-friendly groups; release history is secondary. */
+#helpcontent{display:flex;flex-direction:column;gap:18px;padding:8px 0 20px;overflow-x:hidden;line-height:1.4}
+#helpcontent>*{flex:none;min-width:0}
+#helpcontent .help70tutorials{display:grid;gap:8px}
+#helpcontent .help70action{display:flex;align-items:center;text-align:left;gap:10px;width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);font-size:16px;font-weight:650;line-height:1.2}
+#helpcontent .help70play{font-size:15px;color:var(--muted);flex:none}
+#helpcontent .help70chevron{font-size:23px;line-height:1;color:var(--muted);font-weight:400;margin-left:auto;flex:none}
+#helpcontent .help70section{display:flex;flex-direction:column;gap:8px}
+#helpcontent .help70heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#helpcontent h2{font-size:17px;font-weight:750;line-height:1.2}
+#helpcontent .help70heading small{font-size:11px;color:var(--muted)}
+#helpcontent .help70docs{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,1.35fr));gap:7px;align-items:stretch}
+#helpcontent .help70docs>b{align-self:center;font-size:14px;min-width:0;overflow-wrap:anywhere}
+#helpcontent .help70doc,#helpcontent .help70process{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;background:var(--panel);border:1px solid var(--line);border-radius:6px;color:var(--fg);font-size:13px;font-weight:600;line-height:1.2;padding:6px 4px;text-decoration:none;overflow-wrap:anywhere}
+#helpcontent .help70process{grid-column:1 / -1;justify-content:space-between;text-align:left;padding:8px 10px}
+#helpcontent .help70usage{border-top:1px solid var(--line);padding-top:15px;gap:9px}
+#helpcontent .help70gestures{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;margin:0;font-size:13px;align-items:start}
+#helpcontent .help70gestures dt{color:var(--muted);min-width:0}
+#helpcontent .help70gestures dd{margin:0;text-align:right;font-weight:650}
+#helpcontent .help70usage p{font-size:13px;line-height:1.4;color:var(--fg);margin:0}
+#helpcontent .help70discipline h3{margin:5px 0 3px;font-size:14px;line-height:1.2;font-weight:750}
+#helpcontent .help70model{font-size:14px;min-height:46px;background:transparent}
+#helpcontent .help70changes{margin-top:12px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.5}
+#helpcontent .help70changes h2{font-size:14px;font-weight:650;margin-bottom:6px}
+#helpcontent .help70changes ul{margin:0;padding-left:18px}
+#helpcontent .help70changes li+li{margin-top:3px}
+#helpcontent button:focus-visible,#helpcontent a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media(max-width:350px){#helpcontent .help70docs{grid-template-columns:minmax(0,.95fr) repeat(2,minmax(0,1.35fr));gap:5px}#helpcontent .help70doc{font-size:12px}#helpcontent .help70docs>b{font-size:13px}}

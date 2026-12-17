@@ -1,0 +1,45 @@
+/* V0.9.78 TEST: compact photo layout, semantic action states, keyboard-safe input dialogs. */
+:root{--disabledBlue78:#3b5f9e;--disabledGreen78:#326d49;--disabledRed78:#824444;--disabledText78:#fff}
+:root.light{--disabledBlue78:#96b3ee;--disabledGreen78:#96c29e;--disabledRed78:#d7a29f;--disabledText78:#182a38}
+#confirm:disabled:not(.is-confirmed),#setup .setup-actions #start:disabled,#setup .setup-actions #openListFromDetails:disabled,#okModal:disabled:not(.delete-confirm),#saveResult:disabled,#practiceMotor72:disabled,#speechTest72 #testEnd72:disabled,button.primary:disabled:not(.lpConfirm932):not(.startLP66):not(#confirmCriteria938):not(.lpStop932):not(.delete-confirm),#photoNext937:disabled{background:var(--disabledBlue78)!important;color:var(--disabledText78)!important;opacity:1!important;border-color:transparent!important}
+#sheet.lpSheet .startLP66:disabled,#sheet.lpSheet .introActions66 .lpConfirm932:disabled,#confirmCriteria938:disabled{background:var(--disabledGreen78)!important;color:var(--disabledText78)!important;opacity:1!important;border-color:transparent!important}
+#okModal.delete-confirm:disabled,#sheet.lpSheet .introActions66 .lpStop932:disabled:not(.introResume77){background:var(--disabledRed78)!important;color:var(--disabledText78)!important;opacity:1!important;border-color:transparent!important}
+#sheet.lpSheet .introActions66 .lpStop932.introResume77:not(:disabled){background:var(--action-bg)!important;color:var(--action-fg)!important;border:1px solid transparent!important;outline:none!important}
+#sheet.lpSheet .introActions66 .lpConfirm932:not(:disabled){background:#16803c!important;color:white!important}
+#sheet.lpSheet .introActions66 .lpStop932:not(.introResume77):not(:disabled){background:#dc3838!important;color:white!important}
+.head.photoHead78 #title{display:flex;align-items:center;gap:7px;flex:1;min-width:0;text-align:left;padding:0;line-height:1.04}
+.photoHead78 .photoNum78{display:grid;place-items:center;flex:none;min-width:44px;height:44px;padding:3px 7px;border-radius:7px;border:1px solid var(--line);background:var(--panel);font-size:calc(24px * var(--ui73,1));font-weight:800;font-variant-numeric:tabular-nums}
+.photoHead78 .photoIdentity78{min-width:0;display:grid;gap:3px}
+.photoHead78 .photoIdentity78 b{font-size:calc(16px * var(--ui73,1));overflow-wrap:anywhere;line-height:1.05}
+.photoHead78 .photoIdentity78 small{font-size:calc(12px * var(--ui73,1));font-weight:400;color:var(--muted)}
+#topicScreen927.photoMode78,#setup.photoMode66{min-height:0;overflow:hidden}
+#topicScreen927.photoMode78 #topicBody927,#setup.photoMode66 #topicBody927{display:flex;flex-direction:column;flex:1 1 0;min-height:0;overflow:hidden;padding:0}
+#topicBody927 .photo937.photo78{--fit78:1;display:flex;flex-direction:column;justify-content:flex-start;flex:1 1 0;min-height:0;overflow:hidden;gap:calc(8px * var(--fit78) * var(--ui73,1));padding:0;background:var(--bg);color:var(--fg);border:0;font-size:calc(14px * var(--fit78) * var(--ui73,1));line-height:1.23}
+#topicBody927 .photo78 .photoLead78{margin:0;font-size:calc(14px * var(--fit78) * var(--ui73,1));line-height:1.2}
+#topicBody927 .photo78 .photoTopic78{flex:none;padding:calc(9px * var(--fit78) * var(--ui73,1));border:1px solid var(--line);border-radius:8px;display:grid;gap:calc(4px * var(--fit78));line-height:1.13}
+#topicBody927 .photo78 .photoTopic78[data-le="Grün"]{background:color-mix(in srgb,var(--panel) 88%,#16803c 12%)}
+#topicBody927 .photo78 .photoTopic78[data-le="Blau"]{background:color-mix(in srgb,var(--panel) 85%,#2563eb 15%)}
+#topicBody927 .photo78 .photoTopic78 .photoLevel78{font-size:calc(14px * var(--fit78) * var(--ui73,1));font-weight:600}
+#topicBody927 .photo78 .photoTopic78 .photoTitle78{font-size:calc(18px * var(--fit78) * var(--ui73,1));font-weight:750;line-height:1.12;overflow-wrap:anywhere}
+#topicBody927 .photo78 .photoTopic78[data-le="Grün"]{color:#78df98}
+#topicBody927 .photo78 .photoTopic78[data-le="Blau"]{color:#93bfff}
+.light #topicBody927 .photo78 .photoTopic78[data-le="Grün"]{color:#16703a}
+.light #topicBody927 .photo78 .photoTopic78[data-le="Blau"]{color:#235da3}
+#topicBody927 .photo78 .photoCommon78{padding:0;font-size:calc(14px * var(--fit78) * var(--ui73,1));line-height:1.22}
+#topicBody927 .photo78 .photoCommon78 p{margin:3px 0 0}
+#topicBody927 .photo78 .photoHint78{font-size:calc(12px * var(--fit78) * var(--ui73,1));color:var(--muted);line-height:1.2;border-top:1px solid var(--line);padding-top:calc(6px * var(--fit78))}
+#topicBody927 .photo78 .topicLong930{font-size:calc(14px * var(--fit78) * var(--ui73,1))!important;line-height:1.18!important}
+#topicScreen927.photoMode78 #topicFoot927,#setup.photoMode66 #topicFoot927{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;flex:none;padding:4px 0;min-width:0}
+#topicFoot927 #photoPrev937,#topicFoot927 #photoBack937,#topicFoot927 #photoNext937{width:100%;min-width:0;min-height:44px;border-radius:6px;white-space:nowrap;font-size:calc(13px * var(--ui73,1));padding:3px;box-shadow:none}
+#topicFoot927 #photoPrev937,#topicFoot927 #photoBack937{background:var(--action-bg);color:var(--action-fg)}
+#topicFoot927 #photoNext937{background:#2563eb;color:#fff}
+#topicFoot927 #photoPrev937:disabled{background:color-mix(in srgb,var(--action-bg) 55%,var(--bg));color:var(--muted);opacity:1}
+dialog.keyboard78[open]{position:fixed!important;inset:auto!important;top:var(--keyboardTop78)!important;left:var(--keyboardLeft78)!important;width:min(calc(var(--keyboardWidth78) - 24px),520px)!important;max-width:none!important;margin:0!important;transform:translateX(-50%)!important;max-height:var(--keyboardHeight78)!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;padding:12px!important}
+dialog.keyboard78[open] h2,dialog.keyboard78[open] h3,dialog.keyboard78[open] .dialogbuttons{flex:none}
+dialog.keyboard78[open] #modalBody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+dialog.keyboard78[open] #modalBody textarea{min-height:44px!important;height:min(125px,calc(var(--keyboardHeight78) - 138px))!important;max-height:100%!important;resize:none;font-size:max(16px,1em)}
+dialog.keyboard78[open] .dialogbuttons{margin-top:8px;flex-wrap:nowrap}
+
+/* Next release: edit icons share the compact expanded-row actions without growing the row. */
+#sheet.lpSheet .lp-edit929 .lpEdit79{display:grid;place-items:center;box-sizing:border-box;width:26px;min-width:26px;height:29px;min-height:29px;max-height:29px;padding:0;line-height:1;background:transparent;border:0;flex:none}
+#sheet.lpSheet .lp-edit929 .lpEdit79 svg{display:block;width:22px;height:22px;max-width:100%;max-height:100%;pointer-events:none}
