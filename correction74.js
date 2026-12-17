@@ -242,3 +242,23 @@ function freezeEditGesture76(e){
  e.preventDefault();e.stopImmediatePropagation();
 }
 for(const type of ['pointerdown','pointerup','click','keydown'])document.addEventListener(type,freezeEditGesture76,true);
+
+// V0.9.77: respect an explicit title replacement even if an old result arrives late.
+const titleCommitBase77=commit956,titleRecoverBase77=recover956;
+commit956=function(s){if(supersededTitle77(s.ctx))return true;return titleCommitBase77(s);};
+recover956=function(s,reason){if(supersededTitle77(s.ctx))return;return titleRecoverBase77(s,reason);};
+// V0.9.77: only scroll on assessment opening (including correction) or when a previously hidden confirmation appears.
+const renderAssessmentBase77=renderLP;
+let assessmentScroll77=null;
+renderLP=function(){
+ const result=renderAssessmentBase77();
+ if(screen!=='eval'||session?.config.discipline!=='lehrprobe'){assessmentScroll77=null;return result;}
+ const card=$('lpFinalCard'),open=!!card?.classList.contains('lp-active929'),confirm=!!card?.querySelector('[data-lp-action="confirm:assessment"]');
+ const key=JSON.stringify([session.id,session.current,resultDraft?.editId76??null]);
+ const previous=assessmentScroll77;
+ assessmentScroll77={key,open,confirm};
+ if(open&&(!previous||previous.key!==key||!previous.open||(!previous.confirm&&confirm)))scrollAssessment77();
+ return result;
+};
+const assessmentShowBase77=show;
+show=function(next){if(next!=='eval'||screen!=='eval')assessmentScroll77=null;return assessmentShowBase77(next);};

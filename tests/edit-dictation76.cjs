@@ -26,4 +26,4 @@ const verify=async function(patch,speech,assert){
  const f=Function('inFlight76','engine','mode',speech.slice(start,end)+';return flushEdit76;');
  let a,b,stops=0,finished=false;const draft={};const p1=new Promise(r=>a=r),p2=new Promise(r=>b=r);const flush=f(new Set([{ctx:{draft},done:p1},{ctx:{draft},done:p2},{ctx:{draft:{}},done:new Promise(()=>{})}]),{stop(){stops++;}},()=> 'm10');const flushed=flush(draft).then(v=>{finished=true;return v;});assert.equal(stops,1);a(true);await Promise.resolve();assert.equal(finished,false);b(false);assert.equal(await flushed,false);
 };
-verify(correction.slice(correction.indexOf(marker)),speech,assert).then(()=>console.log('Edit dictation regression: OK'),e=>{console.error(e);process.exitCode=1;});
+verify(correction.slice(correction.indexOf(marker),correction.indexOf('// V0.9.77: respect')),speech,assert).then(()=>console.log('Edit dictation regression: OK'),e=>{console.error(e);process.exitCode=1;});

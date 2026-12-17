@@ -4,7 +4,7 @@ const take=(a,b)=>{const i=html.indexOf(a),j=html.indexOf(b,i);assert(i>=0&&j>i)
 let now=1000,accept=null,commits=[];
 const lesson={started:true,stopped:false,since:now,elapsed:0,introEnd:0,points:[{id:1,title:'Gleiten',time:0,level:.2}],assessment:{done:false}};
 const before=JSON.stringify(lesson.points);
-const c={Date:{now:()=>now},lpEditable:()=>true,lpData:()=>lesson,lpFocus:()=>{},lpSave:s=>commits.push(s),ask:(title,desc,callback)=>{accept=callback;},$:()=>null,tutorial:false,lpOpen:false,lpFlowOpen937:true,session:{config:{duration:15}},lpExtent:()=>900000,lpGeometry932:()=>({w:390,h:240,x:t=>390*t/900000,y:n=>240*(1-n)}),lpIdeal928:t=>.2+.6*t/900000,LP_CHART932:{colors:['#f3e3e5'],blue:'#2563b5'},lpBands928:()=>'',lpLabels950:()=>[],lpSelection:null,esc:String};
+const c={Date:{now:()=>now},scrollAssessment77:()=>{},lpEditable:()=>true,lpData:()=>lesson,lpFocus:()=>{},lpSave:s=>commits.push(s),ask:(title,desc,callback)=>{accept=callback;},$:()=>null,tutorial:false,lpOpen:false,lpFlowOpen937:true,session:{config:{duration:15}},lpExtent:()=>900000,lpGeometry932:()=>({w:390,h:240,x:t=>390*t/900000,y:n=>240*(1-n)}),lpIdeal928:t=>.2+.6*t/900000,LP_CHART932:{colors:['#f3e3e5'],blue:'#2563b5'},lpBands928:()=>'',lpLabels950:()=>[],lpSelection:null,esc:String};
 vm.createContext(c);
 vm.runInContext(take('function lpElapsed','function lpFmt')+take('function lpTimeAction','function lpExtent')+take('function lpChart(l)','function lpDraw932'),c);
 function expectState(paused){

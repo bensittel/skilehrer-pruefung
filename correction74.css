@@ -1,5 +1,5 @@
 /* One outline for the actual field, not the text inline or the surrounding controls. */
-#sheet .area65[data-ready63="ready"],#sheet [data-ready63="ready"].comment,#sheet button.general[data-ready63="ready"],#sheet.lpSheet .lpShared930[data-ready63="ready"],#sheet.lpSheet .lp-title931[data-ready63="ready"]{outline:none!important;box-shadow:none!important;border-color:var(--target67)!important;border-style:dashed!important}
+#sheet .area65[data-ready63="ready"],#sheet [data-ready63="ready"].comment,#sheet button.general[data-ready63="ready"],#sheet.lpSheet .lpShared930[data-ready63="ready"],#sheet.lpSheet .lp-title931[data-ready63="ready"]{outline:none!important;box-shadow:none!important;border:2px solid var(--target67)!important;background-color:var(--targetFill77)!important}
 #sheet [data-ready63="wait"]{outline:none!important;box-shadow:none!important}
 #sheet.lpSheet{position:relative}
 #sheet.lpSheet .introPause74{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:4;display:flex;align-items:center;gap:8px;white-space:nowrap;border-radius:6px;background:rgba(239,163,27,.83);color:#172c3c;font-size:clamp(18px,5vw,25px);font-weight:800;padding:8px 18px}
@@ -108,4 +108,17 @@
 .light #listview .listStatus75.paused{color:#b36b00}
 
 #sheet.lpSheet .lp-titleentry931 .lp-title931{border:1px solid transparent}
-#sheet.lpSheet .lp-titleentry931 .lp-title931[data-ready63="ready"]{border-color:var(--target67)!important;border-style:dashed!important}
+#sheet.lpSheet .lp-titleentry931 .lp-title931[data-ready63="ready"]{border:2px solid var(--target67)!important;background-color:var(--targetFill77)!important}
+
+/* V0.9.77 – Variante G, both themes, only when actually ready. */
+:root{--targetFill77:#254F7D;--target67:#65B3FF;--mic-ready:#65B3FF}
+:root.light{--targetFill77:#B4D8FF;--target67:#0878E5;--mic-ready:#0878E5}
+#mic[data-ready63="ready"]{outline-color:var(--target67)}
+#sheet.lpSheet .introActions66 .introResume77:not(:disabled){background:var(--panel);color:var(--fg);border:2px solid var(--target67)}
+#prepTopics938 #topicBody927 .topic926-list{max-height:none;overflow:visible}
+/* Reserve the 2px border on comment boxes so ready transitions do not shift their contents. */
+#sheet .area65,#sheet button.comment,#sheet button.general,#sheet.lpSheet .lpShared930,#sheet.lpSheet .lp-titleentry931 .lp-title931{box-sizing:border-box;border-width:2px}
+#sheet .area65 button.areaComment65{border-width:0}
+#sheet.lpSheet .lp-titleentry931 .lp-title931:not([data-ready63="ready"]){border:2px solid transparent}
+.testComment72{border-width:2px;display:block;text-align:left;width:100%;font-weight:400;color:var(--fg)}
+.testComment72[data-state="ready"]{border:2px solid var(--target67);background:var(--targetFill77)}

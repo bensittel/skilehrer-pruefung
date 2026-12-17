@@ -35,10 +35,10 @@ c.ready=false;c.paint();assert.equal(general.dataset.ready63,undefined);c.ready=
 // The higher-specificity legacy title selector used to defeat the common ready marker.
 const frame=fs.readFileSync(path.join(root,'correction74.css'),'utf8');
 assert(frame.includes('#sheet .area65[data-ready63="ready"]'));
-assert(frame.includes('border-color:var(--target67)!important;border-style:dashed!important'));
+assert(frame.includes('border:2px solid var(--target67)!important;background-color:var(--targetFill77)!important'));
 assert(!frame.includes('outline:2px dashed'));
 assert(speech.includes("node?.closest('.area65')"));
-assert(css.includes('--target67:#54df80'));assert(css.includes('--target67:#087d35'));
+assert(frame.includes('--target67:#65B3FF'));assert(frame.includes('--target67:#0878E5'));
 console.log('PASS title/variation target routing, readiness, rerender, comment/criterion switch and shutdown; no conflicting title outline reset in either theme.');
 // Actual criterion seed function must not undo the deliberate override.
 const config={level:'1',discipline:'technik',split:false,criteriaOK938:true};

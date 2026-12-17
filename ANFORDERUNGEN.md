@@ -1,4 +1,4 @@
-# Notenblatt – vereinbarte Anforderungen / V0.9.74
+# Notenblatt – vereinbarte Anforderungen / V0.9.77
 Stand 17.12.2026. Abgleich V0.9.73 → V0.9.74. Freigabe zur Vollversion erteilt am 17.12.2026. Die Funktionsbasis entspricht V0.9.74 TEST. Prüfungsdaten und Modellcache bleiben unverändert.
 
 ## Funktionsumfang und Abnahme
@@ -12,7 +12,7 @@ Stand 17.12.2026. Abgleich V0.9.73 → V0.9.74. Freigabe zur Vollversion erteilt
 | Teilnehmerliste | Zweistellige Nummern einzeilig, rechtsbündig, fett (20 px); Namen linksbündig; Namen pflegen in Teilnehmerliste; Überschrift Teilnehmer | Layout anhand Quellcode, Größenabnahme offen |
 | Filter | Alle / Nicht konform / Nicht bestätigt / Nicht bestanden (4,5 bestanden, ab 5,0 nicht bestanden; DNS ausgeschlossen) | Automatisiert |
 | Motorik | Abschnittsbezogen Plus als Standard; unabhängig je Abschnitt; 1.A/2.A in abgerundeter Box, kein Abschnittssymbol bei nur einem Abschnitt; Kommentarfelder 3/4 bevorzugen, allgemeines Kommentarfeld bei Platzmangel verkleinern; Uhr im Kommentar vergrößern | Bewertungslogik automatisiert; Geräteabnahme offen |
-| Kommentarfelder | Einheitliche grüne Außenkontur am tatsächlichen Feld, erst wenn Diktierziel aufnahmebereit; keine grüne Kontur an Kriterien bei Kommentarziel | Zustandsprüfung automatisiert; visuell auf Zielgerät prüfen |
+| Kommentarfelder | Einheitliche blaue Füllung und durchgezogener 2-px-Rahmen am tatsächlichen Feld, erst wenn Diktierziel aufnahmebereit; keine Zielkontur an Kriterien bei Kommentarziel | Zustandsprüfung automatisiert; visuell auf Zielgerät prüfen |
 | Kommentarfelder | Doppeltippen → Löschen mit Bestätigung; nur Inhalt löschen, keine Bewertungen/Noten/Handschrift; Abbruch unverändert; veraltete Erkennung nicht erneut eintragen | Neue automatisierte V74-Tests |
 | Sprache | Hybrid (Antippen = Diktierziel über Bewertung auswählen, dann sprechen), Sprachmodus (Alternative) im Menü, manuelle Eingabe/Notfall-Handschrift; Aufnahmebereitschaft klar; Mikro kann im Notenblatt warm bleiben ohne Diktierziel, ohne Zuordnung/Erkennung von zielungebundenem Hybrid-Diktat; explizit ausgeschaltet bleibt aus, Hintergrund/Verlassen beendet Aufnahme | Ziel- und Mikrofonzustände automatisiert; echte Aufnahme offen |
 | Diktat | Späteres Ergebnis bleibt dem ursprünglichen Ziel/Teilnehmer zugeordnet, sofern eindeutig und noch bearbeitbar; sonst offene Diktate; gelöschten Text nicht wiederherstellen | Neue automatisierte V74-Tests, Hardware/Offline offen |
@@ -35,6 +35,14 @@ V0.9.75: Methodik-Training nur Beispielthema Grün/Blau. NOTE-Spalte beide Diszi
 ## V0.9.76 – verbindlicher Stand (ersetzt widersprechende frühere Angaben)
 - Einmaliger vollständiger Reset der älteren lokalen Prüfungsarchive und prüfungsbezogenen offenen Diktate; keine Migration, neue Prüfungen bleiben erhalten. Sprachmodellcache, nicht prüfungsbezogene Einstellungen und Exporte bleiben.
 - Teilnehmer bearbeiten ausschließlich aus der Teilnehmerliste: Startnummern ergänzen, Namen pflegen, vorhandene Nummern und Bewertungen schützen; Startnummern 1–99, höchstens 99 Motorik / 20 Methodik. Neue Methodikstarter erhalten Grün/Blau aus bestehendem Themenpool. Prüfungsdetails zeigen Startliste nur an; Neuanlage bleibt unverändert.
-- Kommentardiktat im Bearbeitungsmodus, Speichern erst nach Abschluss laufender Erkennung. Grün gestrichelter Rahmen ersetzt normalen Rahmen der vollständigen Kommentarbox; gleicher Platzbedarf. Mikrofon beim Wechsel zum neuen Notenblatt wieder bereit für Zielauswahl.
+- Kommentardiktat im Bearbeitungsmodus, Speichern erst nach Abschluss laufender Erkennung. In V0.9.76 grüner gestrichelter Rahmen; ab V0.9.77 blaue Füllung und blauer Rahmen der vollständigen Kommentarbox. Mikrofon beim Wechsel zum neuen Notenblatt wieder bereit für Zielauswahl.
 - Sprachtest-Übungsbereich: 30 px Abstand, Trennlinie; klare Kennzeichnung nur zum Testen, normale kontrastreiche Texte.
-- Fünf PDFs, Hilfe, Assetcache V0.9.76. Frühere Release-Artefakte entfernt, Git-Historie erhalten. Abnahme und Grenzen siehe AENDERUNGEN-V0.9.76.md.
+- Fünf PDFs, Hilfe, Assetcache V0.9.76. Frühere Release-Artefakte entfernt, Git-Historie erhalten. Abnahme und Grenzen siehe Git-Historie V0.9.76.
+
+## V0.9.77 – verbindlicher Stand
+- Aufgaben-/Variationstitel im Bearbeitungsmodus ändern; expliziten Ersatz gegen verspätetes Diktat schützen.
+- Intro mit demselben Button vor Bestätigung stoppen und fortsetzen; Lehrprobenuhr läuft weiter.
+- Diktierziel Variante G: blaue Füllung und 2-px-Rahmen, Mikrofon blau bei Bereitschaft; beide Farbmodi und Sprachtest.
+- Themenvergabe nutzt verfügbare Höhe; Unterrichtsführung beim Öffnen sichtbar.
+- Einheitliche Diktierzielanforderung, auch bei Kurvenuhr und Bearbeitung.
+- Kein erneuter Datenreset: produktiver V0.9.76-Speicher bleibt, Testdaten getrennt, M10-Cache bleibt. Fünf PDFs und Tutorials aktualisiert. Siehe AENDERUNGEN-V0.9.77.md.
