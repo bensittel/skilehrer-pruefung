@@ -137,3 +137,108 @@ inkMarkers961=function(){
  if(screen!=='eval'||!session)return;
  if(practice72)$('attendanceStatus').setAttribute('aria-label','Training T');
 };
+
+
+// V0.9.76 development: hybrid dictation during isolated result correction.
+let savingDraft76=null,editSerial76=0;
+const discardedDraft76=new WeakSet();
+const baseRecover76=recover956,baseCommit76=commit956,baseSimple76=simple956,baseRestore76=restore956;
+simple956=function(c){
+ const v=baseSimple76(c);
+ if(v&&c.draft)v.editId76=c.draft.editId76;
+ return v;
+};
+restore956=function(d){
+ // A recovered draft utterance may never attach to a later correction.
+ if(d?.draft&&(!resultDraft||!d.editId76||resultDraft.editId76!==d.editId76))return null;
+ return baseRestore76(d);
+};
+recover956=function(s,reason){
+ if(s.ctx?.draft&&discardedDraft76.has(s.ctx.draft))return;
+ return baseRecover76(s,reason);
+};
+commit956=function(s){
+ if(s.ctx?.draft&&discardedDraft76.has(s.ctx.draft))return true;
+ return baseCommit76(s);
+};
+function editBusy76(d,busy){
+ if(busy){
+  savingDraft76=d;
+  $('sheet').inert=true;
+  $('saveResult').disabled=true;
+  $('editBanner').textContent='Diktat wird abgeschlossen …';
+ }else if(savingDraft76===d){
+  savingDraft76=null;
+  $('sheet').inert=false;
+  $('saveResult').disabled=false;
+  $('editBanner').textContent='Editiermodus · Änderungen erst nach Speichern wirksam';
+ }
+}
+const startMicBase76=startMic;
+startMic=function(force=false){
+ if(savingDraft76)return false;
+ if(resultDraft&&mode951()!=='ink'&&prefs.micManualOff74&&ctx956()?.valid956){
+  toast('Mikrofon ausgeschaltet – Mikrofon antippen');
+ }
+ return startMicBase76(force);
+};
+// The original is never unlocked or changed. Starting a correction opens a fresh
+// mutable copy, without carrying forward a target from the confirmed evaluation.
+startResultEdit=function(){
+ if(!session||session.ended||resultDraft||screen!=='eval')return;
+ const original=storedRecord();
+ if(!original.confirmed||original.absent)return;
+ stopMic();
+ lpTarget='';
+ resetContext();
+ const record=clone(original);
+ record.confirmed=false;
+ resultDraft={record,participant:session.current,exam:session.id,editId76:Date.now()+'-'+(++editSerial76)+'-'+Math.random().toString(36).slice(2)};
+ if(session.config.discipline==='lehrprobe'){lpView='assessment';lpFinalOpen=true;}
+ target956();
+ render();
+};
+const finishMotorBase76=finishResultEdit,finishLPBase76=lpCommit,cancelBase76=cancelResultEdit;
+async function saveDraft76(d){
+ if(!d||resultDraft!==d||savingDraft76)return false;
+ editBusy76(d,true);
+ try{
+  // Wait for final recognition while rec() still refers to this exact draft.
+  const before=new Set(hybrid956.pending.map(x=>x.id));
+  const ok=await window.notenblattFlushEdit76(d);
+  const unresolved=hybrid956.pending.some(x=>!before.has(x.id)&&x.candidates?.some(c=>c.editId76===d.editId76));
+  if(resultDraft!==d||discardedDraft76.has(d))return false;
+  if(!ok||unresolved){toast('Diktat nicht abgeschlossen – bitte offene Diktate prüfen und erneut speichern.');return false;}
+  // Let validation see the final comments; it may require a section re-confirmation.
+  return session.config.discipline==='lehrprobe'?finishLPBase76():finishMotorBase76();
+ }catch(e){
+  if(resultDraft===d)toast('Diktat konnte nicht abgeschlossen werden – bitte erneut speichern.');
+  return false;
+ }finally{editBusy76(d,false);if(resultDraft===d)render();}
+}
+finishResultEdit=function(){
+ if(!resultDraft||savingDraft76)return false;
+ void saveDraft76(resultDraft);
+ return true;
+};
+lpCommit=function(){return resultDraft?finishResultEdit():finishLPBase76();};
+cancelResultEdit=function(){
+ const d=resultDraft;if(!d)return;
+ discardedDraft76.add(d);
+ stopMic();
+ const count=hybrid956.pending.length;
+ hybrid956.pending=hybrid956.pending.filter(x=>!x.candidates?.some(c=>c.editId76===d.editId76));
+ if(count!==hybrid956.pending.length)persistPending956();
+ for(const [id,p] of hybrid956.previews)if(p.ctx?.draft===d)hybrid956.previews.delete(id);
+ editBusy76(d,false);
+ cancelBase76();target956();schedulePreview960();
+};
+$('editResult').onclick=startResultEdit;
+$('cancelResult').onclick=cancelResultEdit;
+$('saveResult').onclick=finishResultEdit;
+// During finalization the save and editing controls are frozen, but Cancel stays usable.
+function freezeEditGesture76(e){
+ if(!savingDraft76||!e.target.closest('#sheet,#mic,#theme,#saveResult,#attendanceStatus'))return;
+ e.preventDefault();e.stopImmediatePropagation();
+}
+for(const type of ['pointerdown','pointerup','click','keydown'])document.addEventListener(type,freezeEditGesture76,true);
