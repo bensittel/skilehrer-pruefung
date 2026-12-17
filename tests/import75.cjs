@@ -17,14 +17,13 @@ vm.createContext(c);vm.runInContext(slice(h,'function limit71(','function range(
  cfg.discipline='lehrprobe';c.paintImport75();assert.match($('rosterLimit75').textContent,/20 Teilnehmer/);await c.fileImport75({name:'too-many.csv',text:async()=>Array.from({length:21},(_,i)=>i+1).join('\n')});assert($('rosterApply75').disabled);assert.match($('rosterMessage75').textContent,/Maximal 20/);assert.equal($('individual927').value,'6');c.cancelImport75();
  await c.fileImport75({name:'bad.csv',text:async()=> '100;Foo;Bar'});assert($('rosterApply75').disabled);assert.match($('rosterMessage75').textContent,/1–99/);c.cancelImport75();
  let showed=false;const old=c.openImport75('file');c.cancelImport75();c.stageImport75(old,()=>{showed=true;return [[2,'','']]});assert(!showed);assert($('rosterPending75').hidden);
- // Old exam order is protected and existing data remains unchanged until applied.
- c.detailsExam={nums:[6,8]};c.editingDetails=true;await c.fileImport75({name:'x.csv',text:async()=> '8\n6'});assert($('rosterApply75').disabled);assert.match($('rosterMessage75').textContent,/Reihenfolge/);c.cancelImport75();
- await c.fileImport75({name:'x.csv',text:async()=> '6\n7\n8'});assert(!$('rosterApply75').disabled);$('rosterApply75').onclick();assert.equal($('individual927').value,'6, 7, 8');
- c.editingDetails=false;c.paintImport75();assert($('rosterOptions75').hidden);assert.equal(c.openImport75('file'),null);
+ // The existing exam is never editable via import, even in edit mode.
+ c.detailsExam={nums:[6,8]};c.editingDetails=true;c.paintImport75();assert(c.namesSetup.hidden);assert.equal(c.openImport75('file'),null);
+ c.editingDetails=false;c.paintImport75();assert(c.namesSetup.hidden);assert.equal(c.openImport75('file'),null);
  c.detailsExam=null;c.config={...cfg,numberTab68:'range',participantMode:'range'};c.paintImport75();assert(c.namesSetup.hidden);
  c.config={...cfg,numberTab68:'import',participantMode:'individual'};c.prepTab938='criteria';c.paintImport75();assert(c.namesSetup.hidden);c.prepTab938='data';c.paintImport75();assert(!c.namesSetup.hidden);
  // A late file result after selecting a different tab cannot update the new context.
- let done;const promise=c.fileImport75({name:'late.csv',text:()=>new Promise(r=>done=r)});c.prepTab938='criteria';c.paintImport75();c.prepTab938='data';c.paintImport75();done('5;Late;Result');await promise;assert($('rosterPending75').hidden);assert.equal($('individual927').value,'6, 7, 8');
+ let done;const promise=c.fileImport75({name:'late.csv',text:()=>new Promise(r=>done=r)});c.prepTab938='criteria';c.paintImport75();c.prepTab938='data';c.paintImport75();done('5;Late;Result');await promise;assert($('rosterPending75').hidden);assert.equal($('individual927').value,'6');
  assert(!js.includes('1–1000 Teilnehmer erforderlich'));assert(!js.includes("ask('Startliste',"));assert(js.includes('Kopierte Startliste einfügen'));assert(js.includes('Startliste aus Datei importieren'));
  assert(file('correction74.css').includes('grid-template-columns:1fr'));assert(notices>0);
  console.log('PASS inline import visibility and both sources, explicit apply, clipboard fallback, duplicate/limit rejection, old roster order, read-only gate and stale asynchronous import isolation.');

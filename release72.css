@@ -31,8 +31,8 @@
 .testScale72 button[data-testgrade="3"][aria-pressed=true]{background:#e99b19;color:#102b3f}
 .testScale72 button[data-testgrade="4"][aria-pressed=true]{background:#dc3838}
 .testComment72{height:88px;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap;padding:5px;border:1px solid var(--line);border-radius:5px;background:var(--panel);font-size:12px}
-.testComment72[data-state=ready]{box-shadow:inset 0 0 0 2px #31bd71}
-.testComment72[data-state=wait]{box-shadow:inset 0 0 0 2px #e99b19}
+.testComment72[data-state=ready]{border-color:var(--target67);border-style:dashed}
+.testComment72[data-state=wait]{border-color:var(--line)}
 #testEnd72{min-height:44px;flex:none}
 #speech63{display:block;max-height:calc(100dvh - 40px);overflow:auto}
 #speech63:not([open]){display:none}

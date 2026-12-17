@@ -20,10 +20,24 @@ const old=rows[1];rows[1]=entry(2);c.paint();assert.deepEqual(marked(),[rows[1].
 ctx.lpTarget='criterion:Organisation';c.paint();assert.deepEqual(marked(),[rows[1].comment]);
 engine.active=false;c.paint();assert.deepEqual(marked(),[]);assert.equal(mic.dataset.ready63,undefined);
 engine.active=true;ctx.valid956=false;c.paint();assert.deepEqual(marked(),[]);
+// The matrix outer area (not the inner borderless button) receives readiness.
+const outer=el(),inner=el(),classic=el(),general=el();
+inner.closest=sel=>sel==='.area65'?outer:inner;
+classic.closest=sel=>sel==='.area65'?null:classic;
+general.closest=sel=>sel==='.area65'?null:general;
+let actual=inner;
+c.commentNode956=()=>actual;
+c.document.querySelectorAll=()=>[outer,inner,classic,general,...nodes()].filter(n=>'ready63' in n.dataset);
+ctx.valid956=true;c.paint();assert.equal(outer.dataset.ready63,'ready');assert.equal(inner.dataset.ready63,undefined);
+actual=classic;c.paint();assert.equal(classic.dataset.ready63,'ready');assert.equal(outer.dataset.ready63,undefined);
+actual=general;c.paint();assert.equal(general.dataset.ready63,'ready');assert.equal(classic.dataset.ready63,undefined);
+c.ready=false;c.paint();assert.equal(general.dataset.ready63,undefined);c.ready=true;c.paint();engine.active=false;c.paint();assert.equal(general.dataset.ready63,undefined);
 // The higher-specificity legacy title selector used to defeat the common ready marker.
-const readyRule=css.match(/#sheet \.lpShared930\[data-ready63\][^\{]+\{[^}]+\}/)?.[0];
-assert(readyRule?.includes('#sheet .lp-title931[data-ready63]'));assert(readyRule.includes('outline:2px dashed var(--target67)!important'));
-assert(!/\.lp-title931\.dictation-focus[^{}]*\{[^}]*outline\s*:\s*none/.test(css));
+const frame=fs.readFileSync(path.join(root,'correction74.css'),'utf8');
+assert(frame.includes('#sheet .area65[data-ready63="ready"]'));
+assert(frame.includes('border-color:var(--target67)!important;border-style:dashed!important'));
+assert(!frame.includes('outline:2px dashed'));
+assert(speech.includes("node?.closest('.area65')"));
 assert(css.includes('--target67:#54df80'));assert(css.includes('--target67:#087d35'));
 console.log('PASS title/variation target routing, readiness, rerender, comment/criterion switch and shutdown; no conflicting title outline reset in either theme.');
 // Actual criterion seed function must not undo the deliberate override.

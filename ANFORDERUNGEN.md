@@ -31,3 +31,10 @@ V0.9.75 (vorgemerkt): Training → Prozessübersicht als native App-Seite mit gr
 V0.9.75 (vorgemerkt): Start-Nr Import zeigt Einfügen/Dateiimport direkt im Tab. Inline-Vorschau, explizite Übernahme, Abbruch ohne Datenänderung; Startliste kopieren nur bei Teilnehmernamenpflege. Schriftgrößen auf Tablets skalieren. Disziplinspezifische Teilnehmergrenzen und Startnummern 1–99 auch in der UI; Bestandsreihenfolge und unabhängige Entwürfe erhalten.
 
 V0.9.75: Methodik-Training nur Beispielthema Grün/Blau. NOTE-Spalte beide Disziplinen, Teilnehmerüberschrift mit Richtungspfeilen und numerischer Ansichts-Sortierung, initial Erfassungsreihenfolge und unveränderte Prüfungs-/Exportreihenfolge. Status: graues/grünes Hakenkästchen, Strich für nicht begonnen/nicht bewertet, DNS separat; Methodik laufend blaue Stoppuhr/pausiert orange Pause, direktes Öffnen beim Antippen. Automatisierte Abnahme: tests/practice-topics75.cjs und tests/list75.cjs.
+
+## V0.9.76 – verbindlicher Stand (ersetzt widersprechende frühere Angaben)
+- Einmaliger vollständiger Reset der älteren lokalen Prüfungsarchive und prüfungsbezogenen offenen Diktate; keine Migration, neue Prüfungen bleiben erhalten. Sprachmodellcache, nicht prüfungsbezogene Einstellungen und Exporte bleiben.
+- Teilnehmer bearbeiten ausschließlich aus der Teilnehmerliste: Startnummern ergänzen, Namen pflegen, vorhandene Nummern und Bewertungen schützen; Startnummern 1–99, höchstens 99 Motorik / 20 Methodik. Neue Methodikstarter erhalten Grün/Blau aus bestehendem Themenpool. Prüfungsdetails zeigen Startliste nur an; Neuanlage bleibt unverändert.
+- Kommentardiktat im Bearbeitungsmodus, Speichern erst nach Abschluss laufender Erkennung. Grün gestrichelter Rahmen ersetzt normalen Rahmen der vollständigen Kommentarbox; gleicher Platzbedarf. Mikrofon beim Wechsel zum neuen Notenblatt wieder bereit für Zielauswahl.
+- Sprachtest-Übungsbereich: 30 px Abstand, Trennlinie; klare Kennzeichnung nur zum Testen, normale kontrastreiche Texte.
+- Fünf PDFs, Hilfe, Assetcache V0.9.76. Frühere Release-Artefakte entfernt, Git-Historie erhalten. Abnahme und Grenzen siehe AENDERUNGEN-V0.9.76.md.

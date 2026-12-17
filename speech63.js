@@ -38,7 +38,7 @@ function paint(){
  const nodes=new Set();
  if(value==='ready'){
   const node=commentNode956(c);
-  const target=node?.closest('button.comment,button.general,.lpShared930,.lp-title931')||node;
+  const target=node?.closest('.area65')||node?.closest('button.comment,button.general,.lpShared930,.lp-title931')||node;
   if(target)nodes.add(target);
  }
  for(const old of document.querySelectorAll('#sheet [data-ready63]'))if(!nodes.has(old))delete old.dataset.ready63;
@@ -111,7 +111,7 @@ function paintTestModel72(){
  const ready=modelState==='ready';b.dataset.ready=String(ready);b.innerHTML=ready?'<span class="check72">✓</span> Offline verfügbar':esc(modelState==='error'?'Nicht verfügbar':modelState==='offline'?'Noch nicht heruntergeladen':modelState==='download'?'Download '+(modelPercent==null?'…':Math.floor(modelPercent)+' %'):'Wird vorbereitet …');
  const action=el('testInstall72');action.hidden=ready||setupBusy;action.textContent=modelState==='error'?'Erneut prüfen':'Sprachmodell herunterladen';action.disabled=setupBusy;el('testDownload72').hidden=!(setupBusy&&modelPercent!=null);if(modelPercent!=null)el('testDownload72').value=modelPercent;
 }
-function testStatus72(t){const elx=el('testStatus72');if(elx)elx.textContent=t;}
+function testStatus72(t){const elx=el('testStatus72');if(elx){elx.textContent=t;elx.hidden=!t;}}
 function testPaint72(){
  for(const i of [0,1]){const area=el('testComment'+i+'72');if(!area)continue;const active=testDesired72?.row===i,ready=active&&testActive72?.row===i&&testActive72.fed;area.dataset.state=active?(ready?'ready':'wait'):'';area.textContent=testSegments72.filter(f=>f.row===i).map(f=>f.final??f.partial??'').filter(Boolean).join('; ');area.setAttribute('aria-label','Kommentar '+(i+1)+(ready?', aufnahmebereit':''));}
  const end=el('testEnd72');if(end){end.textContent=testCapture72||testStarting72?'Test beenden':'Test zurücksetzen';end.disabled=!testCapture72&&!testStarting72&&!testSegments72.length&&!el('speechTest72').querySelector('[aria-pressed=true]');}
@@ -151,7 +151,7 @@ function stopSpeechTest72(keep=false){
 function renderSpeechTest72(){
  stopSpeechTest72(false);
  const root=el('speechTest72');
- root.innerHTML=`<div class="speechScroll72"><div class="modelCard72"><div class="modelTitle72"><b>DSLV-Sprachmodell</b><span id="testModelStatus72"></span></div><p>Das Sprachmodell bevorzugt DSLV-Fachbegriffe und ist auf kurze Sätze und Stichworte ausgelegt. Grammatikalisch korrekte Sätze sind nicht erforderlich.</p><progress id="testDownload72" max="100" hidden></progress><button id="testInstall72" type="button" hidden>Sprachmodell herunterladen</button></div><label class="device72">Mikrofon<select id="testDevice72" aria-label="Mikrofon"><option value="">Automatisch (Systemstandard)</option></select></label><p class="testHint72">Bewertung antippen, dann sprechen. Grüner Kasten = Diktierziel bereit.</p>${['KB','DB'].map((name,i)=>`<div class="testRow72" id="testRow${i}72"><b>${name}</b><div class="testScale72">${['++','+','0','−','−−'].map((g,j)=>`<button data-testgrade="${j}" aria-label="${name} ${g}" aria-pressed="false">${g}</button>`).join('')}</div><div class="testComment72" id="testComment${i}72" aria-live="polite"></div></div>`).join('')}<p id="testStatus72" role="status" class="muted"></p></div><button id="testEnd72" type="button" class="primary" disabled>Test beenden</button>`;
+ root.innerHTML=`<div class="speechScroll72"><div class="modelCard72"><div class="modelTitle72"><b>DSLV-Sprachmodell</b><span id="testModelStatus72"></span></div><p>Das Sprachmodell bevorzugt DSLV-Fachbegriffe und ist auf kurze Sätze und Stichworte ausgelegt. Grammatikalisch korrekte Sätze sind nicht erforderlich.</p><progress id="testDownload72" max="100" hidden></progress><button id="testInstall72" type="button" hidden>Sprachmodell herunterladen</button></div><label class="device72">Mikrofon<select id="testDevice72" aria-label="Mikrofon"><option value="">Automatisch (Systemstandard)</option></select></label><div class="testIntro76"><h2>Spracherkennung ausprobieren</h2><p>Nur zum Testen – keine echte Prüfung.</p><p>Zum Start eine Bewertung antippen, dann sprechen.</p><p>Grüner Kasten = Diktierziel bereit.</p></div>${['KB','DB'].map((name,i)=>`<div class="testRow72" id="testRow${i}72"><b>${name}</b><div class="testScale72">${['++','+','0','−','−−'].map((g,j)=>`<button data-testgrade="${j}" aria-label="${name} ${g}" aria-pressed="false">${g}</button>`).join('')}</div><div class="testComment72" id="testComment${i}72" aria-live="polite"></div></div>`).join('')}<p id="testStatus72" role="status" hidden></p></div><button id="testEnd72" type="button" class="primary" disabled>Test beenden</button>`;
  for(const elx of root.querySelectorAll('[data-testgrade]'))elx.onclick=()=>testSelect72(elx.closest('.testRow72').id==='testRow072'?0:1,elx.dataset.testgrade);
  el('testDevice72').onchange=()=>{stopSpeechTest72(true);cfg.device=el('testDevice72').value;store();testStatus72('Mikrofon geändert. Bewertung erneut antippen.');};
  el('testInstall72').onclick=()=>{autoAttempted=true;void install(true);};
@@ -159,7 +159,7 @@ function renderSpeechTest72(){
  paintTestModel72();void devices().catch(()=>{});if(!setupBusy)void updateModel().then(m=>{if(!m?.smoke&&navigator.onLine){autoAttempted=false;void install();}});
 }
 el('diagRecord72').onchange=()=>{prefs.hybridDiag956=el('diagRecord72').checked;try{localStorage.setItem(PREF,JSON.stringify(prefs));}catch{}};
-el('diagCopy72').onclick=async()=>{const data={version:'0.9.72',browser:navigator.userAgent,online:navigator.onLine,model:modelState,detail:modelDetail,mode:mode(),p1:cfg.p1,input:el('source63').textContent,pegel:el('levelText63').textContent,events:hybrid956.events.slice(-100)};try{await navigator.clipboard.writeText(JSON.stringify(data,null,2));status('Diagnosebericht kopiert');}catch{status('Kopieren nicht möglich.');}};
+el('diagCopy72').onclick=async()=>{const data={version:'0.9.76',browser:navigator.userAgent,online:navigator.onLine,model:modelState,detail:modelDetail,mode:mode(),p1:cfg.p1,input:el('source63').textContent,pegel:el('levelText63').textContent,events:hybrid956.events.slice(-100)};try{await navigator.clipboard.writeText(JSON.stringify(data,null,2));status('Diagnosebericht kopiert');}catch{status('Kopieren nicht möglich.');}};
 window.NotenblattSpeech72={render:renderSpeechTest72,stop:stopSpeechTest72,technical:openTechnical72};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&screen==='speech72'){stopSpeechTest72(true);testStatus72('Test unterbrochen. Bewertung erneut antippen.');}});
 window.addEventListener('pagehide',()=>stopSpeechTest72(false));

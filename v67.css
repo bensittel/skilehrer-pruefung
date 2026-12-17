@@ -9,7 +9,7 @@
 #listrows tr:not(.lpTopicRow931) td:first-child{display:flex;align-items:center;gap:5px;min-width:0;height:auto;min-height:30px;overflow-wrap:anywhere}
 #listrows tr:not(.lpTopicRow931) td:first-child b{flex:none;font-size:25px;line-height:1}
 #listrows .name66{margin-top:0;min-width:0;line-height:1.15}#listrows .lpTopicRow931 td{padding:3px 4px 5px;text-align:left;height:auto!important;position:static!important}
-#search66{display:none!important}.head #rosterEditList66{background:none;border:0;padding:2px;min-width:30px;min-height:36px;color:var(--fg)}
+.head #rosterEditList66{background:none;border:0;padding:2px;min-width:30px;min-height:36px;color:var(--fg)}
 #topicBody927 .topic926-list .topic926-row{display:grid;grid-template-columns:minmax(0,1fr) 38px minmax(38px,max-content);grid-template-rows:auto auto;gap:3px;align-items:center;padding:4px 0}
 #topicBody927 .topic926-list .topic927-nr{grid-row:1;grid-column:1;text-align:left;display:flex;align-items:center;gap:5px;min-width:0;width:auto;font-size:24px}
 #topicBody927 .topic926-list .topic927-rowText{grid-column:1/-1;grid-row:2;min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:left}
@@ -58,11 +58,7 @@
 #sheet.lpSheet .lp-active929:has(.dictation-focus),#sheet.lpSheet .lp-active929:has([data-ready63]){background:transparent;box-shadow:none}
 /* Reset the default outline only; the title uses the same ready marker as other dictation targets. */
 #sheet .dictation-focus,#sheet [data-ready63],#sheet .areaComment65:has([data-ready63]){outline:none!important;box-shadow:none!important}
-#sheet .lp-titleentry931 .lp-title931.dictation-focus{border:1px solid transparent!important}
-#sheet .lpShared930[data-ready63],#sheet .lp-title931[data-ready63],#sheet .groupComment930[data-ready63],#sheet .generaltext[data-ready63],#sheet .sectionText65[data-ready63],#sheet .comment[data-ready63]{outline:2px dashed var(--target67)!important;outline-offset:-2px!important;box-shadow:none!important;background:var(--panel)!important;border-color:transparent!important}
-#sheet .areaComment65:has([data-ready63]){outline:2px dashed var(--target67)!important;outline-offset:-2px!important}
-#sheet .areaComment65 [data-ready63]{outline:none!important}
-#sheet:has(.compactClock67 .active) .generaltext[data-ready63],#sheet:has(.compactClock67 .active) .areaComment65.general:has([data-ready63]){outline:none!important}
+
 #sheet.lpSheet .topicChoice66.selected{background:var(--selection67);border:1px solid var(--line)}
 #sheet.lpSheet .topicChoice66 small{font-weight:600}
 #sheet.lpSheet .chartActions937 button.selected{background:var(--selection67);color:var(--fg);border:1px solid var(--line);box-shadow:none}
