@@ -7,7 +7,7 @@ function startPractice72(kind){
  practice72=true;practiceKind72=kind;const p=kind==='methodik'?demoMethod928():demoExam();
  p.id=-7200000-(++practiceSerial72);p.current=p.config.first=p.config.last=1;p.config.participantNumbers=[1];p.config.names66={};p.config.ort='Training';p.config.special=false;p.config.motorMode65='sections-plus';p.records={};
  if(kind==='methodik'){
-  const pair={'Grün':'Beispielthema Grün','Blau':'Beispielthema Blau'};
+  const pair=Object.fromEntries(['Grün','Blau','Rot','Schwarz'].map(le=>[le,'Lehrprobenthema '+le]));
   p.config.topicPool=Object.values(pair);
   p.config.topicMeta930=Object.fromEntries(Object.entries(pair).map(([le,topic])=>[topic,{le}]));
   p.config.topicPairs936={1:pair};p.config.topics={};
@@ -29,9 +29,21 @@ function practiceHeader72(){
  if(screen!=='eval')return;
  if(practice72){$('home').setAttribute('aria-label','Zurück zum Training');$('attendanceStatus').textContent='T';$('attendanceStatus').setAttribute('aria-label','Training T');$('headerNumber').textContent='T';}
  if(!practice72){$('prev').textContent='‹ Letzter';$('next').hidden=false;return;}
+ const motor=practiceKind72==='motorik';
+ if(motor){$('motorInfo940').hidden=true;$('motorCriteria940').hidden=true;$('editResult').hidden=true;}
+ else{
+  const topicButton=$('lpTopic925'),topic=lpTopicOf(session,session.current,rec()),pair=session.config.topicPairs936?.[session.current]||{};
+  const level=topic?Object.keys(pair).find(le=>pair[le]===topic):null;
+  if(!topicButton.hidden&&level){
+   topicButton.innerHTML='<span class="practiceTopicDot79 topicColor930" data-le="'+esc(level)+'" aria-hidden="true"></span>';
+   topicButton.title='Lernebene '+level+' · '+topic;
+   topicButton.setAttribute('aria-label',topicButton.title);
+  }else if(!level)topicButton.hidden=true;
+ }
  const name=$('namesHeader66'),n=session.config.names66[session.current]||{},text=[n.first,n.last].filter(Boolean).join(' ');
- name.hidden=false;name.innerHTML='<button class="practiceName72" type="button" aria-label="Name bearbeiten">'+esc(text||'Name +')+'</button><small>Training</small>';
- name.querySelector('button').onclick=editPracticeName72;
+ name.hidden=false;name.innerHTML='<button class="practiceName72" type="button" aria-label="Name bearbeiten">'+esc(text||'Name +')+'</button>';
+ const nameButton=name.querySelector('button');
+ nameButton.onclick=editPracticeName72;nameButton.title=text||'Name erfassen';
  $('prev').textContent='Zurücksetzen';$('next').hidden=true;
 }
 const oldMove72=move;move=function(d){if(practice72){toast('Übungsnotenblatt · über Zurücksetzen erneut üben');return;}return oldMove72(d);};
@@ -49,6 +61,12 @@ const home72=$('home').onclick;$('home').onclick=()=>{
 const theme72=$('theme').onclick;$('theme').onclick=()=>{
  if(screen==='speech72'){window.NotenblattSpeech72?.technical();return;}
  theme72();
+ if(screen==='eval'&&practice72&&practiceKind72==='motorik'&&$('modal').open){
+  const menu=$('modalBody').querySelector('.menu71');if(!menu)return;
+  const action=(id,label,fn)=>{const b=document.createElement('button');b.type='button';b.id=id;b.className='menuAction71';b.innerHTML='<span>'+esc(label)+'</span><span>›</span>';b.onclick=()=>{closeModal();fn();};menu.append(b);};
+  action('practiceCriteria79','Bewertungskriterien',()=>$('motorCriteria940').click());
+  const r=rec();if(r.confirmed&&!r.absent&&!session.ended&&!resultDraft)action('practiceEdit79','Bewertung bearbeiten',()=>startResultEdit());
+ }
 };
 const oldShow72=show;show=function(s){
  if(practice72&&s==='list'){toast('Training wird nicht in einer Prüfung gespeichert.');return;}

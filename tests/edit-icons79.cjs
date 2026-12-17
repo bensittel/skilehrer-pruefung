@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const h=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8'),css=fs.readFileSync(path.join(__dirname,'../release78.css'),'utf8');
+const sandbox={esc:s=>s,lpBtn:(a,t,c)=>`<button data-lp-action="${a}" class="${c}">${t}</button>`,lpChevron932:()=>'<svg class="chevron"></svg>',lpTargetClass:()=>''};
+vm.createContext(sandbox);vm.runInContext(h.slice(h.indexOf('function lpEditGlyph79'),h.indexOf('function lpActive929')),sandbox);
+const extra='<div class="lp-edit929"><button data-lp-action="edit:intro">EDIT</button></div>';
+const row=(show,done)=>sandbox.lpRow929('','00:00','Intro','grades',show?'collapse:intro':'expand:intro','#aaa',show,show&&done?extra:'',false,'01:09');
+assert(!row(false,true).includes('edit:intro'));
+assert(!row(true,false).includes('edit:intro'));
+assert(row(true,true).includes('edit:intro'));
+assert(row(true,true).includes('Intro einklappen'));
+assert(h.includes('introOpen&&editable&&l.intro.done?'));
+assert(h.includes("q.variation?'Variation':'Aufgabe'} bearbeiten"));
+assert(css.includes('height:29px;min-height:29px;max-height:29px'));
+assert(css.includes('width:22px;height:22px'));
+assert(h.includes('lpIntroColor929(l),open,open&&editable&&q.done?'));
+assert(h.includes("function lpIntroColor929(l){return '#8b98a4';}"));
+assert(h.includes("function lpDemand928(p){const d=Math.abs(p.level-lpIdeal928(p.time));"));
+console.log('Expanded Intro/point edit icon, compact dimensions and neutral row color OK');

@@ -22,7 +22,7 @@ function isDeleted74(c){
 }
 function targetObject74(r,t){return t.view==='intro'?r.lp?.intro:t.view==='assessment'?r.lp?.assessment:r.lp?.points?.find(x=>x.id===t.point);}
 function eraseComment74(r,c,t){
- if(t.kind==='lp'){const o=targetObject74(r,t);if(!o)return false;o.comment='';o.comments={};return true;}
+ if(t.kind==='lp'){const o=targetObject74(r,t);if(!o||(['intro','points'].includes(t.view)&&o.done))return false;o.comment='';o.comments={};return true;}
  const id=t.id;
  if(id==='general'){r.general='';r.generalFree65='';r.generalRefs65={};return true;}
  if(id.startsWith('section:')){
@@ -105,7 +105,7 @@ commit956=function(s){
     if(c.lpTarget==='title')o.title=[o.title,t].filter(Boolean).join(' ');
     else if(c.lpTarget==='comment')o.comment=join(o.comment,t);
     else if(c.lpTarget?.startsWith('criterion:')){o.comments??={};const k=c.lpTarget.slice(10);o.comments[k]=join(o.comments[k],t);}
-    else return false;o.done=false;}
+    else return false;if(!['intro','points'].includes(c.lpView))o.done=false;}
   }else{
    const d=c.target;if(!d?.id)return false;
    if(d.id==='general'){if(sectionMode65(session.config)&&!sectionPlus68(session.config))appendGeneral65(r,t,d.hour);else r.general=join(normalizeGeneral950(r.general),d.hour?clockRef961(d.hour)+': '+t:t)+';';}

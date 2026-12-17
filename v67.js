@@ -9,7 +9,7 @@ const topicBase=topicRender926;
 function fitPhoto(){
  if(screen!=='setup'&&screen!=='topics')return;
  const host=$('topicBody927'),photo=host?.querySelector('.photo937')||($('setup').classList.contains('single67')?host?.querySelector('.topic926-stack'):null);
- if(!photo||!host.clientHeight)return;
+ if(!photo||photo.classList.contains('photo78')||!host.clientHeight)return;
  const max=Math.min(24,Math.max(16,Math.floor(host.clientWidth/18)));
  for(let size=max;size>=10;size-=.5){photo.style.setProperty('--photo67',size+'px');photo.style.setProperty('--nr67',Math.max(30,size*2.5)+'px');photo.style.setProperty('--name67',Math.max(14,size*1.15)+'px');if(photo.scrollHeight<=host.clientHeight+1&&photo.scrollWidth<=host.clientWidth+1)break;}
 }

@@ -1,7 +1,5 @@
-# Notenblatt App V0.9.77
-Stand: 17.12.2026. Vollversion auf Basis V0.9.77 TEST. [AENDERUNGEN-V0.9.77.md](AENDERUNGEN-V0.9.77.md) dokumentiert die sechs Änderungen und noch offenen Geräteprüfungen.
-
-**Bestehende produktive Prüfungen und offene Diktate aus V0.9.76 bleiben erhalten.** Kein erneuter Reset, keine Übernahme von Testdaten. Modellcache und nicht prüfungsbezogene Einstellungen bleiben bestehen.
+# Notenblatt App V1.0
+Stand: 17.12.2026. Vollversion auf dem vollständigen Zielstand V0.9.80 (Basis V0.9.79 TEST). [Änderungen](AENDERUNGEN-V1.0.md). Produktive Prüfungen, Einstellungen und offene Diktate bleiben erhalten; Testdaten bleiben getrennt.
 
 ## Installation
 Dateien im bestehenden GitHub-Pages-Webroot bereitstellen, nicht per file:// öffnen. HTTPS, Service Worker und Mikrofonberechtigung sind nötig. Vor dem ersten Außeneinsatz online starten, DSLV-Sprachmodell vollständig laden und Decoderprüfung abwarten. Danach im Flugmodus App schließen und neu starten; Diktat testen. Speicherung hängt von Browser/OS und verfügbarem Gerätespeicher ab. Bei fehlendem Modell Internet und Einrichtung erneut wählen; kein automatischer Wechsel zu Browser-Erkennung.
@@ -14,10 +12,10 @@ Live-Bereitstellung wie bisher aus dem öffentlich erreichbaren Ski-Sprachtest. 
 Node-Regressionstests in tests/: regression.cjs, roster76.cjs, edit-dictation76.cjs und weitere. Nach python prepare_m10.py ist tests/wasm-smoke.cjs mit Original-WASM möglich. Der Browser-Test tests/header70.cjs benötigt Chromium. Reale Geräteabnahme (u.a. iOS, Android, iPad, Mikrofon und Offline-Kaltstart) bleibt offen.
 
 ## Bedienungsunterlagen
-- [Motorik – Anleitung A4](docs/Notenblatt-Motorik-Anleitung-v0.9.77.pdf)
-- [Methodik – Anleitung A4](docs/Notenblatt-Methodik-Anleitung-v0.9.77.pdf)
-- [Motorik – Spickzettel A6](docs/Notenblatt-Motorik-Spickzettel-v0.9.77.pdf)
-- [Methodik – Spickzettel A6](docs/Notenblatt-Methodik-Spickzettel-v0.9.77.pdf)
-- [Prozessübersicht](docs/Notenblatt-Prozess-v0.9.77.pdf)
+- [Motorik – Anleitung A4](docs/Notenblatt-Motorik-Anleitung-v1.0.pdf)
+- [Methodik – Anleitung A4](docs/Notenblatt-Methodik-Anleitung-v1.0.pdf)
+- [Motorik – Spickzettel A6](docs/Notenblatt-Motorik-Spickzettel-v1.0.pdf)
+- [Methodik – Spickzettel A6](docs/Notenblatt-Methodik-Spickzettel-v1.0.pdf)
+- [Prozessübersicht](docs/Notenblatt-Prozess-v1.0.pdf)
 
 Frühere Pakete und Rücksprungpunkte bleiben in der Git-Historie verfügbar. Keine alten Release-Dateien im aktiven Webroot.

@@ -6,6 +6,7 @@ const l={assessment,points,intro,stopped:true};
 const before=JSON.stringify(points),saved=[];
 const ctx={l,LP_POINT:['A'],LP_INTRO:['SWZ'],LP_FINAL:['Sicherheit','Feedback'],LP_OVERALL935:'Gesamt',lpGradeNames935:(o,n)=>n,lpFlowOpen937:false,lpFinalOpen:true,lpOpen:true,lpIntroOpen:true,lpMode:'task',lpTarget:'comment',dictationEpoch:10,lpSave:t=>saved.push(t),lpSection937:(title,open)=>'<h2>'+title+' '+open+'</h2>',lpSummary:()=>'',lpFmt:String,lpDemand928:()=>'',lpReview951:()=>'',lpRow929:(a,b,title,summary,action,color,open)=>'<button data-lp-action="'+action+'">'+title+'</button>',lpBtn:()=>'',lpGrades:()=>'<div>DETAIL</div>',p:points[1],lpSelection:2};
 vm.createContext(ctx);
+vm.runInContext(take(html,'function lpIntroColor929(l)','\n'),ctx);
 vm.runInContext(take(html,'function lpConfirmPart','function lpScope'),ctx);
 ctx.lpConfirmAssessment70(l);
 assert.equal(assessment.done,true);assert.equal(assessment.grades.Sicherheit,2);assert.equal(assessment.comment,'gut');

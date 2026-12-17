@@ -86,7 +86,6 @@ dialog:has(canvas){width:min(calc(100vw - 12px),650px);max-width:calc(100vw - 12
 #listview:not(.lpTopics931) #listrows tr td:first-child{display:table-cell;text-align:left;vertical-align:middle;white-space:normal}
 #listview:not(.lpTopics931) #listrows tr td:first-child b{margin-right:5px;vertical-align:middle}
 #listrows .name66{white-space:normal;word-break:normal;overflow-wrap:anywhere}
-#sheet.lpSheet .introEdit67{min-height:34px;margin:4px 3px;align-self:stretch}
 #sheet.lpSheet .topicChoice66 .topicColor930{color:inherit}
 #sheet.lpSheet .topicChoice66 .topicColor930[data-le="Grün"]{color:#55c878}
 #sheet.lpSheet .topicChoice66 .topicColor930[data-le="Blau"]{color:#60a5fa}
