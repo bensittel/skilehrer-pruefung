@@ -1,0 +1,55 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const root=path.resolve(__dirname,'..'), html=fs.readFileSync(path.join(root,'index.html'),'utf8'), speech=fs.readFileSync(path.join(root,'speech63.js'),'utf8'), css=fs.readFileSync(path.join(root,'v67.css'),'utf8');
+const take=(s,a,b)=>{const i=s.indexOf(a),j=s.indexOf(b,i);assert(i>=0&&j>i);return s.slice(i,j);};
+const el=()=>({dataset:{},closest(){return this;}});
+function entry(id){const title=el(),comment=el(),grade=el();grade.dataset.lpGrade='Organisation';grade.closest=()=>grade;return {dataset:{entry929:String(id)},title,comment,grade,querySelector:s=>s==='.lp-title931'?title:comment,querySelectorAll:s=>s==='[data-lp-grade]'?[grade]:[]};}
+let rows=[entry(1),entry(2)],mic=el(),ctx={lp956:true,valid956:true,lpView:'points',lpTarget:'title',lpId:1};
+const sheet={querySelectorAll:()=>rows};
+const nodes=()=>rows.flatMap(r=>[r.title,r.comment,r.grade]);
+const engine={active:true,state:'ready'};
+const c={engine,ready:true,browserAudio:true,mode:()=> 'm10',ctx956:()=>ctx,safe956:c=>c?.valid956,$:id=>id==='sheet'?sheet:mic,el:id=>id==='sheet'?sheet:mic,document:{querySelectorAll:()=>nodes().filter(n=>'ready63' in n.dataset)}};
+vm.createContext(c);
+vm.runInContext(take(html,'function commentNode956','function prefix956')+take(speech,'function paint()','window.nbBrowserAudio63'),c);
+const marked=()=>nodes().filter(n=>'ready63'in n.dataset);
+c.paint();assert.deepEqual(marked(),[rows[0].title]);assert.equal(rows[0].title.dataset.ready63,'ready');
+ctx.lpTarget='comment';c.paint();assert.deepEqual(marked(),[rows[0].comment]);
+ctx.lpTarget='title';ctx.lpId=2;c.paint();assert.deepEqual(marked(),[rows[1].title]);
+c.ready=false;c.paint();assert.deepEqual(marked(),[]);assert.equal(mic.dataset.ready63,'wait');
+c.ready=true;c.paint();assert.equal(rows[1].title.dataset.ready63,'ready');
+const old=rows[1];rows[1]=entry(2);c.paint();assert.deepEqual(marked(),[rows[1].title]);assert.notEqual(rows[1].title,old.title);
+ctx.lpTarget='criterion:Organisation';c.paint();assert.deepEqual(marked(),[rows[1].comment]);
+engine.active=false;c.paint();assert.deepEqual(marked(),[]);assert.equal(mic.dataset.ready63,undefined);
+engine.active=true;ctx.valid956=false;c.paint();assert.deepEqual(marked(),[]);
+// The matrix outer area (not the inner borderless button) receives readiness.
+const outer=el(),inner=el(),classic=el(),general=el();
+inner.closest=sel=>sel==='.area65'?outer:inner;
+classic.closest=sel=>sel==='.area65'?null:classic;
+general.closest=sel=>sel==='.area65'?null:general;
+let actual=inner;
+c.commentNode956=()=>actual;
+c.document.querySelectorAll=()=>[outer,inner,classic,general,...nodes()].filter(n=>'ready63' in n.dataset);
+ctx.valid956=true;c.paint();assert.equal(outer.dataset.ready63,'ready');assert.equal(inner.dataset.ready63,undefined);
+actual=classic;c.paint();assert.equal(classic.dataset.ready63,'ready');assert.equal(outer.dataset.ready63,undefined);
+actual=general;c.paint();assert.equal(general.dataset.ready63,'ready');assert.equal(classic.dataset.ready63,undefined);
+c.ready=false;c.paint();assert.equal(general.dataset.ready63,undefined);c.ready=true;c.paint();engine.active=false;c.paint();assert.equal(general.dataset.ready63,undefined);
+// The higher-specificity legacy title selector used to defeat the common ready marker.
+const frame=fs.readFileSync(path.join(root,'correction74.css'),'utf8');
+assert(frame.includes('#sheet .area65[data-ready63="ready"]'));
+assert(frame.includes('border:2px solid var(--target67)!important;background-color:var(--targetFill77)!important'));
+assert(!frame.includes('outline:2px dashed'));
+assert(speech.includes("node?.closest('.area65')"));
+assert(frame.includes('--target67:#65B3FF'));assert(frame.includes('--target67:#0878E5'));
+console.log('PASS title/variation target routing, readiness, rerender, comment/criterion switch and shutdown; no conflicting title outline reset in either theme.');
+// Actual criterion seed function must not undo the deliberate override.
+const config={level:'1',discipline:'technik',split:false,criteriaOK938:true};
+const s={config,configReady:()=>true,testRequirements0914:{},clone:x=>JSON.parse(JSON.stringify(x))};
+vm.createContext(s);vm.runInContext(take(html,'function seedCriteria938','function renderLPRequirements938'),s);s.seedCriteria938();assert.equal(config.split,false);assert.equal(config.criteriaOK938,false);config.split=true;s.seedCriteria938();assert.equal(config.split,true);
+const splitCheck={disabled:false},changes={config,$:()=>splitCheck,setupRender:()=>{},};vm.createContext(changes);
+vm.runInContext(take(html,"$('splitcheck').onchange =", "$('specialcheck').onchange"),changes);
+config.criteriaOK938=true;splitCheck.onchange({target:{checked:false}});assert.equal(config.split,false);assert.equal(config.criteriaOK938,false);
+config.criteriaOK938=true;splitCheck.onchange({target:{checked:true}});assert.equal(config.split,true);assert.equal(config.criteriaOK938,false);
+splitCheck.disabled=true;splitCheck.onchange({target:{checked:false}});assert.equal(config.split,true);
+assert(html.includes("if(config.level==='1'&&config.discipline==='technik'){config.split=true;"));
+assert(!html.includes("if(config.level==='1'&&config.discipline==='technik')$('splitcheck').disabled=true;"));
+assert(html.includes(" $('splitcheck').disabled = $('specialcheck').disabled = ro || locked;"));
+console.log('PASS Level 1 default remains; opt-out survives seeding, toggling resets criteria and existing lock stays effective.');

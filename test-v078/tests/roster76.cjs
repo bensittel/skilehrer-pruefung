@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const root=path.join(__dirname,'..'),file=n=>fs.readFileSync(path.join(root,n),'utf8'),h=file('index.html'),r=file('roster76.js');
+const slice=(s,a,b)=>{const i=s.indexOf(a),j=s.indexOf(b,i);assert(i>=0&&j>i);return s.slice(i,j);};
+const clone=x=>JSON.parse(JSON.stringify(x));
+const ctx={clone,seqFor:p=>p.config.participantNumbers,pairLevels936:['Grün','Blau'],topicMetaFor930:(l,t,c)=>c.topicMeta930[t],topicEligible926:(pool,topics)=>pool.sort((a,b)=>Object.values(topics).filter(t=>t===a).length-Object.values(topics).filter(t=>t===b).length),topicRandom926:p=>p[0]};
+vm.createContext(ctx);vm.runInContext(slice(h,'function limit71','function range()')+slice(h,'function resetOldExams76','let exams=[]')+slice(r,'function rosterPlan76','function openRoster76'),ctx);
+const map=new Map([['notenblatt-v0972-exams','old'],['ski-pruefung-v07-archive','old'],['notenblatt-v0956-hybrid-pending','old'],['ski-pruefung-v07-pref','prefs'],['notenblatt-speech63-settings','m10'],['unrelated-exams','keep']]);
+const storage={get length(){return map.size;},key:i=>[...map.keys()][i],getItem:k=>map.get(k),setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};
+ctx.resetOldExams76(storage);assert.equal(map.size,4);assert.equal(map.get('ski-pruefung-v07-pref'),'prefs');assert.equal(map.get('notenblatt-speech63-settings'),'m10');map.set('notenblatt-v0976-exams','new');map.set('notenblatt-v0976-hybrid-pending','new');ctx.resetOldExams76(storage);assert.equal(map.get('notenblatt-v0976-exams'),'new');assert.equal(map.get('notenblatt-v0976-hybrid-pending'),'new');
+const plan=(nums,added,extra={})=>{const p={config:{discipline:'technik',participantNumbers:nums,...extra},records:{1:{confirmed:true,general:'Kommentar',notes:{A:2},ink961:{a:1}}}};const rows=[...nums,...added].map(n=>[n,'Ben','Sittel']);const result=ctx.rosterPlan76(p,rows);assert.strictEqual(result.records,p.records);assert.deepEqual(p.config.participantNumbers,nums);return result.config;};
+const arr=x=>Array.from(x);
+assert.deepEqual(arr(plan([1,3],[2,99]).participantNumbers),[1,2,3,99]);assert.deepEqual(arr(plan([10,8],[9,1]).participantNumbers),[10,9,8,1]);assert.deepEqual(arr(plan([3,1,5],[2]).participantNumbers),[3,1,5,2]);
+assert.throws(()=>plan([1],[1]),/Doppelte/);assert.throws(()=>plan([1],[100]),/1–99/);assert.throws(()=>plan([1],[0]),/1–99/);assert.throws(()=>plan([1],[NaN]),/1–99/);
+assert.throws(()=>plan(Array.from({length:20},(_,i)=>i+1),[21],{discipline:'lehrprobe'}),/20/);assert.throws(()=>plan(Array.from({length:99},(_,i)=>i+1),[100]),/99/);
+const extra={discipline:'lehrprobe',level:'1',topicPool:['g1','g2','b1','b2'],topicMeta930:{g1:{le:'Grün'},g2:{le:'Grün'},b1:{le:'Blau'},b2:{le:'Blau'}},topicPairs936:{1:{Grün:'g1',Blau:'b1'}}};
+let c=plan([1],[2],extra);assert.equal(c.topicPairs936[1].Grün,'g1');assert.equal(c.topicPairs936[2].Grün,'g2');assert.equal(c.topicPairs936[2].Blau,'b2');assert.equal(extra.topicPairs936[2],undefined);assert.throws(()=>plan([1],[2],{...extra,topicPool:['g1']}),/Blau/);assert.throws(()=>ctx.rosterPlan76({ended:true},[]),/abgeschlossen/);
+assert(h.includes("if(detailsExam){const nums=seqFor(detailsExam)"));assert(file('v66.js').includes("return !detailsExam&&screen==='setup'"));assert(r.includes("if(!persistExams(exams.map"));assert(r.includes("leaveRoster76();toast"));assert(h.includes("if((changed||screen!=='eval')&&prefs.micManualOff74)manualMic74(false)"));
+console.log('PASS one-time reset and preservation, 1–99 and 20/99 limits, duplicates, ascending/descending/mixed order, intact records, existing topics, balanced new topics, read-only gate and navigation.');

@@ -1,0 +1,19 @@
+#rosterEdit76{gap:10px;overflow:hidden}
+.rosterScroll76{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.rosterHeading76{display:flex;justify-content:space-between;align-items:center;font-size:15px;gap:8px}
+.rosterRow76{display:grid;grid-template-columns:46px minmax(0,1fr) minmax(0,1fr) 32px;gap:5px;align-items:center;margin-bottom:5px}
+.rosterLabels76{font-weight:650;font-size:13px;margin:0}
+.rosterLabels76>span:first-child{text-align:right;padding-right:6px}
+.rosterRow76 input{min-width:0;width:100%;min-height:44px;background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:5px 6px;font-size:15px}
+.rosterRow76 .rosterNr76{font-weight:750;text-align:right;font-size:19px;font-variant-numeric:tabular-nums}
+.rosterRow76 .rosterNr76[readonly]{border-color:transparent;background:transparent}
+.rosterRemove76{min-height:40px;padding:0}
+#rosterAdd76,#rosterCopy76{min-height:44px;width:100%}
+#rosterSummary76{grid-column:1/-1;color:var(--fg);font-size:14px;padding:8px 0;overflow-wrap:anywhere}
+#rosterMsg76{margin:0;color:var(--fg)}
+#rosterEdit76 .managefoot button{width:100%;min-height:44px}
+.testIntro76{margin-top:15px;padding-top:12px;border-top:1px solid var(--line);color:var(--fg)}
+.testIntro76 h2{font-size:17px;margin:0 0 6px}
+.testIntro76 p{font-size:14px;margin:0 0 5px;color:var(--fg)}
+#testStatus72{color:var(--fg)}
+@media(min-width:600px){.rosterRow76{grid-template-columns:64px minmax(0,1fr) minmax(0,1fr) 44px;gap:8px}.rosterRow76 input{min-height:54px;font-size:19px}.rosterRow76 .rosterNr76{font-size:24px}.rosterHeading76,.testIntro76 h2{font-size:21px}.rosterLabels76,.testIntro76 p,#rosterSummary76{font-size:18px}}

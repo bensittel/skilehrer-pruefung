@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const root=path.resolve(__dirname,'..'),file=n=>fs.readFileSync(path.join(root,n),'utf8'),h=file('index.html'),css=file('release73.css');
+const start=h.indexOf('const numberDraft73=new WeakMap()'),end=h.indexOf(";$('individual927').oninput",start);
+const els=Object.fromEntries(['numberMode927','first','last','individual927'].map(id=>[id,{value:''}]));
+const ctx={detailsExam:null,config:{participantMode:'range',names66:{}},$:id=>els[id],clone:x=>JSON.parse(JSON.stringify(x)),setupRender(){}};
+vm.createContext(ctx);vm.runInContext(h.slice(start,end),ctx);
+const click=mode=>els.numberMode927.onclick({target:{dataset:{numberMode:mode}}});
+els.first.value='1';els.last.value='10';click('import');assert.equal(els.individual927.value,'');assert.equal(els.first.value,'');assert.equal(ctx.config.participantMode,'individual');
+els.individual927.value='5, 6';ctx.config.names66={5:{first:'Anna'}};click('individual');assert.equal(els.individual927.value,'');assert.equal(Object.keys(ctx.config.names66).length,0);
+els.individual927.value='2, 4';click('range');assert.equal(els.first.value,'1');assert.equal(els.last.value,'10');click('import');assert.equal(els.individual927.value,'5, 6');assert.equal(ctx.config.names66[5].first,'Anna');click('individual');assert.equal(els.individual927.value,'2, 4');
+assert(css.includes('20px * var(--ui73)'));assert(css.includes('font-weight:700;white-space:nowrap'));assert(css.includes('15px * var(--ui73)'));assert(css.includes('#levelGroup69'));assert(css.includes('#disciplineGroup69'));assert(css.includes('#management.empty68 #newExam{display:block}'));
+assert(h.includes('row.querySelector(\'textarea\').value.trim()'));assert(h.includes('class="topicSwatch73"'));assert(file('v66.js').includes('Kopierte Startliste einfügen'));
+assert(!file('v68.js').includes('id="emptyCreate68"'));assert(file('sw.js').includes('./release73.js?v=0978-test-r1'));assert(file('sw.js').includes('./release73.css?v=0978-test-r1'));
+console.log('PASS independent range / individual / import drafts, names isolated, static no-wrap and tablet targets, preparation visibility, import wording, and cache entries.');
